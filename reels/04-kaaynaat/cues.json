@@ -1,0 +1,14 @@
+{
+ "_note": "Seconds in the video = seconds in the supplied recording (starts together).",
+ "status": "measured_from_supplied_audio", "reference_offset_seconds": 0, "fps": 30, "duration": 34.7334, "accent_bgr": [0.45, 0.72, 0.95],
+ "scenes": [{"id":"s1","start":0}],
+ "lines": [
+  {"id":"L01","start":0.95,"rows":[0.95,2.5],"end":5.0,"text":"तुमको पाया है तो / जैसे खोया हूँ"},
+  {"id":"L02","start":5.8,"rows":[5.8,7.45],"end":10.2,"text":"कहना चाहूँ भी / तो तुमसे क्या कहूँ"},
+  {"id":"L03","start":10.55,"rows":[10.55,12.95],"end":15.2,"text":"किसी ज़बाँ में भी / वो लफ़्ज़ ही नहीं"},
+  {"id":"L04","start":15.4,"rows":[15.4,16.9],"end":20.0,"text":"के जिनमें तुम हो / क्या तुम्हें बता सकूँ"},
+  {"id":"L05","start":20.55,"rows":[20.55,22.95],"end":25.2,"text":"मैं अगर कहूँ / तुम सा हसीं"},
+  {"id":"L06","start":25.4,"rows":[25.4,27.7],"end":29.85,"text":"क़ायनात में / नहीं है कहीं"},
+  {"id":"L07","start":30.0,"rows":[30.0,32.3],"end":35.2,"text":"तारीफ़ ये भी तो / सच है कुछ भी नहीं"}
+ ]
+}

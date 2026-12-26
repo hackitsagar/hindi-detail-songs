@@ -1,0 +1,312 @@
+{
+ "project": "04-kaaynaat",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1042,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user screen recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "Measured from the supplied audio, not yet confirmed by ear. A with-song version is made separately by request."
+ },
+ "identity": {
+  "foundation": "surreal_first",
+  "premise": "Every word in the universe tries to describe her and fails, until the universe itself fits between their hands.",
+  "motif": "Ink and written words",
+  "palette": [
+   "#141A33",
+   "#FFD08A",
+   "#6FA3C4",
+   "#B0528F"
+  ],
+  "materials": [
+   "paper",
+   "ink",
+   "books",
+   "starlight"
+  ],
+  "light_logic": "Desk lamp to windows to stars to galaxy",
+  "continuity": "One unbroken camera move; same couple on the same notebook"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 162,
+   "purpose": "He writes; the ink becomes a heart-shaped maze and he is lost in it",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "ink line",
+     "motion": "Writes, rises into walls"
+    },
+    {
+     "name": "him",
+     "motion": "Turns, searching"
+    },
+    {
+     "name": "her",
+     "motion": "Waits outside the maze"
+    }
+   ],
+   "camera": "Rise back over the page",
+   "lighting": "Warm desk light",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    28,
+    75
+   ],
+   "text": [
+    {
+     "content": "तुमको पाया है तो\nजैसे खोया हूँ",
+     "start_frame": 28,
+     "end_frame": 150,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L01"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 162,
+   "end_frame": 306,
+   "purpose": "Ink words try to stand for him, then collapse into puddles",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "ink words",
+     "motion": "Stand, wobble, sink"
+    },
+    {
+     "name": "him",
+     "motion": "Reaches out, then drops his hand"
+    }
+   ],
+   "camera": "Pull back to the full notebook",
+   "lighting": "Warm desk light",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    174,
+    224
+   ],
+   "text": [
+    {
+     "content": "कहना चाहूँ भी\nतो तुमसे क्या कहूँ",
+     "start_frame": 174,
+     "end_frame": 306,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L02"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 306,
+   "end_frame": 456,
+   "purpose": "Every word in a city of books flies out, and none is enough",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "words",
+     "motion": "Leave the books, swirl, sag"
+    },
+    {
+     "name": "windows",
+     "motion": "Light up"
+    }
+   ],
+   "camera": "Pull back to the city of books",
+   "lighting": "Lit windows and glowing words",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    316,
+    388
+   ],
+   "text": [
+    {
+     "content": "किसी ज़बाँ में भी\nवो लफ़्ज़ ही नहीं",
+     "start_frame": 316,
+     "end_frame": 456,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 456,
+   "end_frame": 609,
+   "purpose": "The words try to form her, and break apart",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "words",
+     "motion": "Gather into her figure, then scatter"
+    },
+    {
+     "name": "him",
+     "motion": "Looks up"
+    }
+   ],
+   "camera": "Hold wide",
+   "lighting": "Glow from the figure",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    462,
+    507
+   ],
+   "text": [
+    {
+     "content": "के जिनमें तुम हो\nक्या तुम्हें बता सकूँ",
+     "start_frame": 462,
+     "end_frame": 600,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 609,
+   "end_frame": 756,
+   "purpose": "The notebook lifts off and he turns to her under the stars",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "notebook",
+     "motion": "Floats up"
+    },
+    {
+     "name": "couple",
+     "motion": "Meet, hold hands"
+    },
+    {
+     "name": "stars",
+     "motion": "Appear"
+    }
+   ],
+   "camera": "Close in on the couple",
+   "lighting": "Cool night, warm key",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    616,
+    688
+   ],
+   "text": [
+    {
+     "content": "मैं अगर कहूँ\nतुम सा हसीं",
+     "start_frame": 616,
+     "end_frame": 756,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s06",
+   "start_frame": 756,
+   "end_frame": 900,
+   "purpose": "The universe opens: the strongest reveal",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "galaxy",
+     "motion": "Unfolds, made partly of the words"
+    },
+    {
+     "name": "planets",
+     "motion": "Arrive"
+    },
+    {
+     "name": "couple",
+     "motion": "Look out, tiny"
+    }
+   ],
+   "camera": "Fast pull back to vast scale",
+   "lighting": "Galaxy light",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    762,
+    831
+   ],
+   "text": [
+    {
+     "content": "क़ायनात में\nनहीं है कहीं",
+     "start_frame": 762,
+     "end_frame": 896,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s07",
+   "start_frame": 900,
+   "end_frame": 1042,
+   "purpose": "The whole universe folds into the space between their hands",
+   "composition": "Couple in the lower half, clear sky above for lyrics",
+   "layers": [
+    {
+     "name": "galaxy",
+     "motion": "Shrinks into their hands"
+    },
+    {
+     "name": "couple",
+     "motion": "Look at each other"
+    }
+   ],
+   "camera": "Return to the couple",
+   "lighting": "Small galaxy lights their faces",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    900,
+    969
+   ],
+   "text": [
+    {
+     "content": "तारीफ़ ये भी तो\nसच है कुछ भी नहीं",
+     "start_frame": 900,
+     "end_frame": 1042,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L07"
+   ]
+  }
+ ]
+}
