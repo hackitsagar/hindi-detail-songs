@@ -170,4 +170,23 @@ def s5():
         for o, x, y, ph in pet: o.location = (x+.2*math.sin(t*.7+ph), y+.9, (2.6+ph*.35-t*.3) % 2.7); o.rotation_euler = (t+ph, t*.7, ph)
         bpy.context.view_layer.update(); mw = eye.matrix_world; e = np.array((mw @ Vector((0, .0115, 0)))[:]); d = np.array((mw.to_3x3() @ Vector((0, 1, 0)))[:]); d /= np.linalg.norm(d); D = float(np.exp(LD(min(t, 6.2)))); k = smooth(.7, 2.5, t); fr = np.array([-.12, -1, .02]); v = fr*(1-k)+d*k; v /= np.linalg.norm(v); up_ = np.array([0, 0, 1.]); T = np.array([0, 0, 1.92])*(1-k)+e*k+up_*(.10*D*k); aim(cam, tuple(T+v*D), tuple(T), 42, D, 3.2*max(1, 1/D)**1.35)
     return up
-SCENES = [s1, s2, s3, s4, s5]
+def s5_reflection():
+    """Only the world inside her eye, framed full screen: compose5.py grows it out of the small iris, so the film never shows a giant eye."""
+    up0 = s5(); cam = bpy.context.scene.camera; bowl = [o for o in bpy.data.objects if o.name.startswith('bowl')][0]; eye = bowl.parent
+    def inside(o):
+        while o: 
+            if o == eye: return True
+            o = o.parent
+    for o in bpy.data.objects:
+        if o.type in ('MESH', 'CURVE') and not inside(o): o.hide_render = True
+    for o in eye.children:
+        if o.type in ('MESH', 'CURVE'):
+            if o.name.startswith('sky'): o.scale = (6, 1, 6)
+            else: o.hide_render = True
+    w = [o for o in bpy.data.objects if o.name.startswith('pane')][0].parent
+    for o in w.children:
+        if o.type == 'MESH' and o.location.y > 1.5 and o.location.z > 3.12: o.hide_render = True   # keep stars clear of the lyrics
+    def up(u, t):
+        up0(u, t); bpy.context.view_layer.update(); mw = eye.matrix_world; e = np.array((mw @ Vector((0, .0115, 0)))[:]); d = np.array((mw.to_3x3() @ Vector((0, 1, 0)))[:]); d /= np.linalg.norm(d); D = lerp(.050, .0360, smooth(2.2, 7.0, t)); T = e+np.array([0, 0, .10*D]); aim(cam, tuple(T+d*D), tuple(T), 42, D, 3.2*(1/D)**1.35)
+    return up
+SCENES = [s1, s2, s3, s4, s5, s5_reflection]
