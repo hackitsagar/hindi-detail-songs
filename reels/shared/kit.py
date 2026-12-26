@@ -181,6 +181,7 @@ def light(kind, loc, energy, col, size=.3, rot=None, tgt=None):
 
 # ---------- shared materials ----------
 def M(k):
+    if k in MATS: return MATS[k]
     d = dict(
         paper=lambda: mat('paper', '#efe0c2', .85, .07, 3, .35, 60, trans=.12), paper2=lambda: mat('paper2', '#dcc49a', .85, .1, 3, .35, 60),
         paper3=lambda: mat('paper3', '#e3b9a8', .85, .08, 3, .35, 60), wood=lambda: mat('wood', '#8a5a36', .55, .3, 5, .4, 14, stretch=(1, 1, 9)),

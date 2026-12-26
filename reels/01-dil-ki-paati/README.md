@@ -16,13 +16,13 @@ Style: miniature world + surreal poetry. Motif: letters and one red thread.
 Video 0:00 = the first held note, just before the singing. The first lyric is sung at 2.7 s.
 Timing was measured from the supplied recording (audio is not stored here) and still needs a check by ear.
 L12 and L13 are not sung within that recording, so they are not shown.
-To adjust, edit `cues.json` and rerun `source/text.js` and `source/compose.py`; the 3D frames are reused.
+To adjust, edit `cues.json` and rerun `../shared/text.js` and `../shared/compose.py`; the 3D frames are reused.
 
 ## Rebuild
 Needs Python 3.13 with `bpy numpy opencv-python-headless`, Node with Playwright, FFmpeg, and the npm font
 `@fontsource/tiro-devanagari-hindi` (OFL).
-1. `python source/render.py FRAMES <scene 1-6> 15 <9.2, or 9.4 for scene 6> 100 8`
-2. `node source/text.js cues.json <font files dir> TEXT`
-3. `python source/compose.py cues.json FRAMES TEXT OUT <scene>`, then join the segments with FFmpeg concat.
+1. `python ../shared/render.py source FRAMES <scene 1-6> 15 <9.2, or 9.4 for scene 6> 100 8`
+2. `node ../shared/text.js cues.json <font files dir> TEXT`
+3. `python ../shared/compose.py cues.json FRAMES TEXT OUT <scene>`, then join the segments with FFmpeg concat.
 
 3D is rendered at 720x1280, 15 fps, then motion-interpolated to 30 fps and upscaled; text is native 1080x1920.

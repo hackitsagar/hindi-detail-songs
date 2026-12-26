@@ -1,4 +1,4 @@
-"""compose.py CUES FRAMES_DIR TEXT_DIR OUT_DIR SCENE(1-6) -> silent graded 1080x1920 segment. Scenes are time-stretched to the cue sheet, so
+"""compose.py CUES FRAMES_DIR TEXT_DIR OUT_DIR SCENE -> silent graded 1080x1920 segment. Scenes are time-stretched to the cue sheet, so
 retiming lyrics never needs a 3D re-render. Join with: ffmpeg -f concat ... -c copy -an"""
 import sys, json, subprocess, os, glob
 import numpy as np, cv2
@@ -36,9 +36,9 @@ class Line:
         q = ease((f/FPS-s.t[-1]-.5)/1.0); n = int(q*90)
         if n > 1: cv2.polylines(T, [np.round(s.th[:n]*16).astype(np.int32)], False, 1.0, 5, cv2.LINE_AA, 4)
         R = slice(150, 720); a = np.maximum(A, T)[R]; sh = np.clip(cv2.GaussianBlur(a, (0, 0), 14)*1.05+cv2.GaussianBlur(np.roll(a, 4, 0), (0, 0), 3.5)*.55, 0, .78)*fade
-        z = x[R]*(1-sh[..., None]*np.array([.86, .92, .94], np.float32)); t = T[R][..., None]*fade; z = z*(1-t)+t*np.array([.19, .16, .80], np.float32); t = A[R][..., None]*fade; x[R] = z*(1-t)+t*np.array([.885, .955, 1.0], np.float32); return x
+        z = x[R]*(1-sh[..., None]*np.array([.86, .92, .94], np.float32)); t = T[R][..., None]*fade; z = z*(1-t)+t*np.array(cues.get('accent_bgr', [.19, .16, .80]), np.float32); t = A[R][..., None]*fade; x[R] = z*(1-t)+t*np.array([.885, .955, 1.0], np.float32); return x
 L = [Line(l) for l in cues['lines'] if l['start']*FPS < b and l['end']*FPS > a]; X = 9
-nxt = grade(next(frames(k+1, round(st[k+1]*FPS)-b)), b) if k < 6 and glob.glob(f'{fr}/s{k+1}_0000.png') else None
+nxt = grade(next(frames(k+1, round(st[k+1]*FPS)-b)), b) if k < len(cues['scenes']) and glob.glob(f'{fr}/s{k+1}_0000.png') else None
 os.makedirs(out, exist_ok=True)
 only = [int(v) for v in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 if not only: enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-g', '60', f'{out}/seg{k}.mp4'], stdin=subprocess.PIPE)

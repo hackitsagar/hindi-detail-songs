@@ -1,0 +1,14 @@
+{
+ "_note": "Seconds in the video. rows = when each text row is sung. Video 0.0 = start of the supplied recording.",
+ "status": "measured_from_supplied_audio", "fps": 30, "duration": 69.0, "accent_bgr": [0.24, 0.47, 0.86],
+ "scenes": [{"id":"s1","start":0},{"id":"s2","start":14.2},{"id":"s3","start":24.7},{"id":"s4","start":35.6},{"id":"s5","start":46.4},{"id":"s6","start":57.4}],
+ "lines": [
+  {"id":"L01","start":0.1,"rows":[0.1,0.1],"end":3.2,"text":"पास आइये के हम / नहीं आएंगे बार बार"},
+  {"id":"L02","start":3.4,"rows":[3.4,9.3],"end":13.9,"text":"बाहें गले में डाल के / हम रो लें ज़ार ज़ार"},
+  {"id":"L03","start":14.4,"rows":[14.4,20.2],"end":24.5,"text":"आँखों से फिर ये / प्यार कि बरसात हो न हो"},
+  {"id":"L04","start":24.8,"rows":[24.8,31.2],"end":35.4,"text":"शायद फिर इस जनम में / मुलाक़ात हो न हो"},
+  {"id":"L05","start":35.7,"rows":[35.7,42.05],"end":46.2,"text":"लग जा गले के / फिर ये हसीं रात हो न हो"},
+  {"id":"L06","start":46.6,"rows":[46.6,53.0],"end":57.2,"text":"शायद फिर इस जनम में / मुलाक़ात हो न हो"},
+  {"id":"L07","start":57.5,"rows":[57.5,63.9],"end":67.6,"text":"लग जा गले / ये ये"}
+ ]
+}

@@ -1,6 +1,7 @@
-"""render.py OUTDIR SCENE(1-6) FPS SECONDS [res%] [samples] [frame,frame,...]  -- resumable: skips frames already on disk."""
+"""render.py REEL/source OUTDIR SCENE(1-6) FPS SECONDS [res%] [samples] [frame,frame,...]  -- resumable: skips frames already on disk."""
 import sys, os, time, bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.abspath(sys.argv.pop(1)))
 import scenes
 out, sc, fps, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]); pct = int(sys.argv[5]) if len(sys.argv) > 5 else 100; spp = int(sys.argv[6]) if len(sys.argv) > 6 else 20
 n = round(fps*secs)+1; fr = [int(x) for x in sys.argv[7].split(',')] if len(sys.argv) > 7 else range(n)

@@ -1,0 +1,298 @@
+{
+ "project": "02-yeh-raat",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 2070,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user screen recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "Measured from the supplied audio, not yet confirmed by ear. User asked for an additional version with their song."
+ },
+ "identity": {
+  "foundation": "surreal_first",
+  "premise": "Two people try to hold on to one night while time pulls them apart.",
+  "motif": "One shared shawl",
+  "palette": [
+   "#162448",
+   "#8F8A99",
+   "#D0703A",
+   "#FFF0D2"
+  ],
+  "materials": [
+   "stone",
+   "cloth",
+   "brass",
+   "glass"
+  ],
+  "light_logic": "Cool moonlight against warm lanterns",
+  "continuity": "Navy coat, silver sari with plum blouse, orange shawl"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 426,
+   "purpose": "Come closer: two rooftops drift together and they embrace",
+   "composition": "Two terraces left and right, dark water between",
+   "layers": [
+    {
+     "name": "terraces",
+     "motion": "Glide until they touch"
+    },
+    {
+     "name": "couple",
+     "motion": "Step in and embrace"
+    },
+    {
+     "name": "water",
+     "motion": "Ripples"
+    }
+   ],
+   "camera": "Slow approach",
+   "lighting": "Cool moonlight, warm lanterns",
+   "transition_out": "Quick dissolve",
+   "cue_frames": [
+    3,
+    3,
+    102,
+    279
+   ],
+   "text": [
+    {
+     "content": "पास आइये के हम\nनहीं आएंगे बार बार",
+     "start_frame": 3,
+     "end_frame": 96,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "बाहें गले में डाल के\nहम रो लें ज़ार ज़ार",
+     "start_frame": 102,
+     "end_frame": 417,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L01",
+    "L02"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 426,
+   "end_frame": 741,
+   "purpose": "Tears rise as lights, then rain answers",
+   "composition": "Couple on a wet terrace, lamps behind",
+   "layers": [
+    {
+     "name": "tears",
+     "motion": "Rise from the embrace as warm lights"
+    },
+    {
+     "name": "rain",
+     "motion": "Begins on the word for rain"
+    },
+    {
+     "name": "lamps",
+     "motion": "Breathe gently"
+    }
+   ],
+   "camera": "Slow orbit",
+   "lighting": "Lantern key, blue rim",
+   "transition_out": "Quick dissolve",
+   "cue_frames": [
+    432,
+    606
+   ],
+   "text": [
+    {
+     "content": "आँखों से फिर ये\nप्यार कि बरसात हो न हो",
+     "start_frame": 432,
+     "end_frame": 735,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 741,
+   "end_frame": 1068,
+   "purpose": "Time is running out",
+   "composition": "Couple in the top of an hourglass, tiny homes below",
+   "layers": [
+    {
+     "name": "sand",
+     "motion": "Level sinks beneath them"
+    },
+    {
+     "name": "stream",
+     "motion": "Buries the homes below"
+    },
+    {
+     "name": "couple",
+     "motion": "Hold still"
+    }
+   ],
+   "camera": "Orbit and push in",
+   "lighting": "Amber key against violet dusk",
+   "transition_out": "Quick dissolve",
+   "cue_frames": [
+    744,
+    936
+   ],
+   "text": [
+    {
+     "content": "शायद फिर इस जनम में\nमुलाक़ात हो न हो",
+     "start_frame": 744,
+     "end_frame": 1062,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 1068,
+   "end_frame": 1392,
+   "purpose": "The night is held: the moon clock stops",
+   "composition": "Couple before a giant clock moon",
+   "layers": [
+    {
+     "name": "clock hands",
+     "motion": "Slow, then stop"
+    },
+    {
+     "name": "petals",
+     "motion": "Freeze in the air"
+    },
+    {
+     "name": "moon",
+     "motion": "Brightens"
+    }
+   ],
+   "camera": "Gentle pull back",
+   "lighting": "Moon backlight, warm fill",
+   "transition_out": "Quick dissolve",
+   "cue_frames": [
+    1071,
+    1262
+   ],
+   "text": [
+    {
+     "content": "लग जा गले के\nफिर ये हसीं रात हो न हो",
+     "start_frame": 1071,
+     "end_frame": 1386,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 1392,
+   "end_frame": 1722,
+   "purpose": "The terraces pull apart; the shawl holds",
+   "composition": "Gap opening between them, shawl across",
+   "layers": [
+    {
+     "name": "terraces",
+     "motion": "Drift apart, then ease back"
+    },
+    {
+     "name": "shawl",
+     "motion": "Tightens and holds"
+    },
+    {
+     "name": "city windows",
+     "motion": "Go dark in groups"
+    }
+   ],
+   "camera": "Pull back",
+   "lighting": "Moonlight with one warm source",
+   "transition_out": "Quick dissolve",
+   "cue_frames": [
+    1398,
+    1590
+   ],
+   "text": [
+    {
+     "content": "शायद फिर इस जनम में\nमुलाक़ात हो न हो",
+     "start_frame": 1398,
+     "end_frame": 1716,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s06",
+   "start_frame": 1722,
+   "end_frame": 2070,
+   "purpose": "A last embrace; one lamp left",
+   "composition": "Close embrace opening to the whole night",
+   "layers": [
+    {
+     "name": "city windows",
+     "motion": "Go out one group at a time"
+    },
+    {
+     "name": "stars",
+     "motion": "Appear"
+    },
+    {
+     "name": "water",
+     "motion": "Ripples"
+    }
+   ],
+   "camera": "Long pull back",
+   "lighting": "Lamps fade until one remains",
+   "transition_out": "Fade with the last note",
+   "cue_frames": [
+    1725,
+    1917
+   ],
+   "text": [
+    {
+     "content": "लग जा गले\nये ये",
+     "start_frame": 1725,
+     "end_frame": 2028,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L07"
+   ]
+  }
+ ]
+}
