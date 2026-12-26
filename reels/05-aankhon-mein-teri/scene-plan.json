@@ -1,0 +1,275 @@
+{
+ "project": "05-aankhon-mein-teri",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1206,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "Measured from the supplied audio, not yet confirmed by ear. A with-song version is made separately by request."
+ },
+ "identity": {
+  "foundation": "surreal_first",
+  "premise": "An open-air cinema where the star steps out of the screen and the lover loses his lines.",
+  "motif": "Film, projector light and her gaze",
+  "palette": [
+   "#36254A",
+   "#8F2F3B",
+   "#FFD79A",
+   "#C3B2EA"
+  ],
+  "materials": [
+   "film strip",
+   "velvet",
+   "wood",
+   "still water"
+  ],
+  "light_logic": "Projector gold against plum night; darkness only in the song's silence",
+  "continuity": "Same couple; teal kurta and ruby vest, lavender gown; one red flower"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08",
+   "L09"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 232,
+   "purpose": "The night is a projector and it chooses him",
+   "composition": "Lone seated figure, reel-moon above rooftops",
+   "layers": [
+    {
+     "name": "reel moon",
+     "motion": "Turns"
+    },
+    {
+     "name": "film path",
+     "motion": "Unrolls to his feet"
+    },
+    {
+     "name": "beam",
+     "motion": "Finds his chair"
+    }
+   ],
+   "camera": "Slow push in",
+   "lighting": "Moonlight, then one warm beam",
+   "transition_out": "Short dissolve",
+   "cue_frames": [
+    0,
+    116
+   ],
+   "text": [
+    {
+     "content": "आई ऐसी रात है जो\nबहुत खुशनसीब है",
+     "start_frame": 0,
+     "end_frame": 225,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L01"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 232,
+   "end_frame": 477,
+   "purpose": "The world watches from afar; she steps out of the screen to him",
+   "composition": "Giant screen beyond a crowd with lamps, him in front",
+   "layers": [
+    {
+     "name": "her",
+     "motion": "Waves, walks out, shrinks to his size"
+    },
+    {
+     "name": "crowd",
+     "motion": "Lamps dim, sinks away"
+    }
+   ],
+   "camera": "Follow her in",
+   "lighting": "Screen light becoming key light",
+   "transition_out": "Short dissolve",
+   "cue_frames": [
+    236,
+    285,
+    360
+   ],
+   "text": [
+    {
+     "content": "चाहे जिसे\nदूर से दुनिया",
+     "start_frame": 236,
+     "end_frame": 354,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "वो मेरे क़रीब है",
+     "start_frame": 360,
+     "end_frame": 468,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L02",
+    "L03"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 477,
+   "end_frame": 718,
+   "purpose": "Unsaid things unspool from his heart and curl into a question",
+   "composition": "Couple at the sides, film strip between them",
+   "layers": [
+    {
+     "name": "film strip",
+     "motion": "Unspools, then forms a question mark"
+    },
+    {
+     "name": "couple",
+     "motion": "He falters, she waits"
+    }
+   ],
+   "camera": "Slow pull back",
+   "lighting": "Warm key, violet rim",
+   "transition_out": "Short dissolve",
+   "cue_frames": [
+    480,
+    555,
+    609
+   ],
+   "text": [
+    {
+     "content": "कितना कुछ कहना है\nफिर भी है दिल में",
+     "start_frame": 480,
+     "end_frame": 604,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "सवाल कहीं",
+     "start_frame": 609,
+     "end_frame": 714,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L04",
+    "L05"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 718,
+   "end_frame": 1011,
+   "purpose": "In dreams he says it nightly; awake he hides the flower",
+   "composition": "Lit film-frame rooms, then the real pair",
+   "layers": [
+    {
+     "name": "dream frames",
+     "motion": "Light up, later switch off"
+    },
+    {
+     "name": "flower",
+     "motion": "Offered in dreams, hidden in life"
+    }
+   ],
+   "camera": "Track along the frames, settle on the pair",
+   "lighting": "Frame lights, then a spotlight fading out",
+   "transition_out": "Short dissolve",
+   "cue_frames": [
+    723,
+    770,
+    820,
+    854
+   ],
+   "text": [
+    {
+     "content": "सपनों में जो\nरोज़ कहा है",
+     "start_frame": 723,
+     "end_frame": 816,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "वो फिर से\nकहूं या नहीं",
+     "start_frame": 820,
+     "end_frame": 954,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L06",
+    "L07"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 1011,
+   "end_frame": 1206,
+   "purpose": "Her gaze opens like a second sky",
+   "composition": "Two vast gentle eyes over water, him small below",
+   "layers": [
+    {
+     "name": "eyes",
+     "motion": "Open, blink, look, soften"
+    },
+    {
+     "name": "petals and lights",
+     "motion": "Drift"
+    },
+    {
+     "name": "him",
+     "motion": "Offers the flower at last"
+    }
+   ],
+   "camera": "Slow push in",
+   "lighting": "Amber from the eyes, dusk glow",
+   "transition_out": "Hold and fade with the last note",
+   "cue_frames": [
+    1014,
+    1070,
+    1130
+   ],
+   "text": [
+    {
+     "content": "आँखों में तेरी",
+     "start_frame": 1014,
+     "end_frame": 1065,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "अजबसी अजबसी\nअदाएँ हैं",
+     "start_frame": 1070,
+     "end_frame": 1206,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L08",
+    "L09"
+   ]
+  }
+ ]
+}

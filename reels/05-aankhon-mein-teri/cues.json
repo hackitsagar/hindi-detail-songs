@@ -1,0 +1,16 @@
+{
+ "_note": "Seconds in the video = seconds in the supplied recording. Audio must be faded out by 39.4 s (recorder beeps follow).",
+ "status": "measured_from_supplied_audio", "reference_offset_seconds": 0, "audio_clean_end_in_recording": 39.4, "fps": 30, "duration": 40.2, "accent_bgr": [0.42, 0.70, 0.95],
+ "scenes": [{"id":"s1","start":0},{"id":"s2","start":7.75},{"id":"s3","start":15.9},{"id":"s4","start":23.95},{"id":"s5","start":33.7}],
+ "lines": [
+  {"id":"L01","start":0.0,"rows":[0.0,3.85],"end":7.5,"text":"आई ऐसी रात है जो / बहुत खुशनसीब है"},
+  {"id":"L02","start":7.85,"rows":[7.85,9.5],"end":11.8,"text":"चाहे जिसे / दूर से दुनिया"},
+  {"id":"L03","start":12.0,"rows":[12.0],"end":15.6,"text":"वो मेरे क़रीब है"},
+  {"id":"L04","start":16.0,"rows":[16.0,18.5],"end":20.15,"text":"कितना कुछ कहना है / फिर भी है दिल में"},
+  {"id":"L05","start":20.3,"rows":[20.3],"end":23.8,"text":"सवाल कहीं"},
+  {"id":"L06","start":24.1,"rows":[24.1,25.65],"end":27.2,"text":"सपनों में जो / रोज़ कहा है"},
+  {"id":"L07","start":27.35,"rows":[27.35,28.45],"end":31.8,"text":"वो फिर से / कहूं या नहीं"},
+  {"id":"L08","start":33.8,"rows":[33.8],"end":35.5,"text":"आँखों में तेरी"},
+  {"id":"L09","start":35.65,"rows":[35.65,37.65],"end":40.6,"text":"अजबसी अजबसी / अदाएँ हैं"}
+ ]
+}
