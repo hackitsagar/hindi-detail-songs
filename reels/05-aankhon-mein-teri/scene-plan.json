@@ -3,7 +3,7 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "duration_frames": 1206,
+ "duration_frames": 1193,
  "audio": {
   "status": "verified_reference",
   "reference_filename": "user recording (not stored)",
@@ -14,8 +14,8 @@
  },
  "identity": {
   "foundation": "surreal_first",
-  "premise": "An open-air cinema where the star steps out of the screen and the lover loses his lines.",
-  "motif": "Film, projector light and her gaze",
+  "premise": "What he says freely in dream windows he cannot say in life, until her eyes answer.",
+  "motif": "Illuminated windows",
   "palette": [
    "#36254A",
    "#8F2F3B",
@@ -23,12 +23,12 @@
    "#C3B2EA"
   ],
   "materials": [
-   "film strip",
-   "velvet",
    "wood",
+   "glass light",
+   "cloth",
    "still water"
   ],
-  "light_logic": "Projector gold against plum night; darkness only in the song's silence",
+  "light_logic": "Every feeling is a lit window; darkness only in the song's silence",
   "continuity": "Same couple; teal kurta and ruby vest, lavender gown; one red flower"
  },
  "input_brief": {
@@ -50,20 +50,20 @@
    "id": "s01",
    "start_frame": 0,
    "end_frame": 232,
-   "purpose": "The night is a projector and it chooses him",
-   "composition": "Lone seated figure, reel-moon above rooftops",
+   "purpose": "Windows wake one by one; the last and brightest falls on him",
+   "composition": "Him alone facing a dark arched window",
    "layers": [
     {
-     "name": "reel moon",
-     "motion": "Turns"
+     "name": "windows",
+     "motion": "Light up one by one"
     },
     {
-     "name": "film path",
-     "motion": "Unrolls to his feet"
+     "name": "him",
+     "motion": "Wrings his hands, glances about"
     },
     {
-     "name": "beam",
-     "motion": "Finds his chair"
+     "name": "great window",
+     "motion": "Lights on the word for fortunate"
     }
    ],
    "camera": "Slow push in",
@@ -90,16 +90,20 @@
    "id": "s02",
    "start_frame": 232,
    "end_frame": 477,
-   "purpose": "The world watches from afar; she steps out of the screen to him",
-   "composition": "Giant screen beyond a crowd with lamps, him in front",
+   "purpose": "The world watches one window from afar; she steps out of it to him",
+   "composition": "Arched window beyond a crowd with lamps",
    "layers": [
     {
+     "name": "window",
+     "motion": "Opens"
+    },
+    {
      "name": "her",
-     "motion": "Waves, walks out, shrinks to his size"
+     "motion": "Waves, walks out to his size"
     },
     {
      "name": "crowd",
-     "motion": "Lamps dim, sinks away"
+     "motion": "Sinks away"
     }
    ],
    "camera": "Follow her in",
@@ -135,16 +139,20 @@
    "id": "s03",
    "start_frame": 477,
    "end_frame": 718,
-   "purpose": "Unsaid things unspool from his heart and curl into a question",
-   "composition": "Couple at the sides, film strip between them",
+   "purpose": "Unsaid things pour out as a ribbon of little lit windows and curl into a question",
+   "composition": "Couple in profile, ribbon between them",
    "layers": [
     {
-     "name": "film strip",
-     "motion": "Unspools, then forms a question mark"
+     "name": "ribbon",
+     "motion": "Unspools, forms a question mark"
     },
     {
-     "name": "couple",
-     "motion": "He falters, she waits"
+     "name": "him",
+     "motion": "Wrings hands, looks down"
+    },
+    {
+     "name": "her",
+     "motion": "Blinks, waits"
     }
    ],
    "camera": "Slow pull back",
@@ -180,16 +188,20 @@
    "id": "s04",
    "start_frame": 718,
    "end_frame": 1011,
-   "purpose": "In dreams he says it nightly; awake he hides the flower",
-   "composition": "Lit film-frame rooms, then the real pair",
+   "purpose": "Dream windows show him confident; real life shows him hesitate",
+   "composition": "Lit window rooms, then the real pair",
    "layers": [
     {
-     "name": "dream frames",
-     "motion": "Light up, later switch off"
+     "name": "dream rooms",
+     "motion": "He offers the flower, they dance"
     },
     {
-     "name": "flower",
-     "motion": "Offered in dreams, hidden in life"
+     "name": "him",
+     "motion": "Rubs neck, breaks eye contact, hides the flower"
+    },
+    {
+     "name": "town windows",
+     "motion": "Go dark one by one"
     }
    ],
    "camera": "Track along the frames, settle on the pair",
@@ -225,25 +237,25 @@
   {
    "id": "s05",
    "start_frame": 1011,
-   "end_frame": 1206,
-   "purpose": "Her gaze opens like a second sky",
-   "composition": "Two vast gentle eyes over water, him small below",
+   "end_frame": 1193,
+   "purpose": "Their eyes meet; one unbroken move enters the window reflected in her eye",
+   "composition": "Two-shot to face to reflection",
    "layers": [
     {
-     "name": "eyes",
-     "motion": "Open, blink, look, soften"
+     "name": "her",
+     "motion": "Looks up, blinks, holds his gaze"
     },
     {
-     "name": "petals and lights",
+     "name": "reflection",
+     "motion": "Both of them in a lit window, flower given"
+    },
+    {
+     "name": "petals",
      "motion": "Drift"
-    },
-    {
-     "name": "him",
-     "motion": "Offers the flower at last"
     }
    ],
-   "camera": "Slow push in",
-   "lighting": "Amber from the eyes, dusk glow",
+   "camera": "The most impressive move: orbit, push to her face, pass into the reflection in her eye",
+   "lighting": "Window light on her face, then the warm window inside the reflection",
    "transition_out": "Hold and fade with the last note",
    "cue_frames": [
     1014,
@@ -261,7 +273,7 @@
     {
      "content": "अजबसी अजबसी\nअदाएँ हैं",
      "start_frame": 1070,
-     "end_frame": 1206,
+     "end_frame": 1193,
      "source": "user_supplied",
      "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
