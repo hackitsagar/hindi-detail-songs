@@ -1,0 +1,119 @@
+{
+  "project": "original-silent-reel",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_frames": 450,
+  "audio": {
+    "status": "provisional",
+    "reference_filename": null,
+    "reference_start_seconds": null,
+    "export_audio": false,
+    "text_source": "none"
+  },
+  "identity": {
+    "foundation": "balanced",
+    "premise": "A small original world undergoes an emotionally meaningful transformation.",
+    "motif": "A lantern on a miniature garden path",
+    "palette": [
+      "#19283E",
+      "#416957",
+      "#E7A94D",
+      "#F3E8D4"
+    ],
+    "materials": [
+      "weathered stone",
+      "painted wood",
+      "glass"
+    ],
+    "light_logic": "Warm practical lantern against cool twilight",
+    "continuity": "Keep path geography, lantern design and anonymous traveler coherent."
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "start_frame": 0,
+      "end_frame": 90,
+      "purpose": "Immediate hook: reveal lantern reflection before physical lantern.",
+      "composition": "Portrait view, foreground pool, hero reflection in central safe area, far garden.",
+      "layers": [
+        {
+          "name": "foreground water",
+          "motion": "Small ripples spread outward"
+        },
+        {
+          "name": "hero lantern",
+          "motion": "Warm reflection follows ripple"
+        },
+        {
+          "name": "distant foliage",
+          "motion": "Subtle independent leaf sway"
+        }
+      ],
+      "camera": "Restrained low dolly toward pool",
+      "lighting": "Cool dusk, warm practical source, physically motivated reflection",
+      "transition_out": "Foreground stone edge occludes camera",
+      "cue_frames": [],
+      "text": [],
+      "line_ids": []
+    },
+    {
+      "id": "s02",
+      "start_frame": 90,
+      "end_frame": 270,
+      "purpose": "Evolve visual premise: a tiny traveler reaches the lantern.",
+      "composition": "Side-tracking path, layered leaves and actor silhouette.",
+      "layers": [
+        {
+          "name": "traveler",
+          "motion": "Controlled step and weight shift"
+        },
+        {
+          "name": "foreground leaves",
+          "motion": "Wind moves leaves at varied phases"
+        },
+        {
+          "name": "lamp",
+          "motion": "Light output changes gently"
+        }
+      ],
+      "camera": "Sideways tracking in coherent direction",
+      "lighting": "Warm light on nearby path with cool ambient shadow",
+      "transition_out": "Matched shape on lamp rim",
+      "cue_frames": [],
+      "text": [],
+      "line_ids": []
+    },
+    {
+      "id": "s03",
+      "start_frame": 270,
+      "end_frame": 450,
+      "purpose": "Resolution: additional lights reveal a way forward.",
+      "composition": "High view with winding path, clear focal traveler.",
+      "layers": [
+        {
+          "name": "practical lamps",
+          "motion": "Sequential illumination along path"
+        },
+        {
+          "name": "actor",
+          "motion": "Turns toward lit path"
+        },
+        {
+          "name": "plants",
+          "motion": "Independent restrained leaf motion"
+        }
+      ],
+      "camera": "Slow pull back then settle",
+      "lighting": "Lamps cast local shadows and reflections",
+      "transition_out": "End on resolved tableau",
+      "cue_frames": [],
+      "text": [],
+      "line_ids": []
+    }
+  ],
+  "input_brief": {
+    "mode": "theme_only",
+    "line_ids": []
+  }
+}
