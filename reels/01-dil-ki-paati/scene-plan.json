@@ -72,22 +72,21 @@
    "camera": "Slow crane-forward following the writer",
    "lighting": "Low warm sun, glowing heart in the nib",
    "transition_out": "Quick dissolve from evening page to dusk",
-   "cue_frames": [
-    9,
-    144
-   ],
+   "cue_frames": [],
    "text": [
     {
      "content": "फूलों के रंग से\nदिल की कलम से",
      "start_frame": 9,
      "end_frame": 135,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "तुझको लिखी\nरोज़ पाती",
      "start_frame": 144,
      "end_frame": 270,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
    ],
    "line_ids": [
@@ -118,22 +117,21 @@
    "camera": "Restrained push past the lamp",
    "lighting": "Blue dusk against practical lamps",
    "transition_out": "Quick dissolve from her lamp to village lamps",
-   "cue_frames": [
-    285,
-    420
-   ],
+   "cue_frames": [],
    "text": [
     {
      "content": "कैसे बताऊँ\nकिस किस तरह से",
      "start_frame": 285,
      "end_frame": 411,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "पल पल मुझे\nतू सताती",
      "start_frame": 420,
      "end_frame": 546,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
    ],
    "line_ids": [
@@ -164,22 +162,21 @@
    "camera": "Descending drift behind the sleeper",
    "lighting": "Night to dawn sweep",
    "transition_out": "Quick dissolve from quilt to thread",
-   "cue_frames": [
-    561,
-    696
-   ],
+   "cue_frames": [],
    "text": [
     {
      "content": "तेरे ही सपने\nलेकर के सोया",
      "start_frame": 561,
      "end_frame": 687,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "तेरी ही यादों में\nजागा",
      "start_frame": 696,
      "end_frame": 822,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
    ],
    "line_ids": [
@@ -210,22 +207,21 @@
    "camera": "Slow orbit",
    "lighting": "Warm key, cool rim",
    "transition_out": "Quick dissolve from glass beads to rain",
-   "cue_frames": [
-    837,
-    972
-   ],
+   "cue_frames": [],
    "text": [
     {
      "content": "तेरे खयालों में\nउलझा रहा यूँ",
      "start_frame": 837,
      "end_frame": 963,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "जैसे के माला में\nधागा",
      "start_frame": 972,
      "end_frame": 1098,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
    ],
    "line_ids": [
@@ -260,22 +256,21 @@
    "camera": "Orbit and descend",
    "lighting": "Soft sun plus brief flashes inside the cloud",
    "transition_out": "Quick dissolve from paired figures to paired figures",
-   "cue_frames": [
-    1113,
-    1248
-   ],
+   "cue_frames": [],
    "text": [
     {
      "content": "हाँ बादल बिजली\nचंदन पानी",
      "start_frame": 1113,
      "end_frame": 1239,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "जैसा अपना प्यार",
      "start_frame": 1248,
      "end_frame": 1374,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
    ],
    "line_ids": [
@@ -310,29 +305,28 @@
    "camera": "Push through every arch, settle, gentle pull back",
    "lighting": "Shaded arches to open sunrise",
    "transition_out": "End on resolved tableau",
-   "cue_frames": [
-    1389,
-    1530,
-    1665
-   ],
+   "cue_frames": [],
    "text": [
     {
      "content": "लेना होगा जनम हमें\nकई कई बार",
      "start_frame": 1389,
      "end_frame": 1521,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "हाँ इतना मदिर इतना मधुर\nतेरा मेरा प्यार",
      "start_frame": 1530,
      "end_frame": 1656,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     },
     {
      "content": "लेना होगा जनम हमें\nकई कई बार",
      "start_frame": 1665,
      "end_frame": 1794,
-     "source": "user_supplied"
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
     }
    ],
    "line_ids": [
