@@ -1,0 +1,19 @@
+{
+ "_note": "Seconds in the video. rows = when each text row is sung. Recording second 0.66 = video 0.0 (the glitch before 1.41 s is muted).",
+ "status": "measured_from_supplied_audio", "reference_offset_seconds": 0.66, "audio_clean_start_in_recording": 1.41,
+ "fps": 30, "duration": 39.0, "accent_bgr": [0.55, 0.30, 0.90],
+ "scenes": [{"id":"s1","start":0},{"id":"s2","start":8.45},{"id":"s3","start":13.1},{"id":"s4","start":18.1},{"id":"s5","start":26.4},{"id":"s6","start":30.0}],
+ "lines": [
+  {"id":"L01","start":1.0,"rows":[1.0,2.9],"end":5.0,"text":"लट बिखराए / चुनरिया बिछाए"},
+  {"id":"L02","start":5.35,"rows":[5.35,6.2],"end":7.35,"text":"बैठी हूँ मैं / तेरे लिए"},
+  {"id":"L03","start":7.46,"rows":[7.46],"end":8.42,"text":"हो"},
+  {"id":"L04","start":8.52,"rows":[8.52,10.2],"end":13.0,"text":"आजा पिया / तोहे प्यार दूँ"},
+  {"id":"L05","start":13.3,"rows":[13.3,15.54],"end":17.9,"text":"हो गोरी बैयाँ / तोपे वार दूँ"},
+  {"id":"L06","start":18.25,"rows":[18.25,20.45],"end":22.65,"text":"किसलिए तू / इतना उदास"},
+  {"id":"L07","start":22.85,"rows":[22.85,24.75],"end":26.35,"text":"सुखे सुखे होंठ / अंखियों में प्यास"},
+  {"id":"L08","start":26.55,"rows":[26.55,27.35],"end":28.85,"text":"किसलिए / किसलिए"},
+  {"id":"L09","start":28.96,"rows":[28.96],"end":29.98,"text":"हो"},
+  {"id":"L10","start":30.1,"rows":[30.1,31.75],"end":34.6,"text":"आजा पिया / तोहे प्यार दूँ"},
+  {"id":"L11","start":34.95,"rows":[34.95],"end":38.7,"text":"हो गोरी बैयाँ"}
+ ]
+}

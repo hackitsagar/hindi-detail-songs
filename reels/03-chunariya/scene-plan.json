@@ -1,0 +1,335 @@
+{
+ "project": "03-chunariya",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1170,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user screen recording (not stored)",
+  "reference_start_seconds": 0.66,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "Measured from the supplied audio, not yet confirmed by ear. A with-song version is made separately by request."
+ },
+ "identity": {
+  "foundation": "surreal_first",
+  "premise": "A dupatta offered in love becomes whatever he needs: road, shelter, water and sail.",
+  "motif": "One rose dupatta with a gold border",
+  "palette": [
+   "#DD3F7C",
+   "#1F7A62",
+   "#FBBD84",
+   "#8B9296"
+  ],
+  "materials": [
+   "cloth",
+   "wood",
+   "cracked earth",
+   "water"
+  ],
+  "light_logic": "Golden hour, drained to grey for his sadness, then restored",
+  "continuity": "Open hair, emerald skirt, marigold blouse; ochre kurta, maroon vest"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08",
+   "L09",
+   "L10",
+   "L11"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 253,
+   "purpose": "Dupatta sweeps past the lens, then unrolls into a road; she waits as lamps light",
+   "composition": "She sits on a takht, valley beyond",
+   "layers": [
+    {
+     "name": "dupatta",
+     "motion": "Clears the lens, unrolls to the horizon"
+    },
+    {
+     "name": "hair",
+     "motion": "Streams in the wind, swells on the breathing pause"
+    },
+    {
+     "name": "diyas",
+     "motion": "Light one by one"
+    }
+   ],
+   "camera": "Rise and drift",
+   "lighting": "Low golden sun",
+   "transition_out": "Cut along the road",
+   "cue_frames": [
+    30,
+    87,
+    160,
+    186,
+    224
+   ],
+   "text": [
+    {
+     "content": "लट बिखराए\nचुनरिया बिछाए",
+     "start_frame": 30,
+     "end_frame": 150,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "बैठी हूँ मैं\nतेरे लिए",
+     "start_frame": 160,
+     "end_frame": 220,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "हो",
+     "start_frame": 224,
+     "end_frame": 253,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L01",
+    "L02",
+    "L03"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 253,
+   "end_frame": 393,
+   "purpose": "The road becomes a wave and carries him to her",
+   "composition": "He walks the dupatta, she is on the hill",
+   "layers": [
+    {
+     "name": "dupatta",
+     "motion": "Swells beneath him"
+    },
+    {
+     "name": "traveller",
+     "motion": "Walks, then is lifted"
+    }
+   ],
+   "camera": "Follow behind",
+   "lighting": "Low golden sun",
+   "transition_out": "Cut to the hilltop",
+   "cue_frames": [
+    256,
+    306
+   ],
+   "text": [
+    {
+     "content": "आजा पिया\nतोहे प्यार दूँ",
+     "start_frame": 256,
+     "end_frame": 390,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 393,
+   "end_frame": 543,
+   "purpose": "Her open arms; the dupatta becomes a canopy",
+   "composition": "Two figures meeting among flowers",
+   "layers": [
+    {
+     "name": "couple",
+     "motion": "Meet and embrace"
+    },
+    {
+     "name": "dupatta",
+     "motion": "Flies up into a shelter"
+    },
+    {
+     "name": "lamps",
+     "motion": "Appear beneath it"
+    }
+   ],
+   "camera": "Slow orbit back",
+   "lighting": "Rose dusk with hanging lamps",
+   "transition_out": "Hard cut from colour to grey",
+   "cue_frames": [
+    399,
+    466
+   ],
+   "text": [
+    {
+     "content": "हो गोरी बैयाँ\nतोपे वार दूँ",
+     "start_frame": 399,
+     "end_frame": 537,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 543,
+   "end_frame": 792,
+   "purpose": "His sadness: a boat stranded in a dry river",
+   "composition": "Lone figure in a boat on cracked earth",
+   "layers": [
+    {
+     "name": "figure",
+     "motion": "Head sinks, then lifts"
+    },
+    {
+     "name": "dupatta",
+     "motion": "Slips in as the only colour"
+    },
+    {
+     "name": "dust",
+     "motion": "Drifts"
+    }
+   ],
+   "camera": "Orbit and close in",
+   "lighting": "Flat dusty daylight",
+   "transition_out": "Match on the boat",
+   "cue_frames": [
+    548,
+    614,
+    686,
+    742
+   ],
+   "text": [
+    {
+     "content": "किसलिए तू\nइतना उदास",
+     "start_frame": 548,
+     "end_frame": 680,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "सुखे सुखे होंठ\nअंखियों में प्यास",
+     "start_frame": 686,
+     "end_frame": 790,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L06",
+    "L07"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 792,
+   "end_frame": 900,
+   "purpose": "She asks why; the dupatta becomes water",
+   "composition": "She stands beside the boat",
+   "layers": [
+    {
+     "name": "water",
+     "motion": "Rises on the breathing pause"
+    },
+    {
+     "name": "dupatta",
+     "motion": "Spreads into the riverbed"
+    },
+    {
+     "name": "couple",
+     "motion": "He turns to her"
+    }
+   ],
+   "camera": "Pull back",
+   "lighting": "Grey warms to gold",
+   "transition_out": "Match on the boat",
+   "cue_frames": [
+    796,
+    820,
+    869
+   ],
+   "text": [
+    {
+     "content": "किसलिए\nकिसलिए",
+     "start_frame": 796,
+     "end_frame": 866,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "हो",
+     "start_frame": 869,
+     "end_frame": 899,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L08",
+    "L09"
+   ]
+  },
+  {
+   "id": "s06",
+   "start_frame": 900,
+   "end_frame": 1170,
+   "purpose": "The dupatta is a sail; she holds him as they drift",
+   "composition": "Boat centre, low sun, lamps on the water",
+   "layers": [
+    {
+     "name": "sail",
+     "motion": "Fills with wind"
+    },
+    {
+     "name": "couple",
+     "motion": "Lean together"
+    },
+    {
+     "name": "diyas and lotuses",
+     "motion": "Bob on the water"
+    }
+   ],
+   "camera": "Long pull back",
+   "lighting": "Golden sunset",
+   "transition_out": "Linger with no hard ending",
+   "cue_frames": [
+    903,
+    952,
+    1048
+   ],
+   "text": [
+    {
+     "content": "आजा पिया\nतोहे प्यार दूँ",
+     "start_frame": 903,
+     "end_frame": 1038,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    },
+    {
+     "content": "हो गोरी बैयाँ",
+     "start_frame": 1048,
+     "end_frame": 1161,
+     "source": "user_supplied",
+     "placement": "Upper centre, inside x 140-940 / y 270-620"
+    }
+   ],
+   "line_ids": [
+    "L10",
+    "L11"
+   ]
+  }
+ ]
+}
