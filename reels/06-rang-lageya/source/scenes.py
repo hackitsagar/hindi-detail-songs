@@ -265,7 +265,7 @@ def world():
             for r_ in range(3): s_ = .05*r_/2*math.sin(T*3+ph+r_)*(1+gust); w = .085*(1-r_/2)+.004; V += [(p[0]-w, p[1]+s_, p[2]-.12*r_), (p[0]+w, p[1]+s_*1.2, p[2]-.12*r_)]
         setv(bu, V)
         # traffic: wheels turn exactly with the distance travelled
-        t_ = lambda t0, v, T=T: v*max(0, T-t0-.45*(1-math.exp(-max(0, T-t0)/.45))); TV = float(np.interp(T, _tt, _tv)); v1 = smooth(13.9, 14.8, T); drive(A1, .35+t_(13.7, 2.15, TV), T, v1); drive(A2, t_(16.0, 2.25, TV)+1.45, T, smooth(16.0, 16.8, T)); L0 = float(RD[-1]); drive(C1, 14.5+t_(13.0, 1.55), T, 1 if T > 13 else 0); drive(C2, 26.0+t_(13.0, 1.55), T, 1 if T > 13 else 0)
+        t_ = lambda t0, v, T=T: v*max(0, T-t0-.45*(1-math.exp(-max(0, T-t0)/.45))); TV = float(np.interp(T, _tt, _tv)); v1 = smooth(13.9, 14.8, T); drive(A1, .35+t_(13.7, 2.15, TV), T, v1); drive(A2, t_(16.0, 2.25, TV)+1.45, T, smooth(16.0, 16.8, T)); L0 = float(RD[-1]); drive(C1, 28.0+t_(13.0, 1.55), T, 1 if T > 13 else 0); drive(C2, 22.0+t_(13.0, 1.55), T, 1 if T > 13 else 0)
         # water, steam, birds, boats
         q = (jp+T*.95) % 1; fo = smooth(16.0, 17.2, T); C = np.stack([js*2.35+jr*q*np.cos(ja), .7+jr*q*np.sin(ja), 1.40+fo*(1.75*q-2.55*q*q)], 1); setv(jets, blobs(C, .030*fo*np.sin(np.pi*np.clip(q, .04, .96))**.4+.0002)); q = (pf[:, 0]+T*.16) % 1; C = np.array([chim[i % 8] for i in range(60)])+np.stack([.45*q*q+.08*np.sin(T+pf[:, 1]*6), .1*np.sin(T*.8+pf[:, 2]*6)*q, 1.25*q], 1); setv(puff, blobs(C, .11*np.sqrt(q)*(1-q)*2*smooth(9.8, 11, T)*(1-.6*smooth(17, 20, T))+.0002))
         fl = np.clip((T-10.6-bp/TAU*2.0)/2.2, 0, 1); fl = fl*fl*(3-2*fl); an = bp+T*.55; cy = np.interp(T, [12, 18, 24, 36], [-9, -5, -3, 0]); O = np.stack([br*np.cos(an), cy+br*np.sin(an)*.9, bh+.4*np.sin(T+bp)], 1); C = bs*(1-fl[:, None])+O*fl[:, None]; hd = np.where(fl > .02, an, bp); V = []
@@ -280,7 +280,7 @@ def world():
                 for b_ in np.linspace(0, 1, 7): w = (1-a_)*.95+.03; V.append((.16*math.sin(pi*b_)*(1-a_*.6)*(1+.4*math.sin(T*1.4+ph)), .08-b_*w, .35+1.25*a_))
             setv(s_, V)
         # sunlight becomes waves that roll over the roofs
-        W_on = smooth(22.9, 23.8, T)*(1-smooth(26.9, 28.0, T)); WA.default_value = 1.05*W_on
+        W_on = smooth(22.9, 23.8, T)*(1-smooth(26.9, 28.0, T)); WA.default_value = 1.05*W_on*(1-.5*smooth(25.6, 26.4, T))
         for i, o in enumerate(wv):
             o.hide_render = W_on < .01
             if W_on < .01: continue
