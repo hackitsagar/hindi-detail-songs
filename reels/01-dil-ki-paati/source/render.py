@@ -1,0 +1,16 @@
+"""render.py OUTDIR SCENE(1-6) FPS SECONDS [res%] [samples] [frame,frame,...]  -- resumable: skips frames already on disk."""
+import sys, os, time, bpy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scenes
+out, sc, fps, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]); pct = int(sys.argv[5]) if len(sys.argv) > 5 else 100; spp = int(sys.argv[6]) if len(sys.argv) > 6 else 20
+n = round(fps*secs)+1; fr = [int(x) for x in sys.argv[7].split(',')] if len(sys.argv) > 7 else range(n)
+t0 = time.time(); up = scenes.SCENES[sc-1](); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
+c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_quality = 'FAST'; c.denoising_prefilter = 'FAST'; c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 8
+c.sample_clamp_indirect = 4; c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1; c.seed = 7
+s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 720, 1280, pct; s.render.use_persistent_data = True
+s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .6
+s.render.image_settings.file_format = 'PNG'; s.render.image_settings.compression = 20; os.makedirs(out, exist_ok=True); print('BUILD %.1f' % (time.time()-t0), flush=True)
+for i in fr:
+    p = f'{out}/s{sc}_{i:04d}.png'
+    if os.path.exists(p) and len(sys.argv) <= 7: continue
+    t = time.time(); up(min(1, i/(fps*secs)), i/fps); s.render.filepath = p; bpy.ops.render.render(write_still=True); print(f'FRAME s{sc} {i} {time.time()-t:.1f}s', flush=True)

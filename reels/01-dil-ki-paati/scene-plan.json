@@ -1,0 +1,345 @@
+{
+ "project": "01-dil-ki-paati",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1800,
+ "audio": {
+  "status": "provisional",
+  "reference_filename": null,
+  "reference_start_seconds": null,
+  "export_audio": false,
+  "text_source": "user_supplied"
+ },
+ "identity": {
+  "foundation": "balanced",
+  "premise": "A daily letter becomes the thread that carries two people through dreams, thoughts, nature and many lifetimes.",
+  "motif": "Letters and one red thread",
+  "palette": [
+   "#2F6A70",
+   "#B8405A",
+   "#ECC49A",
+   "#EFE0C2"
+  ],
+  "materials": [
+   "paper",
+   "painted clay and cloth",
+   "worn wood",
+   "glass and copper"
+  ],
+  "light_logic": "Warm practical windows and low sun against cool dusk",
+  "continuity": "Same two dolls: teal vest and ivory kurta; rose sari with gold border. Red thread in most scenes."
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08",
+   "L09",
+   "L10",
+   "L11",
+   "L12",
+   "L13"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 276,
+   "purpose": "Hook: the heart becomes a pen; flowers rise from the written line toward her lit house",
+   "composition": "Giant pen and tiny writer left/centre, her house mid-distance, sky kept clear for text",
+   "layers": [
+    {
+     "name": "pen and writer",
+     "motion": "Walks and writes along the page"
+    },
+    {
+     "name": "flowers",
+     "motion": "Spring up behind the nib in sequence"
+    },
+    {
+     "name": "letters",
+     "motion": "New envelopes settle on the tied stack"
+    }
+   ],
+   "camera": "Slow crane-forward following the writer",
+   "lighting": "Low warm sun, glowing heart in the nib",
+   "transition_out": "Quick dissolve from evening page to dusk",
+   "cue_frames": [
+    9,
+    144
+   ],
+   "text": [
+    {
+     "content": "फूलों के रंग से\nदिल की कलम से",
+     "start_frame": 9,
+     "end_frame": 135,
+     "source": "user_supplied"
+    },
+    {
+     "content": "तुझको लिखी\nरोज़ पाती",
+     "start_frame": 144,
+     "end_frame": 270,
+     "source": "user_supplied"
+    }
+   ],
+   "line_ids": [
+    "L01",
+    "L02"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 276,
+   "end_frame": 552,
+   "purpose": "Longing: letters leave him but keep circling back; thread cannot yet cross",
+   "composition": "Balcony foreground left, gap of water, her house right",
+   "layers": [
+    {
+     "name": "letters",
+     "motion": "Flap outward, then swirl back round him"
+    },
+    {
+     "name": "thread",
+     "motion": "Reaches toward her and stops short"
+    },
+    {
+     "name": "her window light",
+     "motion": "Warms late in the shot"
+    }
+   ],
+   "camera": "Restrained push past the lamp",
+   "lighting": "Blue dusk against practical lamps",
+   "transition_out": "Quick dissolve from her lamp to village lamps",
+   "cue_frames": [
+    285,
+    420
+   ],
+   "text": [
+    {
+     "content": "कैसे बताऊँ\nकिस किस तरह से",
+     "start_frame": 285,
+     "end_frame": 411,
+     "source": "user_supplied"
+    },
+    {
+     "content": "पल पल मुझे\nतू सताती",
+     "start_frame": 420,
+     "end_frame": 546,
+     "source": "user_supplied"
+    }
+   ],
+   "line_ids": [
+    "L03",
+    "L04"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 552,
+   "end_frame": 828,
+   "purpose": "Sleeping and waking: quilt folds are a village; it remains at dawn",
+   "composition": "Behind the pillow, quilt hills to the horizon",
+   "layers": [
+    {
+     "name": "sleeper",
+     "motion": "Breathes, then sits up"
+    },
+    {
+     "name": "village windows",
+     "motion": "Glow at night, fade at dawn"
+    },
+    {
+     "name": "flowers",
+     "motion": "Bloom across the quilt on waking"
+    }
+   ],
+   "camera": "Descending drift behind the sleeper",
+   "lighting": "Night to dawn sweep",
+   "transition_out": "Quick dissolve from quilt to thread",
+   "cue_frames": [
+    561,
+    696
+   ],
+   "text": [
+    {
+     "content": "तेरे ही सपने\nलेकर के सोया",
+     "start_frame": 561,
+     "end_frame": 687,
+     "source": "user_supplied"
+    },
+    {
+     "content": "तेरी ही यादों में\nजागा",
+     "start_frame": 696,
+     "end_frame": 822,
+     "source": "user_supplied"
+    }
+   ],
+   "line_ids": [
+    "L05",
+    "L06"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 828,
+   "end_frame": 1104,
+   "purpose": "Tangled thoughts become a mala of memories",
+   "composition": "Figure on a spool framed by the thread",
+   "layers": [
+    {
+     "name": "thread",
+     "motion": "Tangle loosens into one loop"
+    },
+    {
+     "name": "glass beads",
+     "motion": "Arrive one by one with tiny memories"
+    },
+    {
+     "name": "figure",
+     "motion": "Turns, then looks up"
+    }
+   ],
+   "camera": "Slow orbit",
+   "lighting": "Warm key, cool rim",
+   "transition_out": "Quick dissolve from glass beads to rain",
+   "cue_frames": [
+    837,
+    972
+   ],
+   "text": [
+    {
+     "content": "तेरे खयालों में\nउलझा रहा यूँ",
+     "start_frame": 837,
+     "end_frame": 963,
+     "source": "user_supplied"
+    },
+    {
+     "content": "जैसे के माला में\nधागा",
+     "start_frame": 972,
+     "end_frame": 1098,
+     "source": "user_supplied"
+    }
+   ],
+   "line_ids": [
+    "L07",
+    "L08"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 1104,
+   "end_frame": 1380,
+   "purpose": "Cloud and lightning, sandalwood and water: natural pairs, like the two of them",
+   "composition": "Cotton cloud over a copper bowl with an island",
+   "layers": [
+    {
+     "name": "cloud and lightning",
+     "motion": "Flashes glow from within"
+    },
+    {
+     "name": "water",
+     "motion": "Turns gold as sandalwood spreads"
+    },
+    {
+     "name": "couple",
+     "motion": "Turn to each other under one umbrella"
+    },
+    {
+     "name": "rain",
+     "motion": "Falls around the umbrella"
+    }
+   ],
+   "camera": "Orbit and descend",
+   "lighting": "Soft sun plus brief flashes inside the cloud",
+   "transition_out": "Quick dissolve from paired figures to paired figures",
+   "cue_frames": [
+    1113,
+    1248
+   ],
+   "text": [
+    {
+     "content": "हाँ बादल बिजली\nचंदन पानी",
+     "start_frame": 1113,
+     "end_frame": 1239,
+     "source": "user_supplied"
+    },
+    {
+     "content": "जैसा अपना प्यार",
+     "start_frame": 1248,
+     "end_frame": 1374,
+     "source": "user_supplied"
+    }
+   ],
+   "line_ids": [
+    "L09",
+    "L10"
+   ]
+  },
+  {
+   "id": "s06",
+   "start_frame": 1380,
+   "end_frame": 1800,
+   "purpose": "Many births: the same two meet in every arch, closer each time, then together",
+   "composition": "Nested arches on one axis opening to a blossom tree",
+   "layers": [
+    {
+     "name": "camera path past couples",
+     "motion": "Each pair stands nearer than the last"
+    },
+    {
+     "name": "petals",
+     "motion": "Drift with the breeze"
+    },
+    {
+     "name": "final couple",
+     "motion": "Lean together"
+    },
+    {
+     "name": "sari and tree",
+     "motion": "Move in the wind"
+    }
+   ],
+   "camera": "Push through every arch, settle, gentle pull back",
+   "lighting": "Shaded arches to open sunrise",
+   "transition_out": "End on resolved tableau",
+   "cue_frames": [
+    1389,
+    1530,
+    1665
+   ],
+   "text": [
+    {
+     "content": "लेना होगा जनम हमें\nकई कई बार",
+     "start_frame": 1389,
+     "end_frame": 1521,
+     "source": "user_supplied"
+    },
+    {
+     "content": "हाँ इतना मदिर इतना मधुर\nतेरा मेरा प्यार",
+     "start_frame": 1530,
+     "end_frame": 1656,
+     "source": "user_supplied"
+    },
+    {
+     "content": "लेना होगा जनम हमें\nकई कई बार",
+     "start_frame": 1665,
+     "end_frame": 1794,
+     "source": "user_supplied"
+    }
+   ],
+   "line_ids": [
+    "L11",
+    "L12",
+    "L13"
+   ]
+  }
+ ]
+}
