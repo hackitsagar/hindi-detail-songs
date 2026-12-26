@@ -249,7 +249,7 @@ def s5():
         for i in range(7): P.append((P[-1][0]+rr.uniform(-.17, .17), .5+rr.uniform(-.1, .1), P[-1][2]-.19))
         q, g, _ = merge([tube_d(P, np.linspace(.03, .008, 8), 6), tube_d([P[3], (P[3][0]+.2, .5, P[3][2]-.17), (P[3][0]+.26, .5, P[3][2]-.38)], [.016, .011, .004], 5)]); bolts.append(add('bolt', q, g, bg_m))
     rn = [(R.uniform(-1.9, 1.9), R.uniform(-.9, 1.7), R.random(), R.uniform(.85, 1.2)) for _ in range(150)]; rm = bpy.data.meshes.new('drop'); q, g = tube_d([(0, 0, 0), (0, 0, .13)], [.004, .009], 5); rm.from_pydata([tuple(x) for x in q], [], g); rm.materials.append(mat('rainm', '#dbe8f5', .1, .02, 3, 0, emit=.35)); ro = [inst(rm) for _ in rn]
-    fl = [(.20, 0), (.235, 0), (.42, 1), (.70, 0), (.725, 1)]
+    fl = [(.218, 0), (.25, 0), (.47, 1), (.80, 0)]
     def up(u, t):
         nz.inputs['W'].default_value = t*.1; rad = lerp(.1, 2.3, smooth(.18, .95, u)); mr.inputs[1].default_value = rad-1.9; mr.inputs[2].default_value = rad-.9
         for h in phs: h.default_value = -t*5
@@ -310,9 +310,9 @@ def s6():
     T = spline([(-.2, -6, .03), (.35, -2, .03), (-.3, 3, .03), (.32, 8, .03), (-.28, 13, .03), (.2, 18, .04), (-.15, 20.6, gz(0, 20.6)+.03), (.12, 22.2, gz(0, 22.2)+.03), (0, 22.86, gz(0, 23)+.1), (0, 22.97, gz(0, 23)+.8)], 260); tube(T, .028, M('thread'), 7)
     pt = bpy.data.meshes.new('pt'); v, f = petal_ring(1, .1, .035, .02); pt.from_pydata(v, [], f); pt.materials.append(M('pink')); pet = [(inst(pt, scale=R.uniform(.7, 1.3)), R.uniform(-3.4, 3.4), R.uniform(12, 26), R.random(), R.random()*6) for _ in range(130)]
     def up(u, t):
-        k = min(1, u/.66); k = .32*k+.68*(k*k*(3-2*k)) if k < 1 else 1; y = lerp(-6.2, 15.7, k)-.0; q = smooth(.66, 1, u); y += lerp(0, -1.5, q); 
+        k = min(1, u/.70); k = .32*k+.68*(k*k*(3-2*k)) if k < 1 else 1; y = lerp(-6.2, 15.7, k)-.0; q = smooth(.70, 1.15, u); y += lerp(0, -1.5, q); 
         for p, i in dolls: setv(p, pallu_v(t+i))
-        setv(wp, pallu_v(t, 1.3)); lean = smooth(.74, .9, u); h2.rotation_euler = (0, -.24*lean, .1*lean); h1.rotation_euler = (0, .16*lean, -.12*lean); gt.rotation_euler = (.006*math.sin(t*.9), .008*math.sin(t*.7), 0)
+        setv(wp, pallu_v(t, 1.3)); lean = smooth(.72, .92, u); h2.rotation_euler = (0, -.24*lean, .1*lean); h1.rotation_euler = (0, .16*lean, -.12*lean); gt.rotation_euler = (.006*math.sin(t*.9), .008*math.sin(t*.7), 0)
         for o, x, yy, p, ph in pet: z = (p-t*.045) % 1; o.location = (x+.5*math.sin(t*.8+ph)-1.2*(1-z), yy+.3*math.cos(t*.6+ph), .1+4.6*z); o.rotation_euler = (t*1.3+ph, t*.9+ph, ph); o.hide_render = o.location[1] < y+2.6
         aim(cam, (.12*math.sin(k*9)*(1-k), y, lerp(1.75, 1.95, k)+.35*q), (0, y+7.3, lerp(1.85, 2.5, k)+.25*q), lerp(42, 38, k), lerp(6.5, 7.4, k)+1.5*q, 3.6)
     return up

@@ -5,20 +5,23 @@ Style: miniature world + surreal poetry. Motif: letters and one red thread.
 
 | Scene | Time | Lines | Picture |
 |---|---|---|---|
-| 1 | 0.0–9.2 | L01–L02 | Heart-pen writes; flowers grow from the ink |
-| 2 | 9.2–18.4 | L03–L04 | Letters circle back; the thread cannot cross yet |
-| 3 | 18.4–27.6 | L05–L06 | Quilt hills are his dream; still there at dawn |
-| 4 | 27.6–36.8 | L07–L08 | Tangled thread becomes a mala of memories |
-| 5 | 36.8–46.0 | L09–L10 | Cloud/lightning, sandalwood/water, the couple |
-| 6 | 46.0–60.0 | L11–L13 | Same couple in every birth, then one garden |
+| 1 | 0.0-12.2 | L01-L02 | Heart-pen writes; flowers grow from the ink |
+| 2 | 12.2-21.9 | L03-L04 | Letters circle back; the thread cannot cross yet |
+| 3 | 21.9-31.7 | L05-L06 | Quilt hills are his dream; still there at dawn |
+| 4 | 31.7-40.75 | L07-L08 | Tangled thread becomes a mala of memories |
+| 5 | 40.75-50.6 | L09-L10 | Cloud/lightning, sandalwood/water, the couple |
+| 6 | 50.6-60.0 | L11 | Same couple in every birth, then one garden |
 
-**Timing is provisional**: no audio was supplied, so lyrics are evenly paced, not synced.
-To sync, edit `cues.json` and rerun `source/text.js` and `source/compose.py`; the 3D frames are reused.
+## Adding the song in Instagram
+Video 0:00 = the first held note, just before the singing. The first lyric is sung at 2.7 s.
+Timing was measured from the supplied recording (audio is not stored here) and still needs a check by ear.
+L12 and L13 are not sung within that recording, so they are not shown.
+To adjust, edit `cues.json` and rerun `source/text.js` and `source/compose.py`; the 3D frames are reused.
 
 ## Rebuild
 Needs Python 3.13 with `bpy numpy opencv-python-headless`, Node with Playwright, FFmpeg, and the npm font
 `@fontsource/tiro-devanagari-hindi` (OFL).
-1. `python source/render.py FRAMES <scene 1-6> 15 <9.2, or 14 for scene 6> 100 8`
+1. `python source/render.py FRAMES <scene 1-6> 15 <9.2, or 9.4 for scene 6> 100 8`
 2. `node source/text.js cues.json <font files dir> TEXT`
 3. `python source/compose.py cues.json FRAMES TEXT OUT <scene>`, then join the segments with FFmpeg concat.
 

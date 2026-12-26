@@ -23,17 +23,17 @@ def grade(f, i):
 ease = lambda u: (lambda q: q*q*(3-2*q))(min(1, max(0, u)))
 class Line:
     def __init__(s, l):
-        s.s, s.e = l['start']*FPS, l['end']*FPS; s.rows = []
+        s.s, s.e = l['start']*FPS, l['end']*FPS; s.rows = []; s.t = l['rows']
         for r, t in enumerate(l['text'].split('/')):
             im = cv2.imread(f"{tx}/{l['id']}_{r}.png", cv2.IMREAD_UNCHANGED); al = im[..., 3].astype(np.float32)/255; c = np.where(al.max(0) > .02)[0]; s.rows.append((al, c[0], c[-1]))
         s.y0 = 385-58*len(s.rows)-52
         w = max(r[2]-r[1] for r in s.rows)*.5; xs = np.linspace(540-w/2, 540+w/2, 90); s.th = np.stack([xs, s.y0+116*len(s.rows)+76+4.5*np.sin((xs-540)/26)*np.sin((xs-540+w/2)/w*np.pi)], 1)
     def draw(s, x, f):
-        if not s.s <= f < s.e: return x
+        if not s.s-3 <= f < s.e: return x
         fade = ease((s.e-f)/(.32*FPS)); A = np.zeros((H, W), np.float32); T = np.zeros((H, W), np.float32)
         for r, (al, c0, c1) in enumerate(s.rows):
-            u = (f-s.s)/FPS-.0-.62*r; g = min(1, max(0, u/.95)); fr_ = c0-90+(c1-c0+180)*(g*(2-g)); m = np.clip((fr_-np.arange(W))/90, 0, 1); y = s.y0+116*r+round(12*(1-ease(u/.9))); A[y:y+220] = np.maximum(A[y:y+220], al*m)
-        q = ease(((f-s.s)/FPS-.9)/1.2); n = int(q*90)
+            u = f/FPS-s.t[r]+.10; g = min(1, max(0, u/.8)); fr_ = c0-90+(c1-c0+180)*(g*(2-g)); m = np.clip((fr_-np.arange(W))/90, 0, 1); y = s.y0+116*r+round(12*(1-ease(u/.9))); A[y:y+220] = np.maximum(A[y:y+220], al*m)
+        q = ease((f/FPS-s.t[-1]-.5)/1.0); n = int(q*90)
         if n > 1: cv2.polylines(T, [np.round(s.th[:n]*16).astype(np.int32)], False, 1.0, 5, cv2.LINE_AA, 4)
         R = slice(150, 720); a = np.maximum(A, T)[R]; sh = np.clip(cv2.GaussianBlur(a, (0, 0), 14)*1.05+cv2.GaussianBlur(np.roll(a, 4, 0), (0, 0), 3.5)*.55, 0, .78)*fade
         z = x[R]*(1-sh[..., None]*np.array([.86, .92, .94], np.float32)); t = T[R][..., None]*fade; z = z*(1-t)+t*np.array([.19, .16, .80], np.float32); t = A[R][..., None]*fade; x[R] = z*(1-t)+t*np.array([.885, .955, 1.0], np.float32); return x
@@ -47,7 +47,6 @@ for i, f in enumerate(frames(k, N)):
     x = grade(f, a+i)
     if nxt is not None and i >= N-X: w = (i-(N-X)+1)/(X+1); x = x*(1-w)+nxt*w
     for l in L: x = l.draw(x, a+i)
-    if k == 6 and i >= N-9: x = x*(1-.0*(i-(N-9))/9)
     y = (np.clip(x, 0, 1)*255+.5).astype(np.uint8)
     if only: cv2.imwrite(f'{out}/c{k}_{i:04d}.png', y)
     else: enc.stdin.write(y.tobytes())
