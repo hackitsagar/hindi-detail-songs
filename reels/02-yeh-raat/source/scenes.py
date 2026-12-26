@@ -210,7 +210,7 @@ def s6():
     def up(u, t):
         w.default_value = t*.2+9; p.pose(1, t); c = smooth(.05, .88, u)
         for i, e in enumerate(G): e.default_value = 3.2*(1-smooth(.28+.07*i, .33+.07*i, u))
-        wn.default_value = 5*(1-.93*smooth(.6, .72, u)); b[1].data.energy = 22*(1-smooth(.66, .72, u)); a[1].data.energy = 24; se.default_value = 5*smooth(.45, .8, u); mo.data.energy = 1.3-.35*c
+        wn.default_value = 5*(1-.93*smooth(.6, .72, u)); b[1].data.energy = 22*(1-smooth(.66, .72, u)); a[1].data.energy = 24; se.default_value = 5*smooth(.45, .8, u); bpy.data.objects['stars'].hide_render = bool(se.default_value < .25); mo.data.energy = 1.3-.35*c
         aim(cam, (lerp(.55, -.5, c), lerp(-3.3, -12.2, c), lerp(1.55, 2.7, c)), (lerp(.02, 0, c), 0, lerp(1.62, 3.2, c)), 44, lerp(3.1, 12, c), 3.0)
     return up
 SCENES = [s1, s2, s3, s4, s5, s6]
