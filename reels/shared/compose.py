@@ -26,7 +26,7 @@ class Line:
         s.s, s.e = l['start']*FPS, l['end']*FPS; s.rows = []; s.t = l['rows']
         for r, t in enumerate(l['text'].split('/')):
             im = cv2.imread(f"{tx}/{l['id']}_{r}.png", cv2.IMREAD_UNCHANGED); al = im[..., 3].astype(np.float32)/255; c = np.where(al.max(0) > .02)[0]; s.rows.append((al, c[0], c[-1]))
-        s.y0 = 385-58*len(s.rows)-52
+        s.y0 = 385-58*len(s.rows)-52+l.get('dy', 0)
         w = max(r[2]-r[1] for r in s.rows)*.5; xs = np.linspace(540-w/2, 540+w/2, 90); s.th = np.stack([xs, s.y0+116*len(s.rows)+76+4.5*np.sin((xs-540)/26)*np.sin((xs-540+w/2)/w*np.pi)], 1)
     def draw(s, x, f):
         if not s.s-3 <= f < s.e: return x
