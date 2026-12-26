@@ -114,6 +114,7 @@ def world():
         E_('wordg')[1].default_value = 1.7*(1-.55*fall*(1-smooth(15.2, 16.2, T)))-.4*w4
         gx.location = C; gx.scale = (sc,)*3; gx.rotation_euler = (tl+cl*.75, 0, 0); gx.rotation_euler = (Matrix.Rotation(-(tl+cl*.75), 3, 'X') @ Matrix.Rotation(-rot, 3, 'Y')).to_euler(); hd = T < 25.0
         for o in gx.children: o.hide_render = hd or (o.name.startswith('neb') and cl > .93)
+        for o in fe.children: o.hide_render = T < 20.62   # unlit stars would show as black dots
         mm.inputs[1].default_value = 1.15*un*(1-cl); fe.location = (0, 0, rise*.985 if T > 20 else 0); E_('fars')[1].default_value = 2.5*smooth(20.6, 23.5, T)*(1-.72*cl)
         for i, (o, x, y, z) in enumerate(pls): q = smooth(25.3+.3*i, 27+.3*i, T)*(1-smooth(30.0, 31.6, T)); o.location = (x*(1.8-.8*q), y, rise+z); o.scale = (max(.001, q),)*3; o.rotation_euler = (0, 0, T*.12)
         ps.data.energy = 1.6*smooth(25, 26.5, T)*(1-smooth(30, 31.8, T)); sp.data.energy = 13000*(1-smooth(20.6, 24, T)); key.data.energy = (70+80*smooth(21.5, 23.5, T))*(1-.35*cl); rim.data.energy = 60+130*smooth(24.8, 26.5, T)*(1-.6*cl); pl.location = (0, .1, 1.25); pl.data.energy = 9*smooth(31, 32.4, T); E_('bwin')[1].default_value = 3.4*smooth(9.0, 12, T)+.10
