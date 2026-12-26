@@ -54,6 +54,21 @@ def arch_d(w, h, t, d, n=18, half=0):
         parts += [box_d(t, d, s, (sd*(w/2+t/2), 0, s/2)), box_d(t*1.35, d*1.2, .12, (sd*(w/2+t/2), 0, .06)), box_d(t*1.3, d*1.2, .09, (sd*(w/2+t/2), 0, s))]; A = np.linspace(0, pi/2, n//2+1)
         for a, b in zip(A[:-1], A[1:]): m = (a+b)/2; parts.append(xf(box_d(t, d, (w/2+t/2)*(b-a)*1.02), (sd*(w/2+t/2)*math.cos(m), 0, s+(w/2+t/2)*math.sin(m)), (0, -sd*m, 0)))
     return merge(parts)[:2]
+class Eyes:
+    """bead eyes with lids; set(open, look)"""
+    def __init__(s, h, lash=False, hero=0):
+        s.b = []; s.l = []; bead = mat('bead', '#130c10', .06, .1, 3, 0, spec=.8, haze=False); R_ = .026
+        for q in (-1, 1):
+            e = empty((q*.056, .151, .234), (0, 0, -q*.30), parent=h)
+            if q != hero: b = ball((R_, R_*.72, R_*1.08), bead, (0, 0, 0), 18, parent=e); k = ball((.0052, .004, .0062), glow('catch', '#ffe6bd', 1.1), (-.008, .0165, .010), 8, parent=e); s.b.append((b, k))
+            v, f = ball_d((R_*1.16, R_*(.9 if q != hero else 1.12), R_*1.2), 20); v = np.asarray(v); f = [tuple(x) for x in f if min(v[list(x)][:, 2]) > -.001]; l = empty(parent=e); add('lid', v, f, M('skin'), parent=l)
+            if lash:
+                P = [tube_d(np.array([(R_*1.12*math.sin(a), R_*.92*math.cos(a), 0), (R_*1.75*math.sin(a+.12*q), R_*1.5*math.cos(a), .004)]), np.array([.0013, .0004]), 5) for a in np.linspace(-1.15, 1.15, 9)]; P.append(tube_d(np.array([(R_*1.17*math.sin(a), R_*.93*math.cos(a), 0) for a in np.linspace(-1.4, 1.4, 14)]), np.full(14, .0018), 5)); v, f, _ = merge(P); add('lash', v, f, M('hair'), parent=l)
+            s.l.append(l); tube([(q*.056+.030*c, .163-.022*abs(q*.056+.03*c)/.09, .284+.007*(1-c*c)) for c in np.linspace(-1, 1, 7)], .0045 if lash else .0065, M('hair'), 5, parent=h)
+    def set(s, o=1, lx=0, lz=0):
+        for l in s.l: l.rotation_euler = (lerp(-1.05, .42, o), 0, 0)
+        for b, k in s.b: b.location = (lx*.006, 0, lz*.006); k.location = (-.008+lx*.006, .0165, .010+lz*.006)
+def blink(t, *at): return 1-sum(math.exp(-((t-a)/.075)**2) for a in at)
 class Walker:
     """The traveller: feet planted by inverse kinematics, knees bend, arms swing, scarf and kurta trail."""
     def __init__(s, sc=.5):
@@ -206,7 +221,7 @@ def world():
     NF = 220; cf = add('front', np.zeros((NF*7, 3)), grid_faces(NF, 7)+[((NF-1)*7+j, (NF-1)*7+j+1, j+1, j) for j in range(6)], liq); NG = 1100; gc = [mat('gul%d' % i, c, .55, .05, 5, 0, emit=.22) for i, c in enumerate(('#ff3f86', '#ff9a2e', '#ffd84a', '#25c4c0', '#8f6be0'))]; gul = add('gul', np.zeros((NG*len(dv), 3)), [tuple(i+len(dv)*k for i in f) for k in range(NG) for f in df], gc, mi=[k % 5 for k in range(NG) for _ in df]); gu = rs.uniform(0, 1, (NG, 6)); CH |= {'gul%d' % i for i in range(5)}
     NP = 420; pet = add('pet', np.zeros((NP*4, 3)), [(4*i, 4*i+1, 4*i+2, 4*i+3) for i in range(NP)], pc[:3], mi=[i % 3 for i in range(NP)]); pu = rs.uniform(0, 1, (NP, 6))
     # ---- people ----
-    him_ = Walker(.5); she = Girl((0, 1.75, .5), pi, .47); VL = []
+    him_ = Walker(.5); she = Girl((0, 1.75, .5), pi, .47); ey = Eyes(him_.h); ey2 = Eyes(she.h, lash=True); VL = []
     for i, (x, y, r, k) in enumerate(((-1.75, -7.15, -1.2, 0), (1.80, -5.2, 1.3, 1), (-3.2, -.6, -1.0, 1), (3.0, -.9, 1.1, 0))): e, *_ = (him if k == 0 else her)((x, y, .5), r, .46, **({'vest': 'teal', 'kurta': 'wall', 'seed': i} if k == 0 else {'sari': ('rose', 'violet')[i % 2], 'blouse': 'mari'})); VL.append((e, 13.2+i*1.1, i))
     A1, A2, C1, C2 = Vehicle('auto', '#2f9d6a'), Vehicle('auto', '#2f7fc0'), Vehicle('car', '#f3e2bd'), Vehicle('car', '#e8697d'); RP = [(1.55, -14.2), (1.5, -13.2), (1.0, -12.2), (.86, -11), (.86, -5.4), (1.2, -3.9)]+[(4.3*math.cos(a), .8+4.3*math.sin(a)) for a in np.linspace(-1.05, TAU*2-1.05, 60)]; RS = spline([(x, y, .515) for x, y in RP], 1800); RD = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(RS, axis=0), axis=1))])
     _tt = np.linspace(0, 36, 3601); _tv = np.cumsum((1-sm(27.4, 28.6, _tt)+sm(31.7, 32.7, _tt)))*.01-.01   # rickshaws wait while the couple meet
@@ -244,6 +259,7 @@ def world():
         x, y, z = PT.boy(T); dT = 1/60; x2, y2, _ = PT.boy(T+dT); x1, y1, _ = PT.boy(T-dT) if T > dT else (x, y, z); sp = math.hypot(x2-x1, y2-y1)/(2*dT if T > dT else dT); d = PT.bdist(T); on = smooth(14.35, 14.7, T)*(1-smooth(17.0, 17.8, T)); spin = TAU*smooth(14.75, 16.15, T); hop = .16*abs(math.sin(pi*(T-14.23)/.56))*smooth(14.2, 14.4, T)*(1-smooth(17.0, 17.4, T)); look = .55*math.sin((T-2.1)*2.2)*smooth(2.1, 2.5, T)*(1-smooth(3.9, 4.3, T)); reach = smooth(3.1, 3.7, T)*(1-smooth(4.25, 4.6, T)); sway = .15*math.sin(T*2.6)
         up2 = smooth(23.8, 24.6, T)*(1-smooth(27.0, 27.8, T)); hold = smooth(29.7, 31.15, T); H = (((-.42-.1*sway, .10, 1.62), (.42-.1*sway, .10, 1.62+sway*.3), on) if on > 0 else ((-.25, .12, .82), (.24, .50, 1.22), reach) if reach > 0 else ((-.44, .16, 1.30+.10*sway), (.44, .16, 1.30-.10*sway), up2) if up2 > 0 else ((-.13, .50, 1.05), (.13, .50, 1.05), hold)); him_.pose(T, x, y, z, spin+.12*look, d, sp, hop, H, (.16*on+.18*up2-.10*reach+.22*smooth(9.4, 10.2, T)*(1-smooth(11.6, 12.4, T))+.05*hold+.02*math.sin(T*1.6), look+.35*math.sin(T*1.1)*smooth(9.2, 10, T)*(1-smooth(12, 13, T))), .05*hold-.05*up2)
         # she comes out to meet him
+        ey.set(1.15*blink(T, 1.9, 5.2, 8.6, 12.7, 15.0, 16.55, 19.6, 24.4, 28.6, 30.3, 32.9, 34.4)); ey2.set(1.1*blink(T, 11.8, 17.3, 21.0, 26.2, 28.9, 30.9, 33.4, 34.9))
         gx, gy = PT.girl(T); gv = abs(PT.girl(T+.05)[1]-PT.girl(T-.05)[1])/.1; w = min(1, gv/.5); she.r.location = (0, gy, .505+.012*w*abs(math.sin(T*7.5))); she.r.rotation_euler = (-.05*w+.03*hold, .025*w*math.sin(T*7.5), pi); s_ = .16*w*math.sin(T*7.5); she.arms((lerp(-.25, -.13, hold), lerp(.10+s_, .50, hold), lerp(.85, 1.08, hold)), (lerp(.25, .13, hold), lerp(.10-s_, .50, hold), lerp(.85, 1.08, hold))); she.h.rotation_euler = (.10*hold+.02*math.sin(T*1.4), 0, .04*math.sin(T*.9)); she.hair(T, .30+.16*math.sin(T*1.3)+.35*smooth(31.2, 31.6, T))
         kl = PT.cam(T)[0]; key.location = (kl[0], kl[1], kl[2]+.7); key.data.energy = 11*smooth(12.4, 13.4, T)*(1-smooth(17.6, 18.6, T))+15*smooth(27.4, 29.6, T)*(1-smooth(31.8, 32.6, T)); wl.location = (0, (y+gy)/2, 1.06); wl.data.energy = 5*smooth(30.0, 31.1, T)+9*smooth(31.15, 31.35, T)*(1-smooth(32.2, 33.4, T))
         for e, t0, i in VL: k = smooth(t0, t0+.5, T); e.rotation_euler = (0, .05*math.sin(T*3.2+i)*k, e.rotation_euler.z); [ARMS[e.name][1]((lerp(.27, .36, k)+.09*k*math.sin(T*8+i), .08, lerp(.80, 1.62, k)))]

@@ -41,7 +41,7 @@ class Line:
         for X, Y in ((0, 0), (CW, 0), (CW, CH), (0, CH)): q = c+ax*(X/S-540)*px*ZOOM+ay*(200-Y/S)*px*ZOOM; P.append((W/2+q[0]/q[2]*F, H/2-q[1]/q[2]*F, q[2]))
         Hm = cv2.getPerspectiveTransform(np.float32([(0, 0), (CW, 0), (CW, CH), (0, CH)]), np.float32([p[:2] for p in P])); C = s.canvas(T); A = cv2.warpPerspective(C, Hm, (W, H), flags=cv2.INTER_AREA)
         if A.max() < .01: return x
-        fade = ease((s.e-T)/.30); w = P[0][2]+(P[1][2]-P[0][2])*np.clip((xx-P[0][0])/(P[1][0]-P[0][0]), 0, 1); vis = np.clip((z-w)/(.04*D)+1, 0, 1) if z is not None else 1; R = slice(90, 790); A = (A*vis)[R]; vis = vis[R] if z is not None else 1
+        fade = ease((s.e-T)/.30); w = P[0][2]+(P[1][2]-P[0][2])*np.clip((xx-P[0][0])/(P[1][0]-P[0][0]), 0, 1); vis = np.clip((z-w)/(.04*D)+1, 0, 1) if z is not None and s.id != 'L05' else np.ones((H, W), np.float32); R = slice(90, 790); A = (A*vis)[R]; vis = vis[R]
         ex = np.zeros_like(A); k = 1 if yaw >= 0 else -1
         for j in range(1, 5): ex = np.maximum(ex, np.roll(np.roll(A, j, 0), k*(j//2), 1))
         sh = np.clip(cv2.GaussianBlur(A, (0, 0), 16)*1.0+cv2.GaussianBlur(np.roll(A, 5, 0), (0, 0), 4)*.55, 0, .74)*fade*vis; y = x[R]*(1-sh[..., None]*np.array([.84, .90, .93], np.float32)); e = (ex*fade*.85)[..., None]; y = y*(1-e)+e*np.array([.20, .13, .30], np.float32); t = (A*fade)[..., None]; col = np.array([.87, .955, 1.0], np.float32)*(1.0-.10*((yy[R]-300)/300)[..., None])
