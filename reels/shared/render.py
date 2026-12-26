@@ -10,8 +10,17 @@ c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.u
 c.sample_clamp_indirect = 4; c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1; c.seed = 7
 s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 720, 1280, pct; s.render.use_persistent_data = True
 s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .6
-s.render.image_settings.file_format = 'PNG'; s.render.image_settings.compression = 20; os.makedirs(out, exist_ok=True); print('BUILD %.1f' % (time.time()-t0), flush=True)
+s.render.image_settings.file_format = 'PNG'; s.render.image_settings.compression = 20; os.makedirs(out, exist_ok=True); DEPTH = os.environ.get('DEPTH') == '1'   # also save camera depth (uint16, 1/500 unit) so typography can stand behind scene objects
+if DEPTH: s.view_layers[0].use_pass_z = True; import numpy as np, OpenEXR
+def fmt(png):
+    f = s.render.image_settings; f.media_type = 'IMAGE' if png else 'MULTI_LAYER_IMAGE'; f.file_format = 'PNG' if png else 'OPEN_EXR_MULTILAYER'
+    if not png: f.color_depth = '32'
+print('BUILD %.1f' % (time.time()-t0), flush=True)
 for i in fr:
     p = f'{out}/s{sc}_{i:04d}.png'
     if os.path.exists(p) and len(sys.argv) <= 7: continue
-    t = time.time(); up(min(1, i/(fps*secs)), i/fps); s.render.filepath = p; bpy.ops.render.render(write_still=True); print(f'FRAME s{sc} {i} {time.time()-t:.1f}s', flush=True)
+    t = time.time(); up(min(1, i/(fps*secs)), i/fps); 
+    if DEPTH:
+        x = p[:-4]+'.exr'; fmt(False); s.render.filepath = x; bpy.ops.render.render(write_still=True); fmt(True); bpy.data.images['Render Result'].save_render(p+'.tmp.png', scene=s); z = np.asarray([p_ for p_ in OpenEXR.File(x).parts if 'Depth' in p_.header['name']][0].channels['ViewLayer.Depth.Z'].pixels); np.savez_compressed(p[:-4]+'.npz', z=np.clip(z.astype(np.float32)*500, 0, 65535).astype(np.uint16)); os.remove(x); os.replace(p+'.tmp.png', p)
+    else: s.render.filepath = p; bpy.ops.render.render(write_still=True)
+    print(f'FRAME s{sc} {i} {time.time()-t:.1f}s', flush=True)

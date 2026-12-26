@@ -1,0 +1,400 @@
+{
+ "project": "06-rang-lageya",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1066,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "Measured from the supplied audio, not yet confirmed by ear."
+ },
+ "identity": {
+  "foundation": "miniature_first",
+  "premise": "A traveller crosses an unfinished city that completes itself through love, and finds it was a heart.",
+  "motif": "Colour returning to a built world",
+  "palette": [
+   "#A7B1C1",
+   "#D9862B",
+   "#E84F7A",
+   "#25C4C0"
+  ],
+  "materials": [
+   "painted plaster",
+   "stone",
+   "cloth",
+   "water"
+  ],
+  "light_logic": "Cold mist to noon to dusk; full colour only when their hands meet",
+  "continuity": "One unbroken camera move through one fixed city; same traveller throughout"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 132,
+   "purpose": "An incomplete city: pieces drift apart in mist and he stands where the road ends",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "curtain and lantern",
+     "motion": "Billow and swing in the foreground"
+    },
+    {
+     "name": "traveller",
+     "motion": "Walks, stops at the edge, looks both ways, reaches out"
+    },
+    {
+     "name": "fragments",
+     "motion": "Houses, columns and stones bob on the water"
+    },
+    {
+     "name": "sea",
+     "motion": "Flows and reflects"
+    }
+   ],
+   "camera": "Pass through a broken window, then track beside him",
+   "lighting": "Cold mist",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    2,
+    28
+   ],
+   "text": [
+    {
+     "content": "के तेरे बिन\nआधा सा हुआ",
+     "start_frame": 2,
+     "end_frame": 129,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L01"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 132,
+   "end_frame": 266,
+   "purpose": "The promise completes itself: a bridge assembles under each step",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "bridge stones",
+     "motion": "Fly in, overshoot, settle ahead of his foot"
+    },
+    {
+     "name": "traveller",
+     "motion": "Climbs the bridge, scarf trailing"
+    },
+    {
+     "name": "gate halves",
+     "motion": "Slide together and lock"
+    },
+    {
+     "name": "water",
+     "motion": "Moving reflections"
+    }
+   ],
+   "camera": "Side tracking, then down and underneath the bridge",
+   "lighting": "Mist thins",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    134,
+    188
+   ],
+   "text": [
+    {
+     "content": "अधूरा कोई\nवादा सा हुआ",
+     "start_frame": 134,
+     "end_frame": 261,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L02"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 266,
+   "end_frame": 367,
+   "purpose": "A sleeping street shows first signs of life",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "banner",
+     "motion": "Unfurls with the lyric printed on the cloth"
+    },
+    {
+     "name": "pigeons",
+     "motion": "Peck, then take off"
+    },
+    {
+     "name": "windows and sprouts",
+     "motion": "Light and push up one by one"
+    },
+    {
+     "name": "traveller",
+     "motion": "Walks and looks around"
+    }
+   ],
+   "camera": "Rise from under the bridge, follow through the gate",
+   "lighting": "First warm light",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    267
+   ],
+   "text": [
+    {
+     "content": "जो पहले कुछ कम था",
+     "start_frame": 267,
+     "end_frame": 366,
+     "source": "user_supplied",
+     "placement": "Printed on a cloth banner across the street"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 367,
+   "end_frame": 555,
+   "purpose": "The street wakes with him: shutters, flowers, traffic",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "traveller",
+     "motion": "Skips, spins, arms up"
+    },
+    {
+     "name": "shutters and curtains",
+     "motion": "Open and blow outward in sequence"
+    },
+    {
+     "name": "flowers and leaves",
+     "motion": "Bloom and grow"
+    },
+    {
+     "name": "rickshaws",
+     "motion": "Drive past, wheels turning with distance"
+    }
+   ],
+   "camera": "Controlled orbit around him",
+   "lighting": "Clear morning sun, moving shadows",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    368,
+    435
+   ],
+   "text": [
+    {
+     "content": "दीवाना मैं आज\nज़्यादा हुआ",
+     "start_frame": 368,
+     "end_frame": 546,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 555,
+   "end_frame": 692,
+   "purpose": "The city is revealed as a heart: a place to belong",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "cars",
+     "motion": "Circle the square"
+    },
+    {
+     "name": "boats",
+     "motion": "Drift and rock"
+    },
+    {
+     "name": "birds",
+     "motion": "Circle the tower"
+    },
+    {
+     "name": "bunting and trees",
+     "motion": "Sway"
+    }
+   ],
+   "camera": "Crane from street level to high above",
+   "lighting": "Bright noon",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    555,
+    600
+   ],
+   "text": [
+    {
+     "content": "रहने को मिल गया\nतेरे दिल का शहेर",
+     "start_frame": 555,
+     "end_frame": 692,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s06",
+   "start_frame": 692,
+   "end_frame": 826,
+   "purpose": "Sunlight becomes cool translucent waves over the roofs",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "light waves",
+     "motion": "Roll over the city"
+    },
+    {
+     "name": "trees, boats, bunting",
+     "motion": "Answer each wave"
+    },
+    {
+     "name": "light motes",
+     "motion": "Rise"
+    },
+    {
+     "name": "traveller",
+     "motion": "Opens his arms"
+    }
+   ],
+   "camera": "Descend through the waves to the square",
+   "lighting": "Golden light turning to water",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    693,
+    756
+   ],
+   "text": [
+    {
+     "content": "है यहाँ धूप भी\nजैसे ठंडी ल़हेर",
+     "start_frame": 693,
+     "end_frame": 820,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s07",
+   "start_frame": 826,
+   "end_frame": 936,
+   "purpose": "The day turns gently and she walks out to meet him",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "clock hands",
+     "motion": "Turn through the hours"
+    },
+    {
+     "name": "she",
+     "motion": "Walks to him, hair and dress moving"
+    },
+    {
+     "name": "window and street lamps",
+     "motion": "Come on"
+    },
+    {
+     "name": "fountains",
+     "motion": "Flow"
+    }
+   ],
+   "camera": "Low orbit around the square, ending on their hands",
+   "lighting": "Golden hour to dusk, shadows sweep",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    826,
+    874
+   ],
+   "text": [
+    {
+     "content": "वक़्त ऐसे हुआ\nमेहेरबान",
+     "start_frame": 826,
+     "end_frame": 922,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L07"
+   ]
+  },
+  {
+   "id": "s08",
+   "start_frame": 936,
+   "end_frame": 1066,
+   "purpose": "Hands meet and living colour floods the whole city",
+   "composition": "Figure or city in the lower two thirds, open space above for lyrics",
+   "layers": [
+    {
+     "name": "colour front",
+     "motion": "A wet wave runs through streets, walls and sea"
+    },
+    {
+     "name": "pigment and petals",
+     "motion": "Burst and fall"
+    },
+    {
+     "name": "couple",
+     "motion": "Hold hands; scarf and hair blow"
+    },
+    {
+     "name": "bell",
+     "motion": "Rings"
+    }
+   ],
+   "camera": "Rise from the couple to the full heart",
+   "lighting": "Warm dusk with coloured bounce",
+   "transition_out": "Continuous take, no cut",
+   "cue_frames": [
+    936,
+    978
+   ],
+   "text": [
+    {
+     "content": "के रंग लगेया\nइश्क़ दा",
+     "start_frame": 936,
+     "end_frame": 1066,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre, x 140-940 / y 230-620"
+    }
+   ],
+   "line_ids": [
+    "L08"
+   ]
+  }
+ ]
+}
