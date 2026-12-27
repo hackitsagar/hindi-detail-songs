@@ -59,7 +59,7 @@ def eyes(i, river):
         q = f'{fr}/s1_{4000+i:04d}.png'
         if not os.path.exists(q): return river
         river = load(4000+i)
-    u = (i-X0+1)/(X1-X0+1); w = 7*np.sin(np.pi*u); mx, my = xx+w*np.sin(yy/21+i*.45), yy+w*.7*np.sin(xx/33+yy/90+i*.35); A = cv2.remap(face.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); B = cv2.remap(river.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); m = u*u*(3-2*u); m = np.clip(m+(B.mean(2)/255-.4)*.5*np.sin(np.pi*u), 0, 1)[..., None]; return A*(1-m)+B*m
+    u = (i-X0+1)/(X1-X0+1); w = 7*np.sin(np.pi*u); mx, my = xx+w*np.sin(yy/21+i*.45), yy+w*.7*np.sin(xx/33+yy/90+i*.35); mx, my = mx.astype(np.float32), my.astype(np.float32); A = cv2.remap(face.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); B = cv2.remap(river.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); m = u*u*(3-2*u); m = np.clip(m+(B.mean(2)/255-.4)*.5*np.sin(np.pi*u), 0, 1)[..., None]; return A*(1-m)+B*m
 if __name__ == '__main__':
     L = [Line(l) for l in cues['lines'] if 'words' in l]; os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     if not only: enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', out], stdin=subprocess.PIPE)

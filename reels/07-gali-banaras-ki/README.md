@@ -10,7 +10,7 @@ ear. Least certain: the first 0.4 s, 14.7-18.4 s, and everything after 26.7 s.
     SCALE=2 node ../shared/text.js cues.json FONTDIR TEXT
     python source/finish.py cues.json FRAMES TEXT out.mp4 0 954
 
-Frames 3303-3314 are overlap frames of the stall shot, needed for the eyes-to-river transition.
+Frames 3306-3314 (stall camera) and 4300-4305 (river camera) are overlap frames, needed for the eyes-to-river dissolve.
 
 - `source/path.py` routes of the couple, camera, light through the day
 - `source/archi.py` houses, balconies, palace, fort, temples, boats; `source/surf.py` materials; `source/folk.py` people
