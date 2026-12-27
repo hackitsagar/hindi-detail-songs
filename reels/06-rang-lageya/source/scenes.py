@@ -299,7 +299,7 @@ def world():
                 for b_ in np.linspace(0, 1, 7): w = (1-a_)*.95+.03; V.append((.16*math.sin(pi*b_)*(1-a_*.6)*(1+.4*math.sin(T*1.4+ph)), .08-b_*w, .35+1.25*a_))
             setv(s_, V)
         # sunlight becomes waves that roll over the roofs
-        W_on = smooth(22.9, 23.8, T)*(1-smooth(26.9, 28.0, T)); WA.default_value = 1.05*W_on*(1-.5*smooth(25.6, 26.4, T))
+        W_on = smooth(22.9, 23.8, T)*(1-smooth(25.55, 26.75, T)); WA.default_value = 1.05*W_on
         for i, o in enumerate(wv):
             o.hide_render = W_on < .01
             if W_on < .01: continue
