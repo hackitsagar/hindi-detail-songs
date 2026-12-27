@@ -1,0 +1,430 @@
+{
+ "project": "07-gali-banaras-ki",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 954,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "Measured from the supplied audio, not yet confirmed by ear. Least certain: 0.0-0.4 s, 14.7-18.4 s, after 26.7 s."
+ },
+ "identity": {
+  "foundation": "miniature_first",
+  "premise": "Loving someone feels like happily getting lost in Banaras and finding a home there.",
+  "motif": "Marigold garland and brass bell on the lane gate",
+  "palette": [
+   "#DCA04A",
+   "#C4694A",
+   "#2F6F9F",
+   "#37406E",
+   "#FFC583"
+  ],
+  "materials": [
+   "jointed sandstone",
+   "peeling limewash",
+   "painted wood",
+   "Banarasi weave",
+   "brass",
+   "river water"
+  ],
+  "light_logic": "Afternoon, sunset, blue night, sunrise over the river, morning",
+  "continuity": "One neighbourhood; same two people and clothes throughout"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "start_frame": 0,
+   "end_frame": 92,
+   "purpose": "She becomes the lane: a playful invitation",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "garland and bell",
+     "motion": "Sway close to the lens"
+    },
+    {
+     "name": "woman",
+     "motion": "Walks ahead, looks back, waves him on"
+    },
+    {
+     "name": "man",
+     "motion": "Follows"
+    },
+    {
+     "name": "seller, keeper, passer-by",
+     "motion": "Thread flowers, arrange cloth, step aside"
+    }
+   ],
+   "camera": "Through the gate, under the bell, down to street level",
+   "lighting": "Late afternoon sun from above",
+   "transition_out": "Continuous",
+   "cue_frames": [
+    0,
+    11,
+    35,
+    52,
+    82
+   ],
+   "text": [
+    {
+     "content": "तू बनजा गली\nबनारस की",
+     "start_frame": 0,
+     "end_frame": 90,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L01"
+   ]
+  },
+  {
+   "id": "s02",
+   "start_frame": 92,
+   "end_frame": 185,
+   "purpose": "Wandering happily through her character",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "couple",
+     "motion": "Round the corner at different speeds"
+    },
+    {
+     "name": "hanging cloth",
+     "motion": "Crosses the lens"
+    },
+    {
+     "name": "pigeons",
+     "motion": "Burst up"
+    },
+    {
+     "name": "bicycle",
+     "motion": "Rolls past"
+    }
+   ],
+   "camera": "Follows him around the corner",
+   "lighting": "Afternoon turns warm",
+   "transition_out": "Cloth crosses the lens",
+   "cue_frames": [
+    92,
+    103,
+    116,
+    133,
+    146
+   ],
+   "text": [
+    {
+     "content": "मैं शाम तलक\nभटकू तुझमें",
+     "start_frame": 92,
+     "end_frame": 182,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L02"
+   ]
+  },
+  {
+   "id": "s03",
+   "start_frame": 185,
+   "end_frame": 278,
+   "purpose": "Her conversation tastes like tamatar chaat",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "vendor",
+     "motion": "Stirs, ladles, sprinkles, hands over"
+    },
+    {
+     "name": "kadai",
+     "motion": "Bubbles and turns"
+    },
+    {
+     "name": "steam",
+     "motion": "Rises and disperses"
+    },
+    {
+     "name": "couple",
+     "motion": "Talks with her hands; he is amused"
+    }
+   ],
+   "camera": "Arrives at the stall, macro on the bowl, rises to her",
+   "lighting": "Stove and evening light",
+   "transition_out": "Camera rises with the bowl",
+   "cue_frames": [
+    185,
+    196,
+    220,
+    242,
+    255,
+    262
+   ],
+   "text": [
+    {
+     "content": "तेरी बातें\nचटपट चाट सी हैं",
+     "start_frame": 185,
+     "end_frame": 274,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s04",
+   "start_frame": 278,
+   "end_frame": 369,
+   "purpose": "Her eyes open into the Ganga",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "eyes",
+     "motion": "Hold a small reflected river"
+    },
+    {
+     "name": "river",
+     "motion": "Ripples, wakes and lamp reflections"
+    },
+    {
+     "name": "boats",
+     "motion": "Row and rock"
+    },
+    {
+     "name": "ghat",
+     "motion": "People, lamps, flags, birds"
+    }
+   ],
+   "camera": "Close-up of the whole face, then skims the water and rises to reveal the riverfront",
+   "lighting": "Sunset behind the city",
+   "transition_out": "Waterline grows from her eyes",
+   "cue_frames": [
+    278,
+    289,
+    309,
+    334,
+    346,
+    353
+   ],
+   "text": [
+    {
+     "content": "तेरी आँखें\nगंगा घाट सी हैं",
+     "start_frame": 278,
+     "end_frame": 366,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s05",
+   "start_frame": 369,
+   "end_frame": 552,
+   "purpose": "Safe enough to fall asleep",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "man",
+     "motion": "Rests his head on her shoulder, breathes"
+    },
+    {
+     "name": "woman",
+     "motion": "Breathes, sari end moves"
+    },
+    {
+     "name": "lamps",
+     "motion": "Flicker"
+    },
+    {
+     "name": "stars, incense, distant people",
+     "motion": "Slow life"
+    }
+   ],
+   "camera": "Descends to the steps, then a slow orbit",
+   "lighting": "Dusk to blue night with lamps",
+   "transition_out": "Continuous, sky lightens",
+   "cue_frames": [
+    370,
+    381,
+    393,
+    416,
+    429
+   ],
+   "text": [
+    {
+     "content": "मैं घाट किनारे\nसो जाऊं",
+     "start_frame": 369,
+     "end_frame": 510,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s06",
+   "start_frame": 552,
+   "end_frame": 644,
+   "purpose": "Waking to the same presence",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "man",
+     "motion": "Wakes, turns to her"
+    },
+    {
+     "name": "sun",
+     "motion": "Rises over the river"
+    },
+    {
+     "name": "boats",
+     "motion": "Cross the gold reflection"
+    },
+    {
+     "name": "birds and haze",
+     "motion": "Drift"
+    }
+   ],
+   "camera": "Orbit continues behind them to face the sun",
+   "lighting": "Pre-dawn to gold",
+   "transition_out": "Sari cloth crosses the lens",
+   "cue_frames": [
+    554,
+    566,
+    584,
+    601,
+    626
+   ],
+   "text": [
+    {
+     "content": "फिर सुबह सुबह\nजागूं तुझमें",
+     "start_frame": 552,
+     "end_frame": 644,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s07",
+   "start_frame": 644,
+   "end_frame": 740,
+   "purpose": "Back into the lane, together now",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "couple",
+     "motion": "Climb and glance at each other"
+    },
+    {
+     "name": "garlands",
+     "motion": "Sway"
+    },
+    {
+     "name": "pigeons",
+     "motion": "Cross the archway"
+    },
+    {
+     "name": "tea steam",
+     "motion": "Rises"
+    }
+   ],
+   "camera": "Follows through the vaulted passage",
+   "lighting": "Morning sun from the river",
+   "transition_out": "Clean cut on the walk at the line change",
+   "cue_frames": [
+    648,
+    658,
+    682,
+    699,
+    729
+   ],
+   "text": [
+    {
+     "content": "तू बनजा गली\nबनारस की",
+     "start_frame": 646,
+     "end_frame": 738,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L07"
+   ]
+  },
+  {
+   "id": "s08",
+   "start_frame": 740,
+   "end_frame": 954,
+   "purpose": "Still wandering, no longer alone",
+   "composition": "People and action in the lower two thirds, lyrics above",
+   "layers": [
+    {
+     "name": "couple",
+     "motion": "Walk, talk, share a look"
+    },
+    {
+     "name": "tea seller, florist, sweeper, cow",
+     "motion": "Morning work"
+    },
+    {
+     "name": "pigeons",
+     "motion": "Land and peck"
+    },
+    {
+     "name": "garland and bell",
+     "motion": "Return to the foreground"
+    }
+   ],
+   "camera": "Leads them, lets them pass, follows to the opening position",
+   "lighting": "Bright morning, ends in the opening light",
+   "transition_out": "Last frame returns to the first composition",
+   "cue_frames": [
+    740,
+    750,
+    763,
+    780,
+    792
+   ],
+   "text": [
+    {
+     "content": "मैं शाम तलक\nभटकू तुझमें",
+     "start_frame": 740,
+     "end_frame": 888,
+     "source": "user_supplied",
+     "placement": "On a plane inside the scene, upper centre"
+    }
+   ],
+   "line_ids": [
+    "L08"
+   ]
+  }
+ ]
+}
