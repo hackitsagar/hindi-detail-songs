@@ -1,6 +1,7 @@
 """Reel 7: one continuous neighbourhood of Banaras - lane, chaat stall, passage, ghat, river, courtyard, lane again."""
 from props import *
 import path as PT
+import os; GHAT_OFF = float(os.environ.get('GHAT_OFF', 28.6))   # 29.5 renders the overlap frames whose shadow fades out
 from path import sm
 GR = {}; NOW = [None]
 class grp:
@@ -142,7 +143,7 @@ def world():
         fs = None
         if T > 90: fs, T = (1, T-100) if T < 132 else (2, T-4000/30)      # frames 3000+i / 4000+i: stall / river camera outside its own range
         s = PT.shot(T) if fs is None else fs; fs = s if fs is not None else None; g = 3 if s == 4 else s; d = PT.day(T); nt = bump(T, 13.2, 15.2, 18.0, 19.0)
-        for k, on in (('lane', s in (0, 1, 3, 4) or T < 15.2), ('baz', s in (0, 1) or T > 27.8), ('ghat', s in (2, 3) or (s == 4 and T < 28.6)), ('chowk', s in (2, 3, 4) and not 15.2 < T < 20.4 or T < 1.4)): show(k, on)
+        for k, on in (('lane', s in (0, 1, 3, 4) or T < 15.2), ('baz', s in (0, 1) or T > 27.8), ('ghat', s in (2, 3) or (s == 4 and T < GHAT_OFF)), ('chowk', s in (2, 3, 4) and not 15.2 < T < 20.4 or T < 1.4)): show(k, on)
         skyset(list(zip((0., .10, .24, .45, .85), [tuple(c) for c in d['sky']])), tuple(d['sun']), tuple(d['col']), d['glow'], d['stars'], T, d['sk']*1.0); set_haze(tuple(d['haze']), .9*d['sk']); sc.view_settings.exposure = d['exp']+{0: 1.7, 1: 1.15, 2: .35+.32*nt-.45*float(sm(18.8, 19.6, T)), 3: .42-.50*(1-smooth(22.6, 24.0, T)), 4: 1.50-.85*bump(T, 27.8, 28.5, 29.8, 30.7)+.20*smooth(30.7, 31.6, T)}[s]; sun.rotation_euler = Vector(-d['sun']).to_track_quat('-Z', 'Y').to_euler(); sun.data.energy = d['e']; sun.data.color = tuple(d['col']); WPR.default_value = .03+.42*d['lamp']**1.5; FLM.default_value = 7+3*d['lamp']
         cl, ct, fl = PT.cam(T, s); cv = ct-cl; cv /= np.linalg.norm(cv); foc, fst = float(np.linalg.norm(ct-cl)), 7.
         # ---- the couple

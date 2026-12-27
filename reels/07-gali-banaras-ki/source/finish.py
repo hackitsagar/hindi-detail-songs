@@ -12,7 +12,7 @@ rng = np.random.default_rng(1); grain = [cv2.GaussianBlur(rng.normal(0, 1, (H, W
 def grade(f, i):
     x = f.astype(np.float32)/255; s = cv2.resize(x, (W//8, H//8), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(s-.80, 0, 1), (0, 0), 6), (W, H)); x = np.clip(x, 0, 1)**.93; x = x+.34*x*(1-x)*(x-.42)*2.0; l = x.mean(2, keepdims=True); x = l+(x-l)*1.06; x = x*np.array([1.05, 1.01, .985], np.float32); x = 1-(1-np.clip(x, 0, 1))*(1-np.clip(bl*.55, 0, 1)); return x*vig+grain[(i//2) % 6]
 # per line: plane depth, screen height of the block centre, arrival, colour (BGR), size
-ST = dict(L01=(1.9, 420, 'swing', (.80, .955, 1.), 1.30), L02=(1.7, 400, 'step', (.80, .955, 1.), 1.24), L03=(1.6, 400, 'pop', (.72, .93, 1.), 1.26), L04=(30, 430, 'drift', (.84, .955, 1.), 1.26), L05=(26., 430, 'breathe', (.90, .95, 1.), 1.24), L06=(26., 420, 'rise', (.88, .97, 1.), 1.26), L07=(2.6, 420, 'swing', (.84, .96, 1.), 1.30), L08=(2.4, 420, 'step', (.82, .955, 1.), 1.24)); FREE = ('L01', 'L03', 'L04', 'L05', 'L06')
+ST = dict(L01=(1.9, 420, 'swing', (.80, .955, 1.), 1.30), L02=(1.7, 400, 'step', (.80, .955, 1.), 1.24), L03=(1.6, 400, 'pop', (.72, .93, 1.), 1.26), L04=(30, 430, 'drift', (.84, .955, 1.), 1.26), L05=(26., 430, 'breathe', (.90, .95, 1.), 1.24), L06=(26., 420, 'rise', (.88, .97, 1.), 1.26), L07=(2.6, 420, 'swing', (.84, .96, 1.), 1.30), L08=(2.4, 385, 'step', (.82, .955, 1.), 1.24)); FREE = ('L01', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08')
 class Line:
     def __init__(s, l):
         s.id, s.s, s.e, s.words = l['id'], l['start'], l['end'], []
@@ -48,7 +48,10 @@ class Line:
         A = A[R]*vis; ex = np.zeros_like(A)
         for j in range(1, 5): ex = np.maximum(ex, np.roll(np.roll(A, j, 0), j//2, 1))
         sh = np.clip(cv2.GaussianBlur(A, (0, 0), 18)*1.0+cv2.GaussianBlur(np.roll(A, 5, 0), (0, 0), 4)*.55, 0, .72)*fade*vis; y = x[R]*(1-sh[..., None]*np.array([.82, .90, .94], np.float32)); e = (ex*fade*.88)[..., None]; y = y*(1-e)+e*np.array([.10, .14, .36], np.float32); t_ = (A*fade)[..., None]; col = np.array(colr, np.float32)*(1.0-.10*((yy[R]-330)/300)[..., None]); x[R] = y*(1-t_)+t_*col; return x
-def load(i): im = cv2.imread(f'{fr}/s1_{i:04d}.png'); im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.3), -.45, 0)
+def load(i):
+    im = cv2.imread(f'{fr}/s1_{i:04d}.png'); k = f'{fr}/ghat/s1_{i:04d}.png'   # 28.6-29.4 s: the riverside houses leave the set, their shadow lifts slowly
+    if os.path.exists(k): u = (i-857)/25; u = u*u*(3-2*u); im = cv2.addWeighted(cv2.imread(k), 1-u, im, u, 0)
+    im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.3), -.45, 0)
 # her eyes open into the river: a slow lap dissolve seen through moving water (overlap frames 3000+i, camera of the stall shot)
 X0, X1 = 300, 315
 def eyes(i, river):
