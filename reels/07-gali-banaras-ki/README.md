@@ -11,6 +11,9 @@ ear. Least certain: the first 0.4 s, 14.7-18.4 s, and everything after 26.7 s.
     python source/finish.py cues.json FRAMES TEXT out.mp4 0 954
 
 Frames 3306-3314 (stall camera) and 4300-4305 (river camera) are overlap frames, needed for the eyes-to-river dissolve.
+Frames 858-881 are also rendered with `GHAT_OFF=29.5` into `FRAMES/ghat/`, so the riverside houses' shadow fades out instead of vanishing.
+
+Final: `exports/gali-banaras-ki-silent.mp4` (no audio stream). "की" in lines 1 and 7 is shown 0.3 s before it is sung, for readability.
 
 - `source/path.py` routes of the couple, camera, light through the day
 - `source/archi.py` houses, balconies, palace, fort, temples, boats; `source/surf.py` materials; `source/folk.py` people
