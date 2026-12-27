@@ -33,6 +33,12 @@ class Face:
             ir.location = (lx*.008, R_*.40-abs(lx)*.002, lz*.007); c1.location = (-.0070+lx*.0065, R_*.78, .0060+lz*.005); o = 1-max(blink, .28*joy); up.rotation_euler = (lerp(-1.25, .60, o), 0, 0); lo.rotation_euler = (lerp(0, -.42, 1-.55*joy)-(.0), 0, 0); setv(br, tube_v(curve_face(q, .007+.004*joy)+np.array([0, 0, .010*brow]), [.0018, .0036, .0044, .0046, .0042, .0033, .0016], 6))
         L = s.lip(smile, talk); setv(s.mo, tube_v(L, np.array([.0018, .0035, .0050, .0060, .0066, .0068, .0066, .0060, .0050, .0035, .0018])*(1 if s.w else .85), 8)); s.mi.location = (0, .152, .108-.012*talk); s.mi.scale = (1-.15*talk, 1, .02+1.0*talk)
         for j in getattr(s, 'jh', []): j.rotation_euler = (.16*math.sin(T*5.1+j.location.x*9)-pitch, .12*math.sin(T*4.3)-roll, 0)
+def seat(b, drop, hip, lean, tilt, twist):
+    """turn the upper body about the hips (not about the feet), so waist and legs stay joined"""
+    b.rotation_euler = (-lean, tilt, twist); h = Vector((0, .03, hip)); b.location = Vector((0, .03, hip+drop))-b.rotation_euler.to_matrix() @ h
+def lap(b, drop, p):
+    """a hand target given for an upright seated body -> the leaning body's own space"""
+    m = b.rotation_euler.to_matrix(); return tuple(m.transposed() @ (Vector(p)+Vector((0, 0, drop))-b.location))
 class Legs:
     """feet planted by inverse kinematics"""
     def __init__(s, r, m, shoe, R=.060): s.R = R; s.L = [(q, tube(spline([(0, 0, .7), (0, .02, .4), (0, 0, .1)], 14), R, m, 10, parent=r), ball((.056, .118, .044), shoe, (0, 0, 0), 14, parent=r)) for q in (-1, 1)]
@@ -60,12 +66,15 @@ class Man:
         ph = d/s.sc/.80; w = min(1, spd/.5); bob = .022*w*math.cos(4*pi*ph); s.r.location = (x, y, z+(bob*s.sc if sit is None else 0)); s.r.rotation_euler = (0, 0, yaw); br = .006*math.sin(T*2.1)
         if sit is None: s.b.location = (0, 0, 0); s.b.rotation_euler = (-.05*w-lean, .018*w*math.sin(TAU*ph)+tilt, twist+.05*w*math.sin(TAU*ph)); s.legs.set(ph, w, bob)
         else:   # seated on a step: hips drop, knees forward, feet one step down
-            s.b.location = (0, 0, sit['drop']); s.b.rotation_euler = (-lean+br, tilt, twist)
+            seat(s.b, sit['drop'], .66, lean-br, tilt, twist)
             for q, leg, foot in s.legs.L: s.legs.put(q, leg, foot, np.array([q*.105, .46+.03*q, sit['foot']]), 0, H=(q*.095, .04, .70+sit['drop']), knee=(q*.10, .35, 1))
         V = s.kv.copy(); k = np.clip((.98-V[:, 2])/.55, 0, 1)
         if sit is None: V[:, 1] += k*(.045*w*np.sin(TAU*2*ph+V[:, 0]*8)-.03*w+.012*math.sin(T*1.6)*np.sin(V[:, 0]*12)); V[:, 0] *= 1+.05*k*w*np.sin(TAU*2*ph)
         else: k2 = np.clip((.80-V[:, 2])/.37, 0, 1); V[:, 1] += k2*(.34+.10*np.abs(V[:, 0])); V[:, 2] += k2*(.24-.55*np.abs(V[:, 0])); V[:, 0] *= 1+.12*k2
+        if sit is not None:   # the spine curves: cloth over the hips stays with the legs, the chest follows the lean
+            w_ = 1-np.clip((V[:, 2]-.70)/.48, 0, 1); w_ = w_*w_*(3-2*w_); c_, s_ = np.cos(tilt*w_), np.sin(tilt*w_); X, Z = V[:, 0].copy(), V[:, 2]-.66; V[:, 0] = c_*X-s_*Z; V[:, 2] = .66+s_*X+c_*Z
         V[:, :2] *= 1+.010*np.sin(T*2.1)*np.exp(-((V[:, 2:3]-1.2)/.12)**2); setv(s.k, V); sw = .22*w*math.sin(TAU*ph); hl, hr = (-.265, .05+sw, .80+.05*abs(sw)), (.265, .05-sw, .80+.05*abs(sw))
+        if hands and sit is not None: hands = tuple(lap(s.b, sit['drop'], h) for h in hands)
         if hands: m = arms_m; hl = tuple(lerp(a, b, m) for a, b in zip(hl, hands[0] or hl)); hr = tuple(lerp(a, b, m) for a, b in zip(hr, hands[1] or hr))
         ARMS[s.b.name][0](hl); ARMS[s.b.name][1](hr); s.f.set(T=T, **face)
 class Woman:
@@ -93,7 +102,7 @@ class Woman:
         setv(s.sk, flow(s.sv)); setv(s.bd, flow(s.bv)); setv(s.pl, flow(s.pv))
         if sit is None: s.b.location = (0, 0, 0); s.b.rotation_euler = (-.04*w-lean, .025*w*q_+tilt, twist-.05*w*q_); s.legs.set(ph, w*.8, bob, .34)
         else:
-            s.b.location = (0, 0, sit['drop']); s.b.rotation_euler = (-lean+br, tilt, twist)
+            seat(s.b, sit['drop'], .92, lean-br, tilt, twist)
             for q, leg, foot in s.legs.L: s.legs.put(q, leg, foot, np.array([q*.08, .52, sit['foot']]), 0, H=(q*.08, .10, .66+sit['drop']), knee=(0, .35, 1))
         sw = .15*w*q_; hl, hr = (-.245, .06-sw, .83), (.245, .06+sw, .83)
         if hands: hl = tuple(lerp(a, b, arms_m) for a, b in zip(hl, hands[0] or hl)); hr = tuple(lerp(a, b, arms_m) for a, b in zip(hr, hands[1] or hr))
