@@ -12,7 +12,7 @@ rng = np.random.default_rng(1); grain = [cv2.GaussianBlur(rng.normal(0, 1, (H, W
 def grade(f, i):
     x = f.astype(np.float32)/255; s = cv2.resize(x, (W//8, H//8), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(s-.80, 0, 1), (0, 0), 6), (W, H)); x = np.clip(x, 0, 1)**.93; x = x+.34*x*(1-x)*(x-.42)*2.0; l = x.mean(2, keepdims=True); x = l+(x-l)*1.06; x = x*np.array([1.05, 1.01, .985], np.float32); x = 1-(1-np.clip(x, 0, 1))*(1-np.clip(bl*.55, 0, 1)); return x*vig+grain[(i//2) % 6]
 # per line: plane depth, screen height of the block centre, arrival, colour (BGR), size
-ST = dict(L01=(1.9, 420, 'swing', (.80, .955, 1.), 1.30), L02=(1.7, 400, 'step', (.80, .955, 1.), 1.24), L03=(1.6, 400, 'pop', (.72, .93, 1.), 1.26), L04=(30, 430, 'drift', (.84, .955, 1.), 1.26), L05=(26., 430, 'breathe', (.90, .95, 1.), 1.24), L06=(26., 420, 'rise', (.88, .97, 1.), 1.26), L07=(2.6, 420, 'swing', (.84, .96, 1.), 1.30), L08=(2.4, 420, 'step', (.82, .955, 1.), 1.24)); FREE = ('L03', 'L04', 'L05', 'L06')
+ST = dict(L01=(1.9, 420, 'swing', (.80, .955, 1.), 1.30), L02=(1.7, 400, 'step', (.80, .955, 1.), 1.24), L03=(1.6, 400, 'pop', (.72, .93, 1.), 1.26), L04=(30, 430, 'drift', (.84, .955, 1.), 1.26), L05=(26., 430, 'breathe', (.90, .95, 1.), 1.24), L06=(26., 420, 'rise', (.88, .97, 1.), 1.26), L07=(2.6, 420, 'swing', (.84, .96, 1.), 1.30), L08=(2.4, 420, 'step', (.82, .955, 1.), 1.24)); FREE = ('L01', 'L03', 'L04', 'L05', 'L06')
 class Line:
     def __init__(s, l):
         s.id, s.s, s.e, s.words = l['id'], l['start'], l['end'], []
@@ -40,9 +40,11 @@ class Line:
         for X, Y in ((0, 0), (CW, 0), (CW, CH), (0, CH)): u, v = (X/S-540)*zoom*px, (Y/S-207)*zoom*px; q = D+ax[1]*u; P.append((W/2+ax[0]*u/q*F, cyp+v/q*F, q))
         Hm = cv2.getPerspectiveTransform(np.float32([(0, 0), (CW, 0), (CW, CH), (0, CH)]), np.float32([p[:2] for p in P])); A = cv2.warpPerspective(s.canvas(T), Hm, (W, H), flags=cv2.INTER_AREA)
         if A.max() < .01: return x
-        fade = ease((s.e-T)/.30); R = slice(110, 760)
+        fade = ease((s.e-T)/(.30 if s.id in ('L02', 'L05', 'L08') else .18)); R = slice(110, 760)
         vis = np.ones((650, W), np.float32) if z is None or s.id in FREE else cv2.GaussianBlur(np.clip((z[R]-D)/(.05*D)+1, 0, 1), (0, 0), 1.2)
         if vis is not None and s.id not in FREE: vis = np.maximum(vis, 0.)
+        if s.id == 'L02' and T > 4.6:   # the shop board falls out of focus behind the words, then sharpens as they leave
+            q = x[R]; red = ((q[..., 2] > .28) & (q[..., 1] < .45*q[..., 2]) & (q[..., 0] < .45*q[..., 2])).astype(np.uint8); red = cv2.morphologyEx(red, cv2.MORPH_CLOSE, np.ones((41, 41), np.uint8)); red = np.clip(cv2.GaussianBlur(red.astype(np.float32), (0, 0), 10)*1.3-.15, 0, 1); near = np.clip(cv2.GaussianBlur(A[R], (0, 0), 45)*5, 0, 1); m = (red*near*fade*ease((T-4.6)/.2)*vis)[..., None]; x[R] = q*(1-m)+cv2.GaussianBlur(q, (0, 0), 13)*m
         A = A[R]*vis; ex = np.zeros_like(A)
         for j in range(1, 5): ex = np.maximum(ex, np.roll(np.roll(A, j, 0), j//2, 1))
         sh = np.clip(cv2.GaussianBlur(A, (0, 0), 18)*1.0+cv2.GaussianBlur(np.roll(A, 5, 0), (0, 0), 4)*.55, 0, .72)*fade*vis; y = x[R]*(1-sh[..., None]*np.array([.82, .90, .94], np.float32)); e = (ex*fade*.88)[..., None]; y = y*(1-e)+e*np.array([.10, .14, .36], np.float32); t_ = (A*fade)[..., None]; col = np.array(colr, np.float32)*(1.0-.10*((yy[R]-330)/300)[..., None]); x[R] = y*(1-t_)+t_*col; return x
