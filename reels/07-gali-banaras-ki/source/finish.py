@@ -47,12 +47,19 @@ class Line:
         for j in range(1, 5): ex = np.maximum(ex, np.roll(np.roll(A, j, 0), j//2, 1))
         sh = np.clip(cv2.GaussianBlur(A, (0, 0), 18)*1.0+cv2.GaussianBlur(np.roll(A, 5, 0), (0, 0), 4)*.55, 0, .72)*fade*vis; y = x[R]*(1-sh[..., None]*np.array([.82, .90, .94], np.float32)); e = (ex*fade*.88)[..., None]; y = y*(1-e)+e*np.array([.10, .14, .36], np.float32); t_ = (A*fade)[..., None]; col = np.array(colr, np.float32)*(1.0-.10*((yy[R]-330)/300)[..., None]); x[R] = y*(1-t_)+t_*col; return x
 def load(i): im = cv2.imread(f'{fr}/s1_{i:04d}.png'); im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.3), -.45, 0)
-# her eyes open into the river: a waterline grows from eye level, refracting both pictures (needs overlap frames 3000+i, camera of the stall shot)
-X0, X1 = 303, 315
+# her eyes open into the river: a slow lap dissolve seen through moving water (overlap frames 3000+i, camera of the stall shot)
+X0, X1 = 300, 315
 def eyes(i, river):
-    p = f'{fr}/s1_{3000+i:04d}.png'
-    if not (X0 <= i < X1 and os.path.exists(p)): return river
-    face = load(3000+i).astype(np.float32); u = (i-X0+1)/(X1-X0+1); e = u*u*(3-2*u); d = np.hypot((xx-540)/1.0, (yy-930)*1.7); r = -160+e*2100; m = np.clip((r-d)/240+.5+.10*np.sin(xx/60+yy/23+i*.5), 0, 1); m = m*m*(3-2*m); w = np.sin(np.pi*np.clip(m, 0, 1))*16; mx, my = xx+w*np.sin(yy/17+i*.6), yy+w*.8*np.sin(xx/29+i*.45); A = cv2.remap(face, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); B = cv2.remap(river.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); return A*(1-m[..., None])+B*m[..., None]
+    p = f'{fr}/s1_{3000+i:04d}.png'; face = river
+    if not X0 <= i < X1: return river
+    if i >= 306:
+        if not os.path.exists(p): return river
+        face = load(3000+i)
+    else:
+        q = f'{fr}/s1_{4000+i:04d}.png'
+        if not os.path.exists(q): return river
+        river = load(4000+i)
+    u = (i-X0+1)/(X1-X0+1); w = 7*np.sin(np.pi*u); mx, my = xx+w*np.sin(yy/21+i*.45), yy+w*.7*np.sin(xx/33+yy/90+i*.35); A = cv2.remap(face.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); B = cv2.remap(river.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); m = u*u*(3-2*u); m = np.clip(m+(B.mean(2)/255-.4)*.5*np.sin(np.pi*u), 0, 1)[..., None]; return A*(1-m)+B*m
 if __name__ == '__main__':
     L = [Line(l) for l in cues['lines'] if 'words' in l]; os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     if not only: enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', out], stdin=subprocess.PIPE)

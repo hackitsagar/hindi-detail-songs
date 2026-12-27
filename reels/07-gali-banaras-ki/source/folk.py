@@ -9,10 +9,10 @@ class Face:
     def __init__(s, b, woman):
         s.w = woman; S = M('skinw' if woman else 'skinm'); p = s.h = empty((0, 0, 1.44 if woman else 1.47), parent=b); tube([(0, 0, -.11), (0, .008, .08)], .050 if woman else .056, S, 12, parent=p)
         V, F = ball_d((.143, .156, .178), 32, (0, .01, .2)); V = np.array(V); k = np.clip((.17-V[:, 2])/.16, 0, 1); V[:, 0] *= 1-.16*k**1.5; V[:, 1] += .012*k*(V[:, 1] > .06); add('skull', V, F, S, parent=p)
-        for q in (-1, 1): ball((.022, .032, .044), S, (q*.143, 0, .19), 12, parent=p); ball((.028, .008, .017), M('blushw' if woman else 'blushm'), (q*.078, .1238, .156), 12, parent=p)
+        for q in (-1, 1): ball((.022, .032, .044), S, (q*.143, 0, .19), 12, parent=p)
         nose = merge([ball_d((.019, .024, .022), 14, (0, .170, .178)), ball_d((.012, .020, .034), 12, (0, .160, .205))]); add('nose', nose[0], nose[1], S, parent=p); s.e = []; R_ = .0275 if woman else .0250
         for q in (-1, 1):
-            e = empty((q*.057, .148, .236), (0, 0, -q*.30), parent=p); wh = ball((R_*1.18, R_*.70, R_*.98), M('eyew'), (0, 0, 0), 20, parent=e); ir = ball((R_*.76, R_*.36, R_*.80), M('iris' if woman else 'irism'), (0, R_*.40, 0), 18, parent=e); c1 = ball((.0042, .0020, .0050), M('catch'), (-.0070, R_*.78, .0060), 10, parent=e)
+            e = empty((q*.057, .148, .236), (0, 0, -q*.30), parent=p); wh = ball((R_*1.18, R_*.70, R_*.98), M('eyew'), (0, 0, 0), 20, parent=e); ir = ball((R_*.80, R_*.36, R_*.86), M('iris' if woman else 'irism'), (0, R_*.40, 0), 18, parent=e); c1 = ball((.0042, .0020, .0050), M('catch'), (-.0070, R_*.78, .0060), 10, parent=e)
             ld = []
             for sg in (1, -1):
                 v, f = ball_d((R_*1.27, R_*.93, R_*1.10), 22); v = np.asarray(v); f = [tuple(x) for x in f if min(v[list(x)][:, 2]) > -.001]; l_ = empty(parent=e); add('lid', v*np.array([1, 1, sg]), [x[::sg] for x in f], S, parent=l_)
