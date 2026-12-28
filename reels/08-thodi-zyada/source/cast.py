@@ -195,7 +195,7 @@ def grandpa():
     k = 26; V = []       # shawl over both shoulders
     for i in range(k):
         a = -2.35+4.7*i/(k-1)
-        for j in range(10): u = j/9; rr = .105+.165*min(1, u*1.7)**.8; z = 1.375-.10*u-.52*max(0, u-.30)*(1.1+.25*math.cos(a)); V.append((rr*math.sin(a)*1.0*(1+.03*math.sin(a*9)*u), -rr*math.cos(a)*(.80 if math.cos(a) > 0 else .80)-.0, z+.012*math.sin(a*7)*u))
+        for j in range(10): u = j/9; rr = .105+.165*min(1, u*1.7)**.8; z = 1.375-.10*u-.52*max(0, u-.30)*(1.1+.25*math.cos(a)); V.append((rr*math.sin(a)*1.13*(1+.03*math.sin(a*9)*u), -rr*math.cos(a)*.86, z+.014*abs(math.sin(a))*min(1, u*3)+.012*math.sin(a*7)*u))
     o = add('shawl', V, grid_faces(k, 10), M('shawl'), parent=d.c); o.modifiers.new('s', 'SOLIDIFY').thickness = .016; return d
 def seller(top='kn_sell', cap=True):
     d = Doll('adult', .50, top, 'charc', 'skino', wide=1.0, hem=.09); tufts(d.f.h, 120, 41, 'hairg', (.04, .07), .55, -.35, .7); tache(d.f.h, 'hairg', .050, .013); return d

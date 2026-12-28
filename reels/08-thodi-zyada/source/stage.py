@@ -59,7 +59,7 @@ def fchair(ribbon=False, col='woodl'):
     return e, None
 def stool(h=.150, r=.095): e = empty(); v, f, _ = merge([lathe_d([(.001, h-.014), (r, h-.014), (r*1.02, h-.006), (r, h), (.001, h)], 34)]+[tube_d(np.array([(r*.62*math.cos(a), r*.62*math.sin(a), h-.01), (r*.86*math.cos(a), r*.86*math.sin(a), 0)]), .0095, 7) for a in (.8, 2.4, 3.9, 5.5)]); add('stool', v, f, M('woodl'), parent=e); return e
 def table(w=.44, d=.26, h=.300):
-    e = empty(); v, f, _ = merge([box_d(w, d, .016, (0, 0, h-.012))]+[box_d(.022, .022, h-.02, (a*(w/2-.03), b*(d/2-.03), (h-.02)/2)) for a in (-1, 1) for b in (-1, 1)]); add('tab', v, f, M('woodd'), False, e); nu, nv = 40, 30; V = []
+    e = empty(); v, f, _ = merge([box_d(w-.016, d-.016, .016, (0, 0, h-.012))]+[box_d(.022, .022, h-.02, (a*(w/2-.03), b*(d/2-.03), (h-.02)/2)) for a in (-1, 1) for b in (-1, 1)]); add('tab', v, f, M('woodd'), False, e); nu, nv = 40, 30; V = []
     for i in range(nu):
         for j in range(nv):
             x, y = (w+.13)*(i/(nu-1)-.5), (d+.13)*(j/(nv-1)-.5); ox, oy = max(0, abs(x)-w/2), max(0, abs(y)-d/2); dr = min(.085, 1.15*(ox+oy)); V.append((math.copysign(min(abs(x), w/2+.004+.10*dr+.006*math.sin(y*60)*(ox > 0)), x), math.copysign(min(abs(y), d/2+.004+.10*dr+.006*math.sin(x*60)*(oy > 0)), y), h+.0015-dr))
