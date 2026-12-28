@@ -22,45 +22,67 @@ class Strands:
     def __init__(s, h, m, items, seg=6): s.h = h; s.it = items; s.seg = seg; v, f, _ = merge([tube_d(P, R, seg) for P, R in items]); s.o = add('strands', v, f, M(m), parent=h)
     def set(s, fn): setv(s.o, np.concatenate([tube_v(fn(P), R, s.seg) for P, R in s.it]))
 def hair_her(d):
-    h = d.f.h; R = random.Random(12); parts = [ball_d((.1500, .1560, .1570), 40, (0, -.020, .247))]
-    for sd in (-1, 1):          # combed from the centre parting, over the temples and ears, gathered behind
+    """soft open zulfein: combed from a centre parting, half gathered behind, long shared waves over both shoulders, one loose lock at her left temple"""
+    h = d.f.h; R = random.Random(12); sv = d.f.V
+    def tz(x, y, o=.004): m = (np.abs(np.abs(sv[:, 0])-abs(x)) < .008) & (np.abs(sv[:, 1]-y) < .008) & (sv[:, 2] > .2); return max(sv[m][:, 2].max()+o if m.any() else 0, .247+.157*math.sqrt(max(0, 1-(x/.15)**2-((y+.02)/.156)**2))+.002)
+    parts = [ball_d((.1500, .1560, .1570), 40, (0, -.020, .247))]
+    for sd in (-1, 1):
         n = 46
         for i in range(n):
-            u = i/(n-1); y0 = .100-.190*u; z0 = .381+.028*math.sin(min(1, u*1.35)*pi/2); a = R.uniform(-.004, .004); drop = 1-u; P = [(sd*.002, y0, z0), (sd*(.058+.012*u), y0+.004*(1-u)-.012-.02*u, z0-.016+.008*u+a), (sd*(.126+.014*u), .068-.126*u, .322-.004*u+a), (sd*(.157-.018*u), -.036-.075*u, .268-.030*drop+a), (sd*(.112-.06*u), -.142-.028*u, .238+.02*u), (sd*.012, -.186, .238+.035*u-.016*drop)]; parts.append(tube_d(spline(P, 15), np.array([.0030, .0052, .0066, .0070, .0072, .0074, .0074, .0074, .0074, .0072, .0070, .0066, .0060, .0050, .0030])*(1+.12*R.random()), 6))
+            u = i/(n-1); y0 = .114-.205*u; a = R.uniform(-.003, .003); drop = 1-u; y1 = y0-.006-.022*u; x1 = .064+.010*u
+            P = [(sd*.0015, y0, tz(0, y0)), (sd*x1, y1, tz(x1, y1, .006)+a*.6), (sd*(.127+.014*u), .088-.140*u, .303+.016*u+a), (sd*(.161-.018*u), -.010-.098*u, .240-.004*drop+a), (sd*(.118-.06*u), -.140-.030*u, .222+.034*u), (sd*.012, -.188, .238+.035*u-.016*drop)]
+            parts.append(tube_d(spline(P, 17), np.interp(np.linspace(0, 1, 17), [0, .08, .3, .8, 1], [.0036, .0064, .0082, .0084, .0036])*R.uniform(.92, 1.14), 6))
+    for i in range(44):          # the back of the head, combed down
+        a = -1.75+3.5*i/43; e = lambda t, r=1.: (r*.151*math.sin(a)*math.sin(t), -.020-r*.157*math.cos(a)*math.sin(t), .247+r*.158*math.cos(t)); parts.append(tube_d(spline([e(.10), e(.6, 1.012), e(1.15, 1.02), e(1.65, 1.02), e(2.0, 1.0)], 12), np.array([.004, .007, .009, .010, .0105, .0108, .0108, .0108, .0105, .010, .009, .006]), 6))
     v, f, _ = merge(parts); add('hairtop', v, f, M('hair9w'), parent=h)
-    v, f, mi = merge([(*xf(ball_d((.030, .008, .014), 16), (0, -.197, .252)), 0)]+[(*ball_d(.0055, 8, (x, -.204, .252)), 0) for x in (-.018, 0, .018)]); add('clip', v, f, M('silver9'), parent=h)
-    it = []
-    for i in range(120):        # the length, falling behind the shoulders
-        a = R.uniform(-1, 1); rr = R.uniform(.55, 1); x = .148*math.sin(a*1.35)*rr; y = -.020-.150*math.cos(a*1.35)*rr; L = R.uniform(.88, 1.06); wv = R.uniform(0, TAU); P = [(x*.92, y*.9+.0, .235), (x*1.02, y, .12), (x*1.02+.004*math.sin(wv), y-.012, .00), (x*.98+.010*math.sin(wv), y-.018, -.14*L), (x*.90+.016*math.sin(wv+1), y-.012, -.27*L), (x*.78+.012*math.sin(wv+2.2), y+.002, -.40*L)]; it.append((spline(P, 12), np.array([.0050, .0082, .0094, .0096, .0096, .0094, .0092, .0086, .0076, .0062, .0044, .0012])))
+    v, f, mi = merge([(*xf(ball_d((.030, .008, .014), 16), (0, -.194, .252)), 0)]+[(*ball_d(.0055, 8, (x, -.201, .252)), 0) for x in (-.018, 0, .018)]); add('clip', v, f, M('silver9'), parent=h)
+    it = []; N = 22; TP = np.array([.0050, .0082, .0096, .0102, .0104, .0104, .0104, .0104, .0104, .0102, .0100, .0098, .0094, .0088, .0080, .0070, .0058, .0044, .0028, .0008])
+    def clump(C, ph, L, n=7, w=.017, amp=.013, out=0):
+        """n strands that travel together: they share one wave and close to a soft point"""
+        P = spline(C, 20); t = np.linspace(0, 1, 20)
+        for j in range(n):
+            q = TAU*j/max(1, n-1); r = (0 if j == 0 else 1)*w; cl = np.interp(t, [0, .25, .7, 1], [.8, 1, .8, .10]); wv = amp*np.interp(t, [0, .22, .5, 1], [0, .35, 1, 1.15]); s_ = 2*pi*2.15*t*L+ph+.22*math.sin(q)
+            it.append((P+np.stack([math.cos(q)*r*cl+wv*np.sin(s_)+out*t**2, .75*math.sin(q)*r*cl+.55*wv*np.cos(s_+.5), 0*t], 1), TP*R.uniform(.88, 1.1)))
+    for i in range(17):          # behind the shoulders
+        a = -1.42+2.84*i/16; x, y = .150*math.sin(a), -.030-.140*math.cos(a); L = 1-.10*abs(a)+R.uniform(-.04, .04); clump([(x*.94, y*.95, .225), (x*1.05, y-.004, .12), (x*1.10, y-.016, .00), (x*1.10, y-.022, -.14*L), (x*1.02, y-.018, -.28*L), (x*.90, y-.004, -.42*L)], .55*i, L)
+    for sd in (-1, 1):           # and forward over each shoulder
+        for i in range(4): k = i/3; clump([(sd*(.146-.004*k), -.040-.022*k, .215), (sd*(.170+.004*k), -.034-.02*k, .10), (sd*(.170+.006*k), .012-.02*k, -.020), (sd*(.150+.012*k), .088-.024*k, -.130), (sd*(.128+.022*k), .142-.022*k, -.235), (sd*(.112+.026*k), .152-.020*k, -.335+.03*k)], .7*i+(0 if sd > 0 else 1.1), .95, 6, .015, .012)
     d.fall = Strands(h, 'hair9w', it)
-    d.lock = Strands(h, 'hair9w', [(np.linspace((0, 0, .3), (0, 0, .1), 14), np.array([.0014, .0026, .0033, .0036, .0037, .0036, .0034, .0031, .0028, .0024, .0019, .0014, .0009, .0003])*k) for k in (1, .8, .62, .5)])
+    LN = 24; tp = np.interp(np.linspace(0, 1, LN), [0, .10, .35, .70, .90, 1], [.0030, .0050, .0060, .0052, .0030, .0006]); off = [(0, 0), (1, .2), (-1, .1), (.5, .9), (-.5, .9), (2, -.2), (-2, -.2)]
+    d.lock = Strands(h, 'hair9w', [(np.linspace((0, 0, .3), (0, 0, .1), LN), tp*k) for k in (1, 1, 1, .95, .95, .85, .85)])
+    fy = lambda x, z, o: max(float(d.f.Y((x, z))), .058)+o
     def hair(T, tuck=0, wind=0, wy=0, gust=0):
-        """tuck 0 = strand across the cheek to the lip, 1 = behind the ear; wind = sideways push in chest x; wy = forward push"""
+        """tuck 0 = lock falls along the cheek to the lip, 1 = behind the ear; wind = sideways push in chest x; wy = forward push"""
         Ri = np.array(h.rotation_euler.to_matrix()).T
         def fall(P):
-            u = np.clip((.20-P[:, 2])/.55, 0, 1)[:, None]; Q = P*(1-u)+(P @ Ri.T)*u; b = np.array([.075*wind+.006*math.sin(T*1.4+P[0, 0]*30), .055*wy, .02*abs(wind)]); f_ = (.012*(abs(wind)+.15))*np.sin(T*5.2-u*5+P[0, 0]*40+P[0, 1]*25); q = Q+u**1.4*b; q[:, 0:1] += u*f_; return q
-        d.fall.set(fall); k = tuck; st = [0]
-        def lock(P):
-            i = st[0]; st[0] += 1; o = (i-1.5)*.0032; fl = .007*wind+.004*math.sin(T*2.3+i*.4)*(1+2.5*gust)
-            A_ = [(-.050+o, .128, .343), (-.088+o, .142-.004*i, .305), (-.112+o*1.4+fl*.6, .136, .245), (-.108+o*1.5+fl*1.6, .138, .180), (-.066+o*2+fl*3.2, .160, .118+o)]; B_ = [(-.050+o, .128, .343), (-.108+o, .104, .312), (-.150, .040+o, .272), (-.166, -.016+o, .222), (-.140+o, -.055, .150)]; G_ = [(-.050+o, .128, .343), (-.104+o, .138, .318), (-.150+o, .118, .285), (-.196+o*2+fl, .085, .255+.01*math.sin(T*4.1+i)), (-.236+o*3+fl*2, .040, .236+.018*math.sin(T*4.7+i*.7))]
-            return spline(A3(A_)*(1-k)*(1-gust)+A3(B_)*k*(1-gust)+A3(G_)*gust, 14)
+            u = np.clip((.20-P[:, 2])/.55, 0, 1)[:, None]; Q = P*(1-u)+(P @ Ri.T)*u; b = np.array([.075*wind+.005*math.sin(T*1.4+P[0, 0]*6), .055*wy, .02*abs(wind)]); f_ = (.010*(abs(wind)+.15))*np.sin(T*4.6-u*5+P[0, 0]*9+P[0, 1]*7); q = Q+u**1.4*b; q[:, 0:1] += u*f_
+            if P[-1, 1] > .05: s_ = np.clip((.03-P[:, 2])/.15, 0, 1); m_ = .212*np.sqrt(np.maximum(.04, 1-(q[:, 0]/.215)**2)); q[:, 1] += np.maximum(0, m_-q[:, 1])*s_*s_*(3-2*s_)      # front strands stay on top of the dupatta
+            return q
+        d.fall.set(fall); k = tuck; g_ = gust; st = [0]; sw = .005*wind+.003*math.sin(T*2.1)
+        root = [(-.002, .112, tz(0, .112, .007)), (-.064, .106, tz(.064, .106, .012))]
+        F_ = lambda x, z, o=.012: (x, fy(x, z, o), z)
+        CH = root+[F_(-.112, .298, .014), F_(-.126+sw, .238, .016), F_(-.117+sw*1.6, .182), F_(-.094+sw*2, .136), F_(-.086+sw*2.6, .104, .013), F_(-.099+sw*3, .080, .015)]
+        BH = root+[(-.128, .086, .312), (-.158, .030, .262), (-.171, -.016, .214), (-.166, -.044, .150), (-.166, -.040, .080), (-.160, -.030, .010)]
+        wv = math.sin(T*3.4); GH = root+[(-.116, .112, .300), (-.142+sw, .108, .245), (-.146+sw*2, .112+.004*wv, .190), (-.168+sw*3, .108, .150+.006*wv), (-.192+sw*4, .092+.008*wv, .128+.010*wv), (-.202+sw*5, .072+.010*wv, .098+.014*wv)]
+        C = A3(CH)*(1-k)*(1-g_)+A3(BH)*k*(1-g_)+A3(GH)*g_; C = spline(C, LN); t = np.linspace(0, 1, LN); Tn = np.gradient(C, axis=0); Tn /= np.linalg.norm(Tn, axis=1)[:, None]; nout = np.stack([-.45+0*t, .9*(1-k)+.1+0*t, .15+0*t], 1); sd_ = np.cross(Tn, nout); sd_ /= np.linalg.norm(sd_, axis=1)[:, None]; up_ = np.cross(sd_, Tn); w = np.interp(t, [0, .12, .4, .75, 1], [.5, 1, 1.15, .85, .06])*.0062
+        def lock(P): a, b = off[st[0]]; st[0] += 1; return C+sd_*(a*w)[:, None]+up_*(b*w*.8)[:, None]
         d.lock.set(lock)
     d.hair = hair
 def hair_him(d):
     h = d.f.h; R = random.Random(7); parts = [ball_d((.1490, .1540, .1560), 36, (0, -.022, .248))]; px = -.058; k = 0
     while k < 330:
         a = R.uniform(0, TAU); z = R.uniform(-.62, 1); q = math.sqrt(1-z*z); e = np.array([q*math.cos(a), q*math.sin(a), z]); c = np.array([0, -.022, .250])+e*np.array([.150, .155, .157])
-        if c[1] > .074 and c[2] < .338+.012*(c[0] > 0): continue
+        if c[1] > .055 and c[2] < .372: continue
         if c[1] > .020 and c[2] < .245: continue
         if c[2] < .150 or (c[1] > -.055 and c[2] < .222): continue
         top = e[2] > .42; right = c[0] > px; f_ = np.array([.95, -.50, .10]) if top and right else np.array([-.75, -.55, -.4]) if top else np.array([.18*np.sign(c[0]), -.62, -.75]); t = f_-e*f_.dot(e); t /= np.linalg.norm(t); L = R.uniform(.055, .085) if top else R.uniform(.035, .055); up = .020 if top and right and c[1] > .02 else .009 if top else .004; parts.append(tube_d(spline([c-t*L*.45-e*.004, c+e*up*.8, c+t*L*.55+e*up, c+t*L*1.05+e*.001], 7), np.array([.0030, .0078, .0096, .0098, .0086, .0060, .0014])*(1 if top else .82), 6)); k += 1
-    for i in range(15): u = i/14; x0 = px+.018+.105*u; parts.append(tube_d(spline([(px+.004+.03*u, .098-.03*u, .372+.006*u), (x0*.7, .128-.020*u, .392-.010*u), (x0+.022, .134-.050*u, .378-.028*u), (x0+.052*(1-u*.4), .110-.085*u, .350-.045*u)], 9), np.array([.003, .0075, .0098, .0108, .0108, .0100, .0084, .0056, .0014]), 6))
+    for i in range(15): u = i/14; x0 = px+.018+.105*u; parts.append(tube_d(spline([(px+.004+.03*u, .098-.03*u, .372+.006*u), (x0*.7, .114-.020*u, .389-.010*u), (x0+.022, .110-.040*u, .374-.026*u), (x0+.052*(1-u*.4), .090-.070*u, .346-.042*u)], 9), np.array([.003, .0075, .0098, .0108, .0108, .0100, .0084, .0056, .0014]), 6))
     v, f, _ = merge(parts); add('hairm', v, f, M('hair9m'), parent=h); d.curl_ = Strands(h, 'hair9m', [(np.linspace((0, 0, .3), (0, 0, .1), 16), np.array([.0030, .0052, .0062, .0066, .0068, .0068, .0066, .0064, .0060, .0056, .0050, .0044, .0036, .0028, .0018, .0006])*k_) for k_ in (1, .85, .7)])
     def curl(T, up=1., w=0):
         i_ = [0]
         def fn(P):
-            i = i_[0]; i_[0] += 1; o = (i-1)*.0065; b = A3((.012+o, .108-.004*i, .386)); q = []
-            for t in np.linspace(0, 1, 16): an = 1.9-5.0*t*(.92+.05*i); r = .026*(1-.55*t); q.append(b+A3((.030*t+r*math.cos(an)*.9+.004*w*t, .012*t+.006*math.sin(an), .012+.040*math.sin(min(1, t*1.6)*pi/2)+r*math.sin(an)*.62-.030*max(0, t-.6)))-A3((r*0, 0, .010)))
+            i = i_[0]; i_[0] += 1; o = (i-1)*.0065; b = A3((.012+o, .092-.004*i, .384)); q = []
+            q = spline([b+A3(p) for p in ((-.006, -.014, -.020), (-.002, .002, .012), (.010, .010, .030), (.030, .012+.004*w, .035), (.047+.004*w, .010, .024), (.054+.005*w, .007, .010))], 16)      # one soft forelock: up, over and down in an open comma
             F = [b+A3((.090*t, -.012*t, .012*math.sin(pi*t)-.020*t*t)) for t in np.linspace(0, 1, 16)]; return A3(q)*up+A3(F)*(1-up)
         d.curl_.set(fn)
     d.curl = curl

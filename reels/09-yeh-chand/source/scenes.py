@@ -2,7 +2,7 @@
 from stage9 import *
 import stage9
 S = smooth
-CUTS = [('fin1', 0), ('ots1', 2.35), ('arc', 4.55), ('eyes', 4.98), ('veil', 6.70), ('ins1', 7.50), ('amus', 7.98), ('earn', 8.45), ('two', 9.35), ('wide', 13.15), ('give', 15.05), ('lens', 17.15), ('fin2', 17.95), ('cheek', 21.60), ('plate', 22.55), ('relax', 23.55), ('fin3', 24.75), ('ins2', 25.35), ('tease', 25.85), ('back', 27.0), ('shift', 28.75), ('shoul', 31.15), ('bow', 35.65), ('hand', 38.10), ('foot', 39.15), ('ver', 39.85), ('table', 40.50), ('gust', 42.25), ('port', 44.85), ('fin4', 49.15), ('ins3', 55.50), ('fin5', 57.0), ('drop', 57.85), ('rev', 59.20), ('end', 60.75)]
+CUTS = [('fin1', 0), ('ots1', 2.35), ('arc', 4.55), ('eyes', 4.98), ('veil', 6.70), ('ins1', 7.50), ('amus', 7.98), ('earn', 8.45), ('two', 9.35), ('gaze', 11.05), ('two2', 12.70), ('wide', 13.15), ('give', 15.05), ('lens', 17.15), ('fin2', 17.95), ('cheek', 21.60), ('plate', 22.55), ('relax', 23.55), ('fin3', 24.75), ('ins2', 25.35), ('tease', 25.85), ('back', 27.0), ('shift', 28.75), ('shoul', 31.15), ('bow', 35.65), ('hand', 38.10), ('foot', 39.15), ('ver', 39.85), ('table', 40.50), ('gust', 42.25), ('port', 44.85), ('fin4', 49.15), ('ins3', 55.50), ('fin5', 57.0), ('drop', 57.85), ('rev', 59.20), ('end', 60.75)]
 def shot(T): return [n for n, t in CUTS if T >= t-1e-4][-1]
 def bump(T, a, b, c, d): return S(a, b, T)*(1-S(c, d, T))
 def bl(T, *ts): return max([0]+[1-abs(T-t)/.09 for t in ts if abs(T-t) < .09])
@@ -67,7 +67,7 @@ def world():
         if not ver: seats()
         breath = .008*math.sin(T*1.9)
         if n == 'fin1':
-            hide = {'B', 'C'}; k = S(-.12, .62, T); y = -.33*(1-k); put_(A, .37-.035*k, y, .055, W_+.18*(1-k)); l = finder(T, 'him', 0); rec = S(1.05, 1.6, T)
+            hide = {'B', 'C'}; k = S(-.35, .60, T); y = -.265*(1-k); put_(A, .37-.035*k, y, .055, W_+.18*(1-k)); l = finder(T, 'him', 0); rec = S(1.05, 1.6, T)
             go(A, T, (rest(A, -1), rest(A, 1)), lean=.06+.06*k, tilt=-.32*(1-k)+.05*math.sin(T), look=l+A3((0, .010, 0)), face=dict(smile=.12+.50*rec, brow=.55*bump(T, .1, .5, .95, 1.5), roll=.20*(1-k)-.05*k+.06*rec, squint=.30*rec, wide=.35*bump(T, .2, .6, 1., 1.5), blink=bl(T, 1.02), open=.22*bump(T, .3, .6, 1.0, 1.4)*0)); dress(T, .10, tuck=0); fill((.30, 0, .70), 4.6, T=T, amb=2.0, k=1.5)
         elif n == 'ots1':
             put_(B, -.36, .0, .055, E_); shoot(B, T, 1, at=face_c(A)*0+A3((.30, 0, .70)), face=dict(smile=.4)); r_ = S(2.75, 3.25, T); tk = S(3.25, 3.62, T); dn = S(3.75, 4.25, T); tw = LW(A, (-.070, .175, 1.235)); 
@@ -79,8 +79,8 @@ def world():
         elif n == 'eyes':
             hide = {'B', 'C'}; g = S(5.75, 6.0, T); l = A3((-.32, -.055*0, .735)); go(A, T, (rest(A, -1), rest(A, 1)), lean=.12, look=l+A3((0, .012-.050*g, .000+.012*g)), lk=.9, face=dict(smile=.40+.12*g, roll=.05, blink=bl(T, 5.72), squint=.12+.12*g)); dress(T, .12); K((-.36+.05*S(4.98, 6.7, T), -.13, .715), (.30, -.012, .708), 74, r=True); fill((.30, 0, .70), 4.8, T=T, amb=2.2, k=2.6)
         elif n in ('veil', 'amus'):
-            k = S(6.95, 7.40, T); sl = .030*S(7.35, 7.7, T); hide = {'B', 'C'}; e = eye(A, (0, .196, .163-sl)); hh = tuple(H(e+LD(A, (q*.064, -.012, -.034)), LD(A, (-q*.75, .10, .55)), LD(A, (q*.45, .85, -.15)), PINCH, 'palm', (q*.8, .1, -.7)) for q in (-1, 1)); hd = tuple(rest(A, q).mix(h, k) for q, h in zip((-1, 1), hh)); l = A3((-.32, 0, .745))
-            go(A, T, hd, lean=.10, look=l, face=dict(smile=.55+.35*k, browl=.15+.95*S(6.72, 6.95, T), brow=.10, roll=.08, squint=.25+.35*k, blink=bl(T, 8.22), pitch=-.05*k)); q0 = LW(A, (0, .168*.86, .93)); dress(T, .10, grab=e, g=k); K((-.40, -.045, .755), (.32, -.01, .680), 62, r=True); fill((.30, 0, .70), 4.6, T=T, amb=1.8, k=1.8)
+            k = S(6.98, 7.42, T); rc = S(6.70, 6.98, T); sl = .030*S(7.35, 7.7, T); hide = {'B', 'C'}; e = eye(A, (0, .196, .163-sl)); e = LW(A, (0, .225, 1.25))*(1-k)+A3(e)*k; hh = tuple(H(e+LD(A, (q*.064, -.012, -.034)), LD(A, (-q*.75, .10, .55)), LD(A, (q*.45, .85, -.15)), PINCH, 'palm', (q*.8, .1, -.7)) for q in (-1, 1)); hd = tuple(rest(A, q).mix(h, rc) for q, h in zip((-1, 1), hh)); l = A3((-.32, 0, .745))
+            go(A, T, hd, lean=.10, look=l, face=dict(smile=.55+.35*k, browl=.15+.95*S(6.72, 6.95, T), brow=.10, roll=.08, squint=.25+.35*k, blink=bl(T, 8.22), pitch=-.05*k)); q0 = LW(A, (0, .168*.86, .93)); dress(T, .10, grab=e, g=S(6.90, 7.10, T)); K((-.40, -.045, .755), (.32, -.01, .680), 62, r=True); fill((.30, 0, .70), 4.6, T=T, amb=1.8, k=1.8)
         elif n in ('ins1', 'ins2', 'ins3'):
             d = B if n != 'ins2' else A; o_ = A if d is B else B
             if n == 'ins3': put_(B, *HV, E_); put_(A, *SV, W_); 
@@ -93,16 +93,18 @@ def world():
             if n != 'ins3': C['r'].location = tuple(p)
         elif n == 'earn':
             hide = {'A'}; k = 1-S(8.45, 8.85, T); p, R = shoot(B, T, k, at=A3((.30, 0, .70)) if T < 8.6 else None, look=A3((.30, 0, .70))*k+A3((2.2, .75, 1.35))*(1-k), lean=.06-.06*(1-k), face=dict(smile=.18-.12*(1-k), brow=.7*S(8.7, 9., T), bi=.25*S(8.7, 9, T), blink=bl(T, 8.80), pout=.3)); B.curl(T); K((.34, -.24, .735), (-.33, 0, .707), 52, r=True); fill((-.30, 0, .70), 4.6, T=T, amb=1.6, k=1.5)
-        elif n == 'two':
+        elif n in ('two', 'gaze', 'two2'):
             tr = S(9.55, 10.35, T); bk = S(12.75, 13.3, T); w = bump(T, 11.55, 11.95, 12.05, 12.4); hm = S(10.35, 10.95, T); m = A3((2.4, .95, 1.25)); fa = face_c(A); put_(A, .37, 0, .055, W_-.18*tr); go(A, T, (rest(A, -1), rest(A, 1)), lean=.03, twist=-.42*tr, look=A3((-.3, 0, .7))*(1-tr)+LW(A, (1.6, .35, 1.7))*tr, face=dict(smile=.40, browl=.5*bump(T, 9.4, 9.8, 12.6, 13), blink=bl(T, 9.95, 12.1), yaw=-.10*tr)); dress(T, .14)
-            shoot(B, T, 0, look=m*(1-hm)+A3((.30, 0, .69))*hm, lever=1.9*w, thumb=.62-.50*w, lean=.03+.04*hm, face=dict(smile=.08+.42*hm, brow=.35*(1-hm), blink=bl(T, 10.5, 12.6), roll=.05*hm)); B.curl(T); z = S(9.35, 13.15, T); K((-.02, -1.62+.10*z, .70), (0, 0, .585), 37, r=True); fill((0, 0, .65), 3.6, side=-.2, dist=1.5, T=T, amb=1.3)
+            shoot(B, T, 0, look=m*(1-hm)+A3((.30, 0, .69))*hm, lever=1.9*w, thumb=.62-.50*w, lean=.03+.04*hm, face=dict(smile=.08+.30*hm+.22*S(11.2, 11.9, T), squint=.22*S(11.3, 12, T), brow=.35*(1-hm), blink=bl(T, 10.5, 12.6), roll=.05*hm)); B.curl(T); z = S(9.35, 13.15, T); K((-.02, -1.62+.10*z, .70), (0, 0, .585), 37, r=True)
+            if n == 'gaze': K((.50-.03*S(11.05, 12.7, T), -.33, .815), (-.30, .012, .690), 44, face_c(B), 5.6, r=True); fill((-.30, 0, .70), 4.8, T=T, amb=1.4, k=1.6)
+            else: fill((0, 0, .65), 3.6, side=-.2, dist=1.5, T=T, amb=1.3)
         elif n == 'wide':
             tr = 1-S(13.15, 13.75, T); hm = 1; pl = S(14.05, 14.6, T); put_(A, .37, 0, .055, W_-.18*tr); ho = HL(A, (-.09, .44, .74), (.05, 1, .10), (0, .1, -1), .10); go(A, T, (rest(A, -1).mix(ho, pl), rest(A, 1)), lean=.03+.10*pl, twist=-.42*tr, look=A3((-.3, 0, .7))*(1-tr)+LW(A, (1.6, .35, 1.7))*tr, face=dict(smile=.45+.2*pl, browl=.9*S(13.8, 14.1, T))); dress(T, .14); shoot(B, T, 0, look=A3((.30, 0, .69)), lean=.06-.08*bump(T, 13.8, 14.05, 14.7, 15.2), face=dict(smile=.4, wide=.4*bump(T, 13.8, 14, 14.4, 14.7))); B.curl(T); z = S(13.15, 15.6, T); K(A3((2.05, -2.15, 1.02))+A3((-.18, .20, -.04))*z, (-.42, .30, .43), 36); fill((0, 0, .6), 3.0, side=-.3, dist=2.2, T=T, amb=2.)
         elif n == 'give':
             X = A3((.005, -.03, .455)); g = S(15.45, 16.0, T); hold2 = S(16.05, 16.25, T); rl = S(16.35, 16.75, T); tk = S(16.55, 17.1, T); grin = S(15.2, 15.6, T); RD = np.stack([A3((1, 0, 0)), A3((0, 0, -1)), A3((0, 1, 0))], 1); R0 = axes(LD(B, (0, 1, -.12))); p0 = LW(B, (0, .27, .86)); own = LW(A, (0, .30, .84)); R2 = axes(LD(A, (0, 1, -.1))); dip = .008*hold2*(1-rl)
             p = p0*(1-g)+X*g; p = p*(1-tk)+own*tk+A3((0, 0, .03*math.sin(pi*g)-dip)); R = slerp(slerp(R0, RD, g), R2, tk); hr0, hl0 = hold(C, R0, p0); gr = H(p+A3((-.052, -.002, .004)), (1, 0, -.18), (-.10, .15, 1), (.60, .62, .64, .66, .75)); sp = H(p+A3((-.018, .010, -.052)), (1, .1, .05), (0, 0, -1), .35)
             awr = HL(B, (.10, .33, .60), (0, 1, -.2), (.2, 0, 1), .25); hr = hr0.mix(gr, S(15.15, 15.5, T)).mix(rest(B, 1), rl); hl = hl0.mix(sp, S(15.35, 15.75, T)).mix(rest(B, -1), S(16.1, 16.5, T))
-            ho = HL(A, (-.09, .44, .74), (.05, 1, .10), (0, .1, -1), .10); un = H(p+A3((.028, -.004, -.034)), (-1, .10, .10), (0, 0, -1), .42); hr2, hl2 = hold(C, R2, own); al = ho.mix(un, S(15.7, 16.1, T)).mix(hl2, tk); ar = rest(A, 1).mix(hr2, tk)
+            ho = HL(A, (-.09, .44, .74), (.05, 1, .10), (0, .1, -1), .10); un = H(p+A3((.024-.020*rl, -.004, -.036)), (-1, .10, .10), (0, 0, -1), .42); hr2, hl2 = hold(C, R2, own); al = ho.mix(un, S(15.7, 16.1, T)).mix(hl2, tk); ar = rest(A, 1).mix(hr2, tk)
             go(B, T, (hl, hr), lean=.14*g*(1-rl)+.05, look=A3((.30, 0, .69)) if T < 15.6 or T > 16.7 else X, face=dict(smile=.35+.45*grin, squint=.35*grin, blink=bl(T, 15.25, 16.8), bi=.3*(1-grin))); B.curl(T); go(A, T, (al, ar), lean=.13*(1-tk)+.03, look=A3((-.30, 0, .70)) if T < 15.75 else X if T < 16.75 else A3((-.30, 0, .70)), face=dict(smile=.60, squint=.3, browl=.35*(1-grin), blink=bl(T, 15.7, 16.75))); dress(T, .12); w_, Rw = A.palms[1]; setcam(p, R, 0, 'hang', sway=.15*math.sin(T*5)*math.exp(-max(0, T-16)*.8)); K((.04, -1.62, .76), (.0, 0, .580), 37, r=True); fill((0, 0, .6), 3.8, side=-.3, dist=1.4, T=T, amb=1.1)
         elif n == 'lens':
             hide = {'B'}; k = S(17.2, 17.85, T); l = A3((-.30, 0, .745)); shoot(A, T, k, at=l if k > .02 else None, look=l, lean=.05+.09*k, lower=(0, .30, .84), face=dict(smile=.65, squint=.35, browl=.3)); dress(T, .12); K(A3((-.32, -.02, .745))+A3((.10, 0, 0))*k, A3((.33, 0, .665))+A3((0, .018, .045))*k, 56, r=True); fill((.30, 0, .70), 4.4, T=T, amb=1.6, k=1.5)
@@ -160,7 +162,7 @@ def world():
                 k = S(57.83, 58.60, T); hide = set(); only = 'arms'; put_(B, HV[0]-.02, HV[1], VZ, E_); go(B, T, sit=False, look=l+A3((1, 0, 0))); p = l+A3((.135, 0, -.012))+A3((-.02, 0, -.27))*k; R = axes((1, 0, -.35*k)); hr, hl = hold(C, R, p); hr.pole, hl.pole = POLE[1], POLE[0]; go(B, T, (hl, hr), sit=False, look=l+A3((1, 0, 0))); w_, Rw = B.palms[1]; setcam(p, R, 0, 'wrist', (B.W(w_), rotz(ST[B][1]) @ Rw))
             fill(SV+A3((-.07, 0, .78)), 4.6, T=T, amb=2.0, k=1.8)
         elif n == 'rev':
-            tt['rig'] = 0; hide = {'A'}; put_(B, *HV, E_); k = S(59.35, 60.35, T); l = SV+A3((-.1, 0, .79)); shoot(B, T, 0, look=l, sit=False, lower=(0, .24, .90), face=dict(smile=.14+.42*k, squint=.08+.22*k, bi=.30*(1-k*.4), brow=.18, blink=bl(T, 59.75), roll=-.04*k, lz=.0)); B.curl(T, 1, 1); K(l+A3((.04-.03*u, -.12, .045)), HV+A3((.05, .0, .850)), 62); fill(HV+A3((.05, 0, .82)), 5.6, T=T, amb=1.0, k=3.4)
+            tt['rig'] = 0; hide = {'A'}; put_(B, *HV, E_); k = S(59.35, 60.35, T); l = SV+A3((-.1, 0, .79)); shoot(B, T, 0, look=l, sit=False, lower=(0, .24, .90), face=dict(smile=.14+.42*k, squint=.08+.22*k, bi=.30*(1-k*.4), brow=.18, blink=bl(T, 59.75), roll=-.04*k, lz=.0)); B.curl(T, 1, 1); K(l+A3((.04-.03*u, -.12, .045)), HV+A3((.05, .0, .850)), 62); fill(HV+A3((.05, 0, .82)), 7.6, T=T, amb=1.0, k=4., col='#ffeeda')
         elif n == 'end':
             tt['rig'] = 0; put_(A, *SV, W_); put_(B, HV[0]-.0, HV[1], VZ, E_); l = LW(B, (0, .13, 1.62)); k = S(60.85, 61.45, T); sh_ = S(61.5, 62.4, T); shoot(B, T, 0, look=SV+A3((-.1, 0, .79)), sit=False, lower=(-.20, .30, 1.17), face=dict(smile=.5)); B.curl(T, 1, 1); go(A, T, (None, None), sit=False, lean=.02-.01*math.sin(u*2.2), look=l, face=dict(smile=.45+.50*k, squint=.15+.35*k, open=.30*k, roll=-.15*(1-k)+.05*k, brow=.12, blink=bl(T, 61.02, 61.95))); dress(T, .30, tuck=0, gust=.2); K((-3.00+.03*S(60.75, 62.4, T), 1.60, 1.125), (-1.9, 1.345, .985), 43+2*S(60.75, 62.4, T), face_c(A), 5.6); fill(SV+A3((-.07, 0, .78)), 4.6, T=T, amb=2.0, k=1.8)
         # ------------------------------------------------ who is on set
