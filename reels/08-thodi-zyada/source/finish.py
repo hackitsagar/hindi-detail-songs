@@ -2,7 +2,7 @@
 import sys, json, os, subprocess
 import numpy as np, cv2
 cues, fr, tx, out, a, b = json.load(open(sys.argv[1])), *sys.argv[2:5], int(sys.argv[5]), int(sys.argv[6]); only = [int(v) for v in sys.argv[7].split(',')] if len(sys.argv) > 7 else None
-NOTEXT = os.environ.get('NOTEXT') == '1'
+NOTEXT, NOLYRICS = (os.environ.get(k) == '1' for k in ('NOTEXT', 'NOLYRICS'))   # clean plate / only the New Year messages
 W, H, FPS, S = 1080, 1920, 30, 2; cv2.setNumThreads(1); CW, CH = 1080*S, 440*S; PITCH = 134
 ease = lambda u: (lambda q: q*q*(3-2*q))(min(1., max(0., u)))
 def back(u, k=1.4): u = min(1., max(0., u))-1; return 1+(k+1)*u**3+k*u*u
@@ -46,7 +46,7 @@ class Line:
         sh = np.clip(cv2.GaussianBlur(A, (0, 0), 18*sg)*1.0+cv2.GaussianBlur(np.roll(A, int(5*sg)+1, 0), (0, 0), 4*sg)*.55, 0, .72)*fade; y = x[R]*(1-sh[..., None]*np.array([.82, .90, .94], np.float32)); e = (ex*fade*.88)[..., None]; y = y*(1-e)+e*np.array([.10, .14, .36], np.float32); t_ = (A*fade)[..., None]; col = np.array(colr, np.float32)*(1.0-.10*np.clip((yy[R]-cy+80)/300, -.3, 1)[..., None]); x[R] = y*(1-t_)+t_*col; return x
 def load(i): im = cv2.resize(cv2.imread(f'{fr}/s1_{i:04d}.png'), (W, H), interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.3), -.45, 0)
 if __name__ == '__main__':
-    L = [] if NOTEXT else [Line(l) for l in cues['lines']]; os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
+    L = [] if NOTEXT else [Line(l) for l in cues['lines'] if not (NOLYRICS and l['id'][0] == 'L')]; os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     if not only: enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', out], stdin=subprocess.PIPE)
     for i in only or range(a, b):
         x = grade(load(i), i); T = i/FPS

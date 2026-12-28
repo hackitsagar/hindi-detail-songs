@@ -11,7 +11,7 @@ Lyric words and their times were checked against the recording with two offline 
 
     PYTHONPATH=../shared python ../shared/render.py source FRAMES 1 30 39.5667 100 8
     SCALE=2 node ../shared/text.js cues.json FONTDIR TEXT
-    python source/finish.py cues.json FRAMES TEXT out.mp4 0 1187        (NOTEXT=1 for a clean plate)
+    python source/finish.py cues.json FRAMES TEXT out.mp4 0 1187        (NOLYRICS=1 keeps only the New Year messages, NOTEXT=1 is a clean plate)
 
 - `source/cast.py` people (hands, faces, scarf, glasses) · `source/stage.py` terrace, room, train, mirror, doorway, street, props
 - `source/scenes.py` the performance, shot by shot, on song time · `source/finish.py` grade and lettering
