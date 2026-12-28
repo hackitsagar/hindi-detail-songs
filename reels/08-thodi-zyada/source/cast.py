@@ -63,11 +63,13 @@ class Hand:
 class Head(Face):
     def __init__(s, b, woman, skin, z, hs=1., eye=1., lips=None):
         old = {k: MATS.get(k) for k in ('skinm', 'skinw')}; MATS['skinm'] = MATS['skinw'] = M(skin); super().__init__(b, woman); MATS.update(old); s.h.location = (0, 0, z+.045*hs); s.h.scale = (hs,)*3; s.hs = hs; s.w0 = 0
+        old = min((o for o in s.h.children if o.type == 'MESH' and len(o.data.vertices) == 24), key=lambda o: min(v.co.z for v in o.data.vertices)); bpy.data.objects.remove(old); s.nk = add('neck', *tube_d(np.linspace((0, 0, -.11), (0, .008, .08), 12), .056, 12), M(skin), parent=s.h)      # replaces Face's rigid neck tube
         for q, ir, c1, ld, br in s.e: ir.parent.scale = (eye,)*3; [setattr(x, 'scale', (1.02, 1.10, 1.02)) for x in ld]
     def lip(s, sm, op=0):      # laid on the skull's own curve, so it stays on the face in profile
         L = Face.lip(s, sm, op); z = L[:, 2]; k = np.clip((.17-z)/.16, 0, 1); L[:, 1] = .010+.156*np.sqrt(np.clip(1-((z-.2)/.178)**2-(L[:, 0]/(.143*(1-.16*k**1.5)))**2, .05, 1))+.012*k+.0010; return L
     def set(s, wide=0, blink=0, joy=0, brow=0, bi=0, **k):
         wide += s.w0*(1-min(1, blink*1.5)); super().set(blink=blink, joy=joy, brow=brow, **k)
+        Ri = np.array(s.h.rotation_euler.to_matrix()).T; setv(s.nk, tube_v(spline([Ri @ A3((0, 0, -.11)), Ri @ A3((0, 0, -.045)), A3((0, .004, .02)), A3((0, .008, .08))], 12), .050 if s.w else .056, 12))      # neck stays rooted in the collar when the head bows
         for q, ir, c1, (up, lo), br in s.e:
             if wide and blink < .3: up.rotation_euler = (up.rotation_euler[0]+.42*wide, 0, 0); lo.rotation_euler = (lo.rotation_euler[0]-.18*wide, 0, 0)
             if bi: br.rotation_euler = (0, bi*q*.5, 0); br.location = (0, 0, abs(bi)*.004-bi*.028)
