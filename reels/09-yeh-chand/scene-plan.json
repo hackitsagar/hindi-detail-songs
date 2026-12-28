@@ -1,0 +1,1537 @@
+{
+ "project": "09-yeh-chand",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1872,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "The delivered MP4 carries the supplied song at the user's request; the repository keeps no recording. Word starts come from forced alignment against the recording, not confirmed by a human ear."
+ },
+ "identity": {
+  "foundation": "miniature_first",
+  "premise": "He keeps photographing her until, at the last picture, he would rather look.",
+  "motif": "One old camera passing between four hands",
+  "palette": [
+   "#E0A028",
+   "#A8485A",
+   "#6E7A4A",
+   "#8C9CB8",
+   "#F2D8B8"
+  ],
+  "materials": [
+   "clay skin",
+   "embroidered cotton",
+   "walnut wood",
+   "peened silver",
+   "still water"
+  ],
+  "light_logic": "Late sun sinking to lamp light",
+  "continuity": "Two people, one camera, one shikara, one houseboat"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08",
+   "L09",
+   "L10",
+   "L11",
+   "L12",
+   "L13",
+   "L14",
+   "L15",
+   "L16"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "name": "fin1",
+   "start_frame": 0,
+   "end_frame": 70,
+   "purpose": "Through his viewfinder she drifts into frame and notices the camera",
+   "composition": "Finder close-up, face low, quiet sky",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Through his viewfinder she drifts into frame and notices the camera"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Handheld finder sway",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    0
+   ],
+   "text": [
+    {
+     "content": "ये चाँद सा\nरोशन चेहरा",
+     "start_frame": 2,
+     "end_frame": 70,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L01"
+   ]
+  },
+  {
+   "id": "s02",
+   "name": "ots1",
+   "start_frame": 70,
+   "end_frame": 136,
+   "purpose": "She tucks a loose lock behind her ear for him",
+   "composition": "Over his shoulder and the camera",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She tucks a loose lock behind her ear for him"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    70
+   ],
+   "text": [
+    {
+     "content": "ज़ुल्फ़ों का\nरंग सुनहरा",
+     "start_frame": 72,
+     "end_frame": 135,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L02"
+   ]
+  },
+  {
+   "id": "s03",
+   "name": "arc",
+   "start_frame": 136,
+   "end_frame": 149,
+   "purpose": "She leans in, playing with the lens",
+   "composition": "Close portrait",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She leans in, playing with the lens"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Short arc",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    136
+   ],
+   "text": [
+    {
+     "content": "ये झील सी\nनीली आँखें",
+     "start_frame": 137,
+     "end_frame": 149,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s04",
+   "name": "eyes",
+   "start_frame": 149,
+   "end_frame": 201,
+   "purpose": "Her eyes hold the lens",
+   "composition": "Close portrait",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Her eyes hold the lens"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    149
+   ],
+   "text": [
+    {
+     "content": "ये झील सी\nनीली आँखें",
+     "start_frame": 149,
+     "end_frame": 201,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s05",
+   "name": "veil",
+   "start_frame": 201,
+   "end_frame": 225,
+   "purpose": "She lifts the dupatta over her smile: a secret",
+   "composition": "Face and both hands",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She lifts the dupatta over her smile: a secret"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    201
+   ],
+   "text": [
+    {
+     "content": "ये झील सी\nनीली आँखें",
+     "start_frame": 201,
+     "end_frame": 202,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 207,
+     "end_frame": 225,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L03",
+    "L04"
+   ]
+  },
+  {
+   "id": "s06",
+   "name": "ins1",
+   "start_frame": 225,
+   "end_frame": 239,
+   "purpose": "His finger goes down on the shutter",
+   "composition": "Camera top plate, macro",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "His finger goes down on the shutter"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    225
+   ],
+   "text": [
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 225,
+     "end_frame": 239,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s07",
+   "name": "amus",
+   "start_frame": 239,
+   "end_frame": 253,
+   "purpose": "Behind the scarf her eyes laugh",
+   "composition": "Face and scarf",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Behind the scarf her eyes laugh"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    239
+   ],
+   "text": [
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 239,
+     "end_frame": 253,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s08",
+   "name": "earn",
+   "start_frame": 253,
+   "end_frame": 280,
+   "purpose": "He forgets the camera and looks at her",
+   "composition": "His portrait, houseboat behind",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He forgets the camera and looks at her"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    253
+   ],
+   "text": [
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 253,
+     "end_frame": 262,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "तारीफ़ करूँ\nक्या उसकी",
+     "start_frame": 266,
+     "end_frame": 280,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L04",
+    "L05"
+   ]
+  },
+  {
+   "id": "s09",
+   "name": "two",
+   "start_frame": 280,
+   "end_frame": 332,
+   "purpose": "They sit facing each other, the lake between them",
+   "composition": "Side-on two-shot under the canopy",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "They sit facing each other, the lake between them"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow lateral drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    280
+   ],
+   "text": [
+    {
+     "content": "तारीफ़ करूँ\nक्या उसकी",
+     "start_frame": 280,
+     "end_frame": 332,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "gaze",
+   "start_frame": 332,
+   "end_frame": 381,
+   "purpose": "He watches her, camera in his lap",
+   "composition": "Medium portrait",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He watches her, camera in his lap"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    332
+   ],
+   "text": [
+    {
+     "content": "तारीफ़ करूँ\nक्या उसकी",
+     "start_frame": 332,
+     "end_frame": 381,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s11",
+   "name": "two2",
+   "start_frame": 381,
+   "end_frame": 394,
+   "purpose": "She points at the camera",
+   "composition": "Side-on two-shot",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She points at the camera"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Lateral drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    381
+   ],
+   "text": [
+    {
+     "content": "तारीफ़ करूँ\nक्या उसकी",
+     "start_frame": 381,
+     "end_frame": 392,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s12",
+   "name": "wide",
+   "start_frame": 394,
+   "end_frame": 452,
+   "purpose": "The shikara beside the houseboat",
+   "composition": "Wide",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "The shikara beside the houseboat"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow crane",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    394
+   ],
+   "text": [
+    {
+     "content": "जिसने तुम्हें\nबनाया",
+     "start_frame": 403,
+     "end_frame": 452,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s13",
+   "name": "give",
+   "start_frame": 452,
+   "end_frame": 514,
+   "purpose": "First transfer: he hands her the camera",
+   "composition": "Side-on two-shot, hands in the centre",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "First transfer: he hands her the camera"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Lateral drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    452
+   ],
+   "text": [
+    {
+     "content": "जिसने तुम्हें\nबनाया",
+     "start_frame": 452,
+     "end_frame": 514,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s14",
+   "name": "lens",
+   "start_frame": 514,
+   "end_frame": 538,
+   "purpose": "She turns the lens on him",
+   "composition": "Portrait with camera",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She turns the lens on him"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    514
+   ],
+   "text": [
+    {
+     "content": "जिसने तुम्हें\nबनाया",
+     "start_frame": 514,
+     "end_frame": 532,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s15",
+   "name": "fin2",
+   "start_frame": 538,
+   "end_frame": 648,
+   "purpose": "Through her viewfinder he is shy",
+   "composition": "Finder close-up",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Through her viewfinder he is shy"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Handheld sway",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    538
+   ],
+   "text": [
+    {
+     "content": "ये चाँद सा\nरोशन चेहरा",
+     "start_frame": 547,
+     "end_frame": 610,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "ज़ुल्फ़ों का\nरंग सुनहरा",
+     "start_frame": 614,
+     "end_frame": 648,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L07",
+    "L08"
+   ]
+  },
+  {
+   "id": "s16",
+   "name": "cheek",
+   "start_frame": 648,
+   "end_frame": 676,
+   "purpose": "He hides a smile in his hand",
+   "composition": "Finder close-up",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He hides a smile in his hand"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Handheld sway",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    648
+   ],
+   "text": [
+    {
+     "content": "ज़ुल्फ़ों का\nरंग सुनहरा",
+     "start_frame": 648,
+     "end_frame": 676,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L08"
+   ]
+  },
+  {
+   "id": "s17",
+   "name": "plate",
+   "start_frame": 676,
+   "end_frame": 706,
+   "purpose": "Her hand rests by the shutter",
+   "composition": "Detail",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Her hand rests by the shutter"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    676
+   ],
+   "text": [
+    {
+     "content": "ये झील सी\nनीली आँखें",
+     "start_frame": 681,
+     "end_frame": 706,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L09"
+   ]
+  },
+  {
+   "id": "s18",
+   "name": "relax",
+   "start_frame": 706,
+   "end_frame": 742,
+   "purpose": "He stops posing",
+   "composition": "Portrait",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He stops posing"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    706
+   ],
+   "text": [
+    {
+     "content": "ये झील सी\nनीली आँखें",
+     "start_frame": 706,
+     "end_frame": 742,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L09"
+   ]
+  },
+  {
+   "id": "s19",
+   "name": "fin3",
+   "start_frame": 742,
+   "end_frame": 760,
+   "purpose": "He looks straight at her",
+   "composition": "Finder close-up",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He looks straight at her"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Handheld sway",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    742
+   ],
+   "text": [
+    {
+     "content": "ये झील सी\nनीली आँखें",
+     "start_frame": 742,
+     "end_frame": 743,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 750,
+     "end_frame": 760,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L09",
+    "L10"
+   ]
+  },
+  {
+   "id": "s20",
+   "name": "ins2",
+   "start_frame": 760,
+   "end_frame": 776,
+   "purpose": "Her finger goes down on the shutter",
+   "composition": "Camera top plate, macro",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Her finger goes down on the shutter"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    760
+   ],
+   "text": [
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 760,
+     "end_frame": 776,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L10"
+   ]
+  },
+  {
+   "id": "s21",
+   "name": "tease",
+   "start_frame": 776,
+   "end_frame": 810,
+   "purpose": "She hides the camera, he asks for it",
+   "composition": "Two-shot",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She hides the camera, he asks for it"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    776
+   ],
+   "text": [
+    {
+     "content": "कोई राज़ है\nइनमें गहरा",
+     "start_frame": 776,
+     "end_frame": 804,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L10"
+   ]
+  },
+  {
+   "id": "s22",
+   "name": "back",
+   "start_frame": 810,
+   "end_frame": 862,
+   "purpose": "Second transfer: she gives the camera back",
+   "composition": "Side-on two-shot, hands in the centre",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Second transfer: she gives the camera back"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Lateral drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    810
+   ],
+   "text": [
+    {
+     "content": "तारीफ़ करूँ\nक्या उसकी",
+     "start_frame": 810,
+     "end_frame": 862,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L11"
+   ]
+  },
+  {
+   "id": "s23",
+   "name": "shift",
+   "start_frame": 862,
+   "end_frame": 934,
+   "purpose": "She moves across to sit beside him",
+   "composition": "Two-shot",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She moves across to sit beside him"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Drift",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    862
+   ],
+   "text": [
+    {
+     "content": "तारीफ़ करूँ\nक्या उसकी",
+     "start_frame": 862,
+     "end_frame": 932,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L11"
+   ]
+  },
+  {
+   "id": "s24",
+   "name": "shoul",
+   "start_frame": 934,
+   "end_frame": 1070,
+   "purpose": "Her head comes to rest on his shoulder",
+   "composition": "Close two-shot, then the ripple and reflection",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Her head comes to rest on his shoulder"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Tilt down to the water",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    934
+   ],
+   "text": [
+    {
+     "content": "जिसने तुम्हें\nबनाया",
+     "start_frame": 942,
+     "end_frame": 1068,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L12"
+   ]
+  },
+  {
+   "id": "s25",
+   "name": "bow",
+   "start_frame": 1070,
+   "end_frame": 1143,
+   "purpose": "The boat reaches the landing",
+   "composition": "Bow and moor post",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "The boat reaches the landing"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Tilt up",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1070
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s26",
+   "name": "hand",
+   "start_frame": 1143,
+   "end_frame": 1174,
+   "purpose": "He offers a hand",
+   "composition": "Two-shot at the landing",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He offers a hand"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1143
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s27",
+   "name": "foot",
+   "start_frame": 1174,
+   "end_frame": 1196,
+   "purpose": "Her step onto the planks",
+   "composition": "Low detail",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Her step onto the planks"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1174
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s28",
+   "name": "ver",
+   "start_frame": 1196,
+   "end_frame": 1215,
+   "purpose": "They walk onto the veranda",
+   "composition": "From behind",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "They walk onto the veranda"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Follow",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1196
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s29",
+   "name": "table",
+   "start_frame": 1215,
+   "end_frame": 1268,
+   "purpose": "The camera waits on the table",
+   "composition": "Still life with lamp",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "The camera waits on the table"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1215
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s30",
+   "name": "gust",
+   "start_frame": 1268,
+   "end_frame": 1346,
+   "purpose": "Wind takes the dupatta; he reaches for the camera; she turns",
+   "composition": "Wide veranda, his arm at the edge",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Wind takes the dupatta; he reaches for the camera; she turns"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1268
+   ],
+   "text": [
+    {
+     "content": "एक चीज़\nक़यामत भी है",
+     "start_frame": 1344,
+     "end_frame": 1346,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L13"
+   ]
+  },
+  {
+   "id": "s31",
+   "name": "port",
+   "start_frame": 1346,
+   "end_frame": 1474,
+   "purpose": "She turns to him in the last light",
+   "composition": "Portrait over the lens",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She turns to him in the last light"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1346
+   ],
+   "text": [
+    {
+     "content": "एक चीज़\nक़यामत भी है",
+     "start_frame": 1346,
+     "end_frame": 1474,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L13"
+   ]
+  },
+  {
+   "id": "s32",
+   "name": "fin4",
+   "start_frame": 1474,
+   "end_frame": 1665,
+   "purpose": "Through his viewfinder, close and calm",
+   "composition": "Finder close-up",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "Through his viewfinder, close and calm"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Handheld sway",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1474
+   ],
+   "text": [
+    {
+     "content": "एक चीज़\nक़यामत भी है",
+     "start_frame": 1474,
+     "end_frame": 1476,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "लोगों से\nसुना करते थे",
+     "start_frame": 1479,
+     "end_frame": 1608,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "तुम्हें देख के\nमैंने माना",
+     "start_frame": 1617,
+     "end_frame": 1665,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L13",
+    "L14",
+    "L15"
+   ]
+  },
+  {
+   "id": "s33",
+   "name": "ins3",
+   "start_frame": 1665,
+   "end_frame": 1710,
+   "purpose": "He lifts his finger off the shutter, no picture taken",
+   "composition": "Camera top plate, macro",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He lifts his finger off the shutter, no picture taken"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1665
+   ],
+   "text": [
+    {
+     "content": "तुम्हें देख के\nमैंने माना",
+     "start_frame": 1665,
+     "end_frame": 1710,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L15"
+   ]
+  },
+  {
+   "id": "s34",
+   "name": "fin5",
+   "start_frame": 1710,
+   "end_frame": 1736,
+   "purpose": "She waits for the click",
+   "composition": "Finder close-up",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She waits for the click"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1710
+   ],
+   "text": [
+    {
+     "content": "तुम्हें देख के\nमैंने माना",
+     "start_frame": 1710,
+     "end_frame": 1732,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L15"
+   ]
+  },
+  {
+   "id": "s35",
+   "name": "drop",
+   "start_frame": 1736,
+   "end_frame": 1776,
+   "purpose": "The camera is lowered out of the way",
+   "composition": "Her face, camera falling through frame",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "The camera is lowered out of the way"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Still",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1736
+   ],
+   "text": [
+    {
+     "content": "वो ठीक\nकहा करते थे",
+     "start_frame": 1738,
+     "end_frame": 1776,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L16"
+   ]
+  },
+  {
+   "id": "s36",
+   "name": "rev",
+   "start_frame": 1776,
+   "end_frame": 1822,
+   "purpose": "He only looks",
+   "composition": "His portrait",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "He only looks"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Cut on action",
+   "cue_frames": [
+    1776
+   ],
+   "text": [
+    {
+     "content": "वो ठीक\nकहा करते थे",
+     "start_frame": 1776,
+     "end_frame": 1822,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L16"
+   ]
+  },
+  {
+   "id": "s37",
+   "name": "end",
+   "start_frame": 1822,
+   "end_frame": 1872,
+   "purpose": "She smiles openly",
+   "composition": "Over his shoulder, camera at his side",
+   "layers": [
+    {
+     "name": "performance",
+     "motion": "She smiles openly"
+    },
+    {
+     "name": "cloth and hair",
+     "motion": "Breath, sway and wind"
+    },
+    {
+     "name": "lake and far houseboats",
+     "motion": "Water ripples, reflections, parallax"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
+   "transition_out": "Holds to the last sung word",
+   "cue_frames": [
+    1822
+   ],
+   "text": [
+    {
+     "content": "वो ठीक\nकहा करते थे",
+     "start_frame": 1822,
+     "end_frame": 1872,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L16"
+   ]
+  }
+ ]
+}
