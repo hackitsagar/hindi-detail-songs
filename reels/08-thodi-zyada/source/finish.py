@@ -1,0 +1,57 @@
+"""finish.py CUES FRAMES_DIR TEXT_DIR OUT start end [stills]  -> graded 1080x1920 frames with lettering (same clay lettering and grade as the Banaras film)."""
+import sys, json, os, subprocess
+import numpy as np, cv2
+cues, fr, tx, out, a, b = json.load(open(sys.argv[1])), *sys.argv[2:5], int(sys.argv[5]), int(sys.argv[6]); only = [int(v) for v in sys.argv[7].split(',')] if len(sys.argv) > 7 else None
+NOTEXT = os.environ.get('NOTEXT') == '1'
+W, H, FPS, S = 1080, 1920, 30, 2; cv2.setNumThreads(1); CW, CH = 1080*S, 440*S; PITCH = 134
+ease = lambda u: (lambda q: q*q*(3-2*q))(min(1., max(0., u)))
+def back(u, k=1.4): u = min(1., max(0., u))-1; return 1+(k+1)*u**3+k*u*u
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1-.24*np.clip(((xx/W-.5)**2*1.5+(yy/H-.52)**2*1.15)*1.6, 0, 1)**1.2)[..., None]
+rng = np.random.default_rng(1); grain = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .8)[..., None]*.009 for _ in range(6)]
+def grade(f, i):
+    x = f.astype(np.float32)/255; s = cv2.resize(x, (W//8, H//8), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(s-.80, 0, 1), (0, 0), 6), (W, H)); x = np.clip(x, 0, 1)**.88; x = x+.34*x*(1-x)*(x-.42)*2.0; l = x.mean(2, keepdims=True); x = l+(x-l)*1.06; x = x*np.array([1.02, 1.01, .995], np.float32); x = 1-(1-np.clip(x, 0, 1))*(1-np.clip(bl*np.array([.30, .45, .62], np.float32), 0, 1)); return x*vig+grain[(i//2) % 6]
+IV, WA = (.84, .955, 1.), (.72, .93, 1.)
+# id: screen height of the block centre, arrival, colour (BGR), size
+ST = dict(M1=(440, 'still', IV, 1.22), L02=(372, 'drift', IV, 1.46), L03=(372, 'breathe', IV, 1.46), L04=(372, 'drift', IV, 1.46), L05=(330, 'pop', WA, 1.56), L06=(330, 'swing', IV, 1.56), L07=(340, 'step', IV, 1.46), L08=(330, 'rise', IV, 1.56), L09=(330, 'breathe', IV, 1.56), L10=(330, 'pop', WA, 1.56), L11=(330, 'step', IV, 1.56), L12=(1440, 'breathe', IV, 1.40), L13=(330, 'breathe', WA, 1.56),
+          M2=(322, 'still', IV, 1.02), M3=(446, 'still', IV, 1.18), M4=(592, 'still', WA, 1.92), S1=(724, 'still', IV, .66))
+class Line:
+    def __init__(s, l):
+        s.id, s.s, s.e, s.words = l['id'], l['start'], l['end'], []; rows = l['text'].split('/'); s.n = len(rows); wd = l.get('words')
+        for r, t in enumerate(rows):
+            al = cv2.imread(f"{tx}/{s.id}_{r}.png", cv2.IMREAD_UNCHANGED)[..., 3].astype(np.float32)/255; c = np.where(al.max(0) > .02)[0]
+            if wd: n = len(t.split()); gp = np.diff(c); cut = np.sort(np.argsort(gp)[::-1][:n-1]); L0 = np.r_[c[0], c[cut+1]]; R0 = np.r_[c[cut], c[-1]]; tm = wd[r]; assert len(tm) == n
+            else: L0, R0, tm = [c[0]], [c[-1]], [s.s+.02]
+            for x0, x1, t_ in zip(L0, R0, tm): x0 -= 4; x1 += 5; s.words.append((al[:, x0:x1], (x0+x1)/2, (220+PITCH*(r-(s.n-1)/2))*S, t_))
+    def canvas(s, T):
+        C = np.zeros((CH, CW), np.float32); st = ST[s.id][1]
+        for i, (al, cx, cy, tm) in enumerate(s.words):
+            u = T-tm+.10
+            if u <= 0: continue
+            dx = dy = rot = 0.; sx = sy = 1.; o = ease(u/.24); g = 1 if i % 2 else -1
+            if st == 'swing': k = np.exp(-u*3.4); rot = 9*k*np.cos(u*7.5)*g; dy = -26*S*(1-ease(u/.4))
+            elif st == 'step': k = 1-ease(u/.5); dx = 60*S*k; dy = -5*S*abs(np.sin(min(u, .8)/.8*2*np.pi))*(u < .8)
+            elif st == 'pop': k = max(.02, back(u/.40, 1.7)); sx = sy = k
+            elif st == 'drift': k = 1-ease(u/.7); dy = 28*S*k; dx = 1.5*S*np.sin(T*.9+i)
+            elif st == 'breathe': k = 1-ease(u/.9); sx = sy = .94+.06*(1-k); o = ease(u/.5); dy = 1.5*S*np.sin(T*1.1+i*.6)
+            elif st == 'rise': k = 1-ease(u/.6); dy = 60*S*k; o = ease(u/.4)
+            elif st == 'still': k = 1-ease(u/.34); dy = 10*S*k
+            h, w = al.shape; M = cv2.getRotationMatrix2D((w/2, h*.25 if st == 'swing' else h/2), rot, 1); M[0] *= sx; M[1] *= sy; M[:, 2] += [cx+dx-w/2*sx, cy+dy-h/2*sy]; C = np.maximum(C, cv2.warpAffine(al, M, (CW, CH), flags=cv2.INTER_AREA if sx < 1 else cv2.INTER_LINEAR)*o)
+        return C
+    def draw(s, x, T):
+        if not s.s-.1 <= T < s.e: return x
+        cy, _, colr, zoom = ST[s.id]; k = zoom/S; M = np.float32([[k, 0, W/2-CW/2*k], [0, k, cy-CH/2*k]]); A = cv2.warpAffine(s.canvas(T), M, (W, H), flags=cv2.INTER_AREA)
+        if A.max() < .01: return x
+        fade = ease((s.e-T)/.20); y0 = max(0, int(cy-300)); R = slice(y0, min(H, int(cy+300))); A = A[R]; ex = np.zeros_like(A); sg = zoom/1.5; d = 4 if zoom > .8 else 2
+        for j in range(1, d+1): ex = np.maximum(ex, np.roll(np.roll(A, j, 0), j//2, 1))
+        sh = np.clip(cv2.GaussianBlur(A, (0, 0), 18*sg)*1.0+cv2.GaussianBlur(np.roll(A, int(5*sg)+1, 0), (0, 0), 4*sg)*.55, 0, .72)*fade; y = x[R]*(1-sh[..., None]*np.array([.82, .90, .94], np.float32)); e = (ex*fade*.88)[..., None]; y = y*(1-e)+e*np.array([.10, .14, .36], np.float32); t_ = (A*fade)[..., None]; col = np.array(colr, np.float32)*(1.0-.10*np.clip((yy[R]-cy+80)/300, -.3, 1)[..., None]); x[R] = y*(1-t_)+t_*col; return x
+def load(i): im = cv2.resize(cv2.imread(f'{fr}/s1_{i:04d}.png'), (W, H), interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.3), -.45, 0)
+if __name__ == '__main__':
+    L = [] if NOTEXT else [Line(l) for l in cues['lines']]; os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
+    if not only: enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', out], stdin=subprocess.PIPE)
+    for i in only or range(a, b):
+        x = grade(load(i), i); T = i/FPS
+        for l in L: x = l.draw(x, T)
+        y = (np.clip(x, 0, 1)*255+.5).astype(np.uint8)
+        if only: cv2.imwrite(f'{out}_{i:04d}.png', y)
+        else: enc.stdin.write(y.tobytes())
+    if not only: enc.stdin.close(); sys.exit(enc.wait())

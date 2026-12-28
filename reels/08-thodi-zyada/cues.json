@@ -1,0 +1,21 @@
+{"song":"supplied edit, 39.55 s","offset_in_recording_s":0,"fps":30,
+ "note":"Lyric words and timings were checked against the supplied recording with two offline speech models; 11.55-15.2 s stays uncaptioned because the phrase is unclear. Not confirmed by a human ear.",
+ "lines":[
+  {"id":"M1","start":0.0,"end":3.62,"text":"नए साल में सबके लिए / दुआ माँगी है…"},
+  {"id":"L02","start":4.1,"end":7.55,"text":"सभी के वैसे ही / पूरे अरमाँ हों","words":[[4.2,4.58,4.82,5.30],[5.72,6.48,7.05]]},
+  {"id":"L03","start":7.64,"end":9.5,"text":"हम तो ख़्वाहिश / करेंगे","words":[[7.74,7.92,8.06],[8.72]]},
+  {"id":"L04","start":9.55,"end":11.5,"text":"हम गुज़ारिश / करेंगे","words":[[9.64,9.84],[10.56]]},
+  {"id":"L05","start":15.15,"end":17.05,"text":"सबका भला हो","words":[[15.24,15.68,16.36]]},
+  {"id":"L06","start":17.1,"end":19.0,"text":"सबका सही हो","words":[[17.16,17.6,18.24]]},
+  {"id":"L07","start":19.0,"end":22.98,"text":"अपना भी लेकिन / सबसे सही हो","words":[[19.1,19.5,19.74],[20.92,21.4,22.06]]},
+  {"id":"L08","start":23.05,"end":24.9,"text":"हमसे ना ऊपर","words":[[23.1,23.32,23.56]]},
+  {"id":"L09","start":24.95,"end":26.6,"text":"कोई कहीं हो","words":[[24.96,25.2,25.88]]},
+  {"id":"L10","start":26.62,"end":28.3,"text":"सबका भला हो","words":[[26.7,27.12,27.76]]},
+  {"id":"L11","start":28.3,"end":30.36,"text":"सबका सही हो","words":[[28.4,28.98,29.68]]},
+  {"id":"L12","start":31.55,"end":32.84,"text":"Happy ending","words":[[31.62,31.84]]},
+  {"id":"L13","start":33.45,"end":34.68,"text":"Happy ending","words":[[33.54,33.76]]},
+  {"id":"M2","start":34.84,"end":60,"text":"नए साल में सबके लिए दुआ माँगी है…"},
+  {"id":"M3","start":34.84,"end":60,"text":"और तुम्हारे लिए"},
+  {"id":"M4","start":34.84,"end":60,"text":"थोड़ी ज़्यादा।"},
+  {"id":"S1","start":34.94,"end":60,"text":"कुछ गीत पुराने"}
+ ]}

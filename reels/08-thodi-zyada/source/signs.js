@@ -1,0 +1,9 @@
+// small printed things: year cards, the two laptop screens
+const {chromium}=require('playwright'),fs=require('fs');const [,,font,out]=process.argv;
+(async()=>{const b64=f=>fs.readFileSync(`${font}/${f}`).toString('base64');const b=await chromium.launch(),p=await b.newPage();
+const css=`@font-face{font-family:T;src:url(data:font/woff2;base64,${b64('tiro-devanagari-hindi-latin-400-normal.woff2')})}body{margin:0}`;
+for(const [i,c] of [...'2027'].entries()){await p.setViewportSize({width:220,height:256});await p.setContent(`<style>${css}div{width:220px;height:256px;background:${['#d9962f','#a8433a','#d9962f','#2f6a70'][i]};box-shadow:inset 0 0 0 9px #f2e2c2;color:#fff3d8;font:170px/250px T;text-align:center}</style><div>${c}</div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${out}/y${c}.png`})}
+await p.setViewportSize({width:888,height:560});
+const row=(w,o)=>`<div style="height:16px;border-radius:8px;background:#8aa0ab;opacity:${o};width:${w}px;margin:22px 0"></div>`;
+await p.setContent(`<style>${css}body{background:#c9d6da}.c{margin:60px 90px;padding:40px 60px;background:#e9eef0;border-radius:22px;height:360px}</style><div class=c>${row(300,.9)+row(560,.5)+row(520,.5)+row(570,.5)+row(400,.5)}</div>`);await p.screenshot({path:`${out}/mail.png`});
+await p.setContent(`<style>${css}body{background:#f6e7c4}.c{margin:46px 60px;height:468px;background:#fffaf0;border-radius:26px;text-align:center;font-family:T;color:#2c6b4a}.k{width:120px;height:120px;border-radius:60px;background:#3f9a68;margin:0 auto;position:relative;top:44px}.k:after{content:'';position:absolute;left:44px;top:22px;width:26px;height:56px;border:solid #fff;border-width:0 13px 13px 0;transform:rotate(43deg)}.t{font-size:150px;line-height:150px;margin-top:84px}</style><div class=c><div class=k></div><div class=t>Selected</div></div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${out}/selected.png`});await b.close()})()

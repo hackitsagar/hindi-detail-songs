@@ -1,0 +1,879 @@
+{
+ "project": "08-thodi-zyada",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_frames": 1187,
+ "audio": {
+  "status": "verified_reference",
+  "reference_filename": "user recording (not stored)",
+  "reference_start_seconds": 0,
+  "export_audio": false,
+  "text_source": "user_supplied",
+  "timing_note": "The delivered MP4 carries the supplied song at the user's request; the repository keeps no recording. Lyric words and timings were checked against the supplied recording with two offline speech models; 11.55-15.2 s stays uncaptioned because the phrase is unclear. Not confirmed by a human ear."
+ },
+ "identity": {
+  "foundation": "miniature_first",
+  "premise": "He steals the biggest laddoo so that his sister can have the bigger half.",
+  "motif": "The laddoo, the tiffin with a blue dot and the kept chair",
+  "palette": [
+   "#E08A18",
+   "#A32A2C",
+   "#2F5D63",
+   "#465684",
+   "#FFC58C"
+  ],
+  "materials": [
+   "clay skin",
+   "ribbed knit",
+   "peeling limewash",
+   "steel",
+   "painted wood",
+   "boondi"
+  ],
+  "light_logic": "Dusk to blue night; warm lamps wake with the chorus",
+  "continuity": "One neighbourhood; same people, clothes and props throughout"
+ },
+ "input_brief": {
+  "mode": "user_supplied_lyric_meanings",
+  "line_ids": [
+   "M1",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08",
+   "L09",
+   "L10",
+   "L11",
+   "L12",
+   "L13",
+   "M2",
+   "M3",
+   "M4",
+   "S1"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "name": "plate",
+   "start_frame": 0,
+   "end_frame": 57,
+   "purpose": "Two small fingers measure the biggest laddoo; the plate slides away",
+   "composition": "Close on the steel plate, lower half; quiet upper half",
+   "layers": [
+    {
+     "name": "boy hand",
+     "motion": "Opens, measures twice, closes on air"
+    },
+    {
+     "name": "grandfather hand",
+     "motion": "Takes the rim, slides the plate"
+    }
+   ],
+   "camera": "Near-still, slight settle",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut on the closed fingers",
+   "cue_frames": [
+    0
+   ],
+   "text": [
+    {
+     "content": "नए साल में सबके लिए\nदुआ माँगी है…",
+     "start_frame": 0,
+     "end_frame": 57,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "M1"
+   ]
+  },
+  {
+   "id": "s02",
+   "name": "photo",
+   "start_frame": 57,
+   "end_frame": 114,
+   "purpose": "The family photograph: older sister gives the bigger half",
+   "composition": "Curled print in the mirror edge",
+   "layers": [
+    {
+     "name": "photograph",
+     "motion": "Comes alive for a moment"
+    },
+    {
+     "name": "mirror room",
+     "motion": "Soft lamps behind"
+    },
+    {
+     "name": "gold disc",
+     "motion": "Grows over the glass"
+    }
+   ],
+   "camera": "Slow push in",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Gold disc becomes light on the train window",
+   "cue_frames": [
+    57
+   ],
+   "text": [
+    {
+     "content": "नए साल में सबके लिए\nदुआ माँगी है…",
+     "start_frame": 57,
+     "end_frame": 109,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "M1"
+   ]
+  },
+  {
+   "id": "s03",
+   "name": "train",
+   "start_frame": 114,
+   "end_frame": 229,
+   "purpose": "The same girl, now travelling home, imagines the terrace",
+   "composition": "Steady window frame, sister left, reflection right",
+   "layers": [
+    {
+     "name": "sister",
+     "motion": "Rests, smiles before she knows it"
+    },
+    {
+     "name": "reflection",
+     "motion": "Dad sets two cups, nudges one"
+    },
+    {
+     "name": "landscape",
+     "motion": "Near poles fast, far lights slow"
+    }
+   ],
+   "camera": "Very slow push",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Pillar wipes the reflection",
+   "cue_frames": [
+    114,
+    126,
+    137,
+    145,
+    159,
+    172,
+    194,
+    212
+   ],
+   "text": [
+    {
+     "content": "सभी के वैसे ही\nपूरे अरमाँ हों",
+     "start_frame": 123,
+     "end_frame": 226,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L02"
+   ]
+  },
+  {
+   "id": "s04",
+   "name": "train2",
+   "start_frame": 229,
+   "end_frame": 259,
+   "purpose": "She sees the station and gathers her bag",
+   "composition": "Face held still",
+   "layers": [
+    {
+     "name": "sister",
+     "motion": "Straightens, lifts bag"
+    },
+    {
+     "name": "scarf",
+     "motion": "Follows late"
+    },
+    {
+     "name": "station",
+     "motion": "Slides in and slows"
+    }
+   ],
+   "camera": "Held",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Window to window rhyme",
+   "cue_frames": [
+    229,
+    232,
+    238,
+    242
+   ],
+   "text": [
+    {
+     "content": "हम तो ख़्वाहिश\nकरेंगे",
+     "start_frame": 229,
+     "end_frame": 259,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s05",
+   "name": "nextdoor",
+   "start_frame": 259,
+   "end_frame": 288,
+   "purpose": "The young man next door waits too",
+   "composition": "Same frame shape as the train",
+   "layers": [
+    {
+     "name": "young man",
+     "motion": "Reads his laptop"
+    },
+    {
+     "name": "interview shirt",
+     "motion": "Hangs behind"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut inside",
+   "cue_frames": [
+    259,
+    262
+   ],
+   "text": [
+    {
+     "content": "हम तो ख़्वाहिश\nकरेंगे",
+     "start_frame": 259,
+     "end_frame": 285,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L03"
+   ]
+  },
+  {
+   "id": "s06",
+   "name": "cups",
+   "start_frame": 288,
+   "end_frame": 347,
+   "purpose": "A second cup of tea and a shy smile",
+   "composition": "Both faces, both cups and the doorway",
+   "layers": [
+    {
+     "name": "mother",
+     "motion": "Enters, notices the full cup"
+    },
+    {
+     "name": "son",
+     "motion": "Notices her noticing"
+    },
+    {
+     "name": "steam",
+     "motion": "Rises"
+    }
+   ],
+   "camera": "Held",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Steam leads out",
+   "cue_frames": [
+    288,
+    289,
+    295,
+    317
+   ],
+   "text": [
+    {
+     "content": "हम गुज़ारिश\nकरेंगे",
+     "start_frame": 288,
+     "end_frame": 345,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L04"
+   ]
+  },
+  {
+   "id": "s07",
+   "name": "street",
+   "start_frame": 347,
+   "end_frame": 394,
+   "purpose": "The wish reaches the street",
+   "composition": "Two windows over a tea stall",
+   "layers": [
+    {
+     "name": "student",
+     "motion": "Closes the notebook"
+    },
+    {
+     "name": "elderly couple",
+     "motion": "Shawl goes round her shoulders"
+    },
+    {
+     "name": "tea seller",
+     "motion": "Pours the last cup"
+    }
+   ],
+   "camera": "Gentle rise",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    347
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s08",
+   "name": "terrace",
+   "start_frame": 394,
+   "end_frame": 464,
+   "purpose": "A chair is kept; the lights wake",
+   "composition": "Chair and lights",
+   "layers": [
+    {
+     "name": "dad",
+     "motion": "Opens chair, tightens ribbon"
+    },
+    {
+     "name": "paper star",
+     "motion": "Enters close"
+    },
+    {
+     "name": "bulbs",
+     "motion": "Travel towards us, last one on the chorus"
+    }
+   ],
+   "camera": "Slow tilt up",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Bulb to laptop light",
+   "cue_frames": [
+    394,
+    457
+   ],
+   "text": [
+    {
+     "content": "सबका भला हो",
+     "start_frame": 454,
+     "end_frame": 464,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L05"
+   ]
+  },
+  {
+   "id": "s09",
+   "name": "selected",
+   "start_frame": 464,
+   "end_frame": 521,
+   "purpose": "His good news",
+   "composition": "Laptop, son, mother, shirt",
+   "layers": [
+    {
+     "name": "young man",
+     "motion": "Reads, freezes, turns the laptop"
+    },
+    {
+     "name": "mother",
+     "motion": "Hand to mouth, disbelief, smile"
+    }
+   ],
+   "camera": "Small pull back",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Raised hand matches Dad waving",
+   "cue_frames": [
+    464,
+    470,
+    491,
+    515
+   ],
+   "text": [
+    {
+     "content": "सबका भला हो",
+     "start_frame": 464,
+     "end_frame": 512,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "सबका सही हो",
+     "start_frame": 513,
+     "end_frame": 521,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L05",
+    "L06"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "door",
+   "start_frame": 521,
+   "end_frame": 578,
+   "purpose": "The daughter is home",
+   "composition": "From the courtyard to the doorway",
+   "layers": [
+    {
+     "name": "sister",
+     "motion": "Steps in, suitcase bumps"
+    },
+    {
+     "name": "mother",
+     "motion": "Reaches for strap, drops it, hugs"
+    },
+    {
+     "name": "dad",
+     "motion": "Waves"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    521,
+    528,
+    547
+   ],
+   "text": [
+    {
+     "content": "सबका सही हो",
+     "start_frame": 521,
+     "end_frame": 570,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L06"
+   ]
+  },
+  {
+   "id": "s11",
+   "name": "laddoo",
+   "start_frame": 578,
+   "end_frame": 692,
+   "purpose": "He steals the biggest laddoo and Grandfather understands",
+   "composition": "Boy, plate and Grandfather together",
+   "layers": [
+    {
+     "name": "boy",
+     "motion": "One finger slides, eyes away; lifts; checks"
+    },
+    {
+     "name": "grandfather",
+     "motion": "Raises an eyebrow, opens the tiffin"
+    },
+    {
+     "name": "laddoo",
+     "motion": "Goes in untouched"
+    }
+   ],
+   "camera": "Held with small reframes",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    578,
+    585,
+    592,
+    628,
+    642,
+    662
+   ],
+   "text": [
+    {
+     "content": "अपना भी लेकिन\nसबसे सही हो",
+     "start_frame": 578,
+     "end_frame": 689,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L07"
+   ]
+  },
+  {
+   "id": "s12",
+   "name": "lift",
+   "start_frame": 692,
+   "end_frame": 749,
+   "purpose": "Up on Dad’s shoulders",
+   "composition": "Boy rises above the adults",
+   "layers": [
+    {
+     "name": "dad",
+     "motion": "Bends, takes the weight, settles"
+    },
+    {
+     "name": "boy",
+     "motion": "Rises on the word"
+    },
+    {
+     "name": "tiffin",
+     "motion": "Stays on the stool"
+    }
+   ],
+   "camera": "Rises with him",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    692,
+    693,
+    700,
+    707
+   ],
+   "text": [
+    {
+     "content": "हमसे ना ऊपर",
+     "start_frame": 692,
+     "end_frame": 747,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L08"
+   ]
+  },
+  {
+   "id": "s13",
+   "name": "scarf",
+   "start_frame": 749,
+   "end_frame": 806,
+   "purpose": "From up there he sees red",
+   "composition": "Boy high, stair door on the right",
+   "layers": [
+    {
+     "name": "grandfather",
+     "motion": "Tiptoes"
+    },
+    {
+     "name": "boy",
+     "motion": "Stretches, then arms drop"
+    },
+    {
+     "name": "sister",
+     "motion": "Red scarf comes up the stairs"
+    }
+   ],
+   "camera": "Small pan",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    749,
+    756,
+    776
+   ],
+   "text": [
+    {
+     "content": "कोई कहीं हो",
+     "start_frame": 749,
+     "end_frame": 798,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L09"
+   ]
+  },
+  {
+   "id": "s14",
+   "name": "window2",
+   "start_frame": 806,
+   "end_frame": 857,
+   "purpose": "Two cups find their purpose",
+   "composition": "Mother and son at the window",
+   "layers": [
+    {
+     "name": "son",
+     "motion": "Rests forehead on hers"
+    },
+    {
+     "name": "cups",
+     "motion": "One each"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    806,
+    814,
+    833
+   ],
+   "text": [
+    {
+     "content": "सबका भला हो",
+     "start_frame": 806,
+     "end_frame": 849,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L10"
+   ]
+  },
+  {
+   "id": "s15",
+   "name": "run",
+   "start_frame": 857,
+   "end_frame": 912,
+   "purpose": "He runs past her open arms",
+   "composition": "Sister centre, stool left",
+   "layers": [
+    {
+     "name": "boy",
+     "motion": "Runs past, takes tiffin, runs back"
+    },
+    {
+     "name": "sister",
+     "motion": "Open arms, puzzled"
+    }
+   ],
+   "camera": "Held",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut to the blue dot",
+   "cue_frames": [
+    857,
+    869,
+    890
+   ],
+   "text": [
+    {
+     "content": "सबका सही हो",
+     "start_frame": 857,
+     "end_frame": 911,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L11"
+   ]
+  },
+  {
+   "id": "s16",
+   "name": "dot",
+   "start_frame": 912,
+   "end_frame": 928,
+   "purpose": "What is in the tiffin?",
+   "composition": "Blue dot and thumb",
+   "layers": [
+    {
+     "name": "thumb",
+     "motion": "Begins to lift the lid"
+    },
+    {
+     "name": "boy",
+     "motion": "Leans in over it"
+    }
+   ],
+   "camera": "Push",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut on the refrain",
+   "cue_frames": [
+    912
+   ],
+   "text": [],
+   "line_ids": []
+  },
+  {
+   "id": "s17",
+   "name": "halves",
+   "start_frame": 928,
+   "end_frame": 986,
+   "purpose": "Two very uneven pieces",
+   "composition": "Hands, sweet and face",
+   "layers": [
+    {
+     "name": "lid",
+     "motion": "Opens"
+    },
+    {
+     "name": "hands",
+     "motion": "Break the laddoo"
+    },
+    {
+     "name": "crumbs",
+     "motion": "Fall"
+    }
+   ],
+   "camera": "Small pull back",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    928,
+    949,
+    955
+   ],
+   "text": [
+    {
+     "content": "Happy ending",
+     "start_frame": 946,
+     "end_frame": 985,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L12"
+   ]
+  },
+  {
+   "id": "s18",
+   "name": "handoff",
+   "start_frame": 986,
+   "end_frame": 1020,
+   "purpose": "The photograph, reversed",
+   "composition": "Same composition as the photograph",
+   "layers": [
+    {
+     "name": "boy",
+     "motion": "Gives the bigger half"
+    },
+    {
+     "name": "sister",
+     "motion": "Receives, laughs"
+    }
+   ],
+   "camera": "Slow push",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Cut",
+   "cue_frames": [
+    986,
+    1006,
+    1013
+   ],
+   "text": [
+    {
+     "content": "Happy ending",
+     "start_frame": 1004,
+     "end_frame": 1020,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L13"
+   ]
+  },
+  {
+   "id": "s19",
+   "name": "chair",
+   "start_frame": 1020,
+   "end_frame": 1041,
+   "purpose": "The kept chair is filled",
+   "composition": "Two siblings, her cup beside them",
+   "layers": [
+    {
+     "name": "siblings",
+     "motion": "Settle together"
+    },
+    {
+     "name": "dad hand",
+     "motion": "Slides the cup nearer"
+    }
+   ],
+   "camera": "Held",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Continues into pull back",
+   "cue_frames": [
+    1020
+   ],
+   "text": [
+    {
+     "content": "Happy ending",
+     "start_frame": 1020,
+     "end_frame": 1040,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "L13"
+   ]
+  },
+  {
+   "id": "s20",
+   "name": "wish",
+   "start_frame": 1041,
+   "end_frame": 1187,
+   "purpose": "A little extra, for you",
+   "composition": "Terrace below, quiet sky above",
+   "layers": [
+    {
+     "name": "family and neighbours",
+     "motion": "Stay alive in the lower half"
+    },
+    {
+     "name": "fireworks",
+     "motion": "Two, distant"
+    },
+    {
+     "name": "gold reflection",
+     "motion": "Glows on Grandfather’s plate"
+    }
+   ],
+   "camera": "Pull back, then nearly still",
+   "lighting": "Late December dusk: cool sky, warm lamps",
+   "transition_out": "Holds to the last sample",
+   "cue_frames": [
+    1041
+   ],
+   "text": [
+    {
+     "content": "नए साल में सबके लिए दुआ माँगी है…",
+     "start_frame": 1045,
+     "end_frame": 1187,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "और तुम्हारे लिए",
+     "start_frame": 1045,
+     "end_frame": 1187,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "थोड़ी ज़्यादा।",
+     "start_frame": 1045,
+     "end_frame": 1187,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    },
+    {
+     "content": "कुछ गीत पुराने",
+     "start_frame": 1048,
+     "end_frame": 1187,
+     "source": "user_supplied",
+     "placement": "Upper centre"
+    }
+   ],
+   "line_ids": [
+    "M2",
+    "M3",
+    "M4",
+    "S1"
+   ]
+  }
+ ]
+}
