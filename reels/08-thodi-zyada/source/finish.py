@@ -13,7 +13,7 @@ def grade(f, i):
 IV, WA = (.84, .955, 1.), (.72, .93, 1.)
 # id: screen height of the block centre, arrival, colour (BGR), size
 ST = dict(M1=(440, 'still', IV, 1.22), L02=(372, 'drift', IV, 1.46), L03=(372, 'breathe', IV, 1.46), L04=(372, 'drift', IV, 1.46), L05=(330, 'pop', WA, 1.56), L06=(330, 'swing', IV, 1.56), L07=(340, 'step', IV, 1.46), L08=(330, 'rise', IV, 1.56), L09=(330, 'breathe', IV, 1.56), L10=(330, 'pop', WA, 1.56), L11=(330, 'step', IV, 1.56), L12=(1440, 'breathe', IV, 1.40), L13=(330, 'breathe', WA, 1.56),
-          M2=(322, 'still', IV, 1.02), M3=(446, 'still', IV, 1.18), M4=(592, 'still', WA, 1.92), S1=(724, 'still', IV, .66))
+          M2=(292, 'still', IV, 1.02), M3=(412, 'still', IV, 1.18), M4=(570, 'still', WA, 1.92), S1=(702, 'still', IV, .66))
 class Line:
     def __init__(s, l):
         s.id, s.s, s.e, s.words = l['id'], l['start'], l['end'], []; rows = l['text'].split('/'); s.n = len(rows); wd = l.get('words')
