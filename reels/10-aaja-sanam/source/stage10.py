@@ -10,7 +10,7 @@ def mats10():
     f('bl0', '#f6c9cf', .6, .08, 6, .1, trans=.45); f('bl1', '#fbeae0', .6, .06, 6, .1, trans=.45); f('bl2', '#e98a4a', .65, .12, 9, .1, trans=.35); f('pist', '#e8b440', .6, .1); f('lf0', '#4f7d4a', .6, .2, 6, .2, trans=.35); f('lf1', '#6d9a55', .6, .2, 6, .2, trans=.35); f('dryl', '#8a6242', .85, .25, 9, .3, trans=.2); f('vinew', '#5f4a3a', .9, .2, 9, .4)
     f('sil', '#2a3040', .95, .1, 2, 0); f('sil2', '#3d4658', .95, .1, 2, 0); glow('star10', '#fff0cf', 3.2); glow('flame10', '#ffb04a', 7); f('clay10', '#a4552f', .8, .15, 9, .3)
     # cracked earth
-    m, n, l = surf._start('earth'); mt = surf._math; g = n.new('ShaderNodeNewGeometry'); ob = g.outputs['Position']; w = surf._noise(n, l, ob, 3.1, 3); mv = n.new('ShaderNodeVectorMath'); mv.operation = 'ADD'; l.new(ob, mv.inputs[0]); l.new(mt(n, l, 'MULTIPLY', w, .16), mv.inputs[1]); v = n.new('ShaderNodeTexVoronoi'); v.feature = 'DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value = 5.2; l.new(mv.outputs[0], v.inputs['Vector']); d = v.outputs['Distance']; cr = surf._ramp(n, l, d, [(.0, (0, 0, 0)), (.045, (1, 1, 1))]); big = surf._noise(n, l, ob, 1.4, 4); c = surf._ramp(n, l, big, [(.3, '#66564b'), (.68, '#8f7a66')]); c = surf._mix(n, l, cr, '#4a392f', c); fine = surf._noise(n, l, ob, 38, 4); surf._pbr(m, n, l, c, mt(n, l, 'ADD', cr, mt(n, l, 'MULTIPLY', fine, .35)), .95, .7, .02)
+    m, n, l = surf._start('earth'); mt = surf._math; g = n.new('ShaderNodeNewGeometry'); ob = g.outputs['Position']; w = surf._noise(n, l, ob, 3.1, 3); mv = n.new('ShaderNodeVectorMath'); mv.operation = 'ADD'; l.new(ob, mv.inputs[0]); l.new(mt(n, l, 'MULTIPLY', w, .16), mv.inputs[1]); v = n.new('ShaderNodeTexVoronoi'); v.feature = 'DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value = 5.2; l.new(mv.outputs[0], v.inputs['Vector']); d = v.outputs['Distance']; cr = surf._ramp(n, l, d, [(.0, (0, 0, 0)), (.045, (1, 1, 1))]); big = surf._noise(n, l, ob, 1.4, 4); c = surf._ramp(n, l, big, [(.3, '#66564b'), (.68, '#8f7a66')]); c = surf._mix(n, l, cr, '#4a392f', c); dd = n.new('ShaderNodeVectorMath'); dd.operation = 'DISTANCE'; l.new(ob, dd.inputs[0]); dd.inputs[1].default_value = (-.16, .18, 0); GR = n.new('ShaderNodeValue'); GR.name = 'spring'; GR.outputs[0].default_value = 0; k_ = mt(n, l, 'SUBTRACT', GR.outputs[0], mt(n, l, 'ADD', dd.outputs['Value'], mt(n, l, 'MULTIPLY', w, 1.4))); rk = surf._ramp(n, l, k_, [(0., (0, 0, 0)), (.9, (1, 1, 1))]); gn = surf._ramp(n, l, surf._noise(n, l, ob, 9, 5), [(.35, '#31502f'), (.65, '#5f8444')]); c = surf._mix(n, l, mt(n, l, 'MULTIPLY', rk, .88), c, gn); fine = surf._noise(n, l, ob, 38, 4); surf._pbr(m, n, l, c, mt(n, l, 'ADD', cr, mt(n, l, 'MULTIPLY', fine, .35)), .95, .7, .02)
     # the moon's face
     m, n, l = surf._start('moon10'); tc = n.new('ShaderNodeTexCoord'); a = surf._noise(n, l, tc.outputs['Object'], .55, 5, .55); c = surf._ramp(n, l, a, [(.40, '#c9c3b4'), (.58, '#fff6e2')]); e = n.new('ShaderNodeEmission'); l.new(c, e.inputs[0]); e.inputs[1].default_value = 1.9; finish(m, e.outputs[0], False)
 from kit import finish
@@ -90,9 +90,90 @@ class Stars:
             a = R.uniform(-1.25, 1.25)+(pi if i % 4 == 0 else 0); e = .16+R.random()**.8*.95; D = 14.; c = A3((D*math.sin(a)*math.cos(e), -D*math.cos(a)*math.cos(e), D*math.sin(e))); r = R.choice((.014, .016, .020, .024, .030, .042, .070)); x = nrm(np.cross(c, (0, 0, 1))); y = nrm(np.cross(x, c)); q = [c]+[c+(x*math.cos(t)+y*math.sin(t))*r*(1.9 if j % 2 == 0 else .55) for j, t in enumerate(np.linspace(pi/2, pi/2+TAU, 9)[:-1])]; V += q; F += [(o, o+1+j, o+1+(j+1) % 8) for j in range(8)]; o += 9; s.c.append((c, x, R.uniform(0, 1)))
         s.V = A3(V); s.o = add('stars', V, F, M('star10'), False); s.o.visible_shadow = False
     def set(s, T, sway=0): d = np.concatenate([np.repeat((x*(sway*(.8+.5*p)))[None], 9, 0) for c, x, p in s.c]); k = np.repeat([.72+.28*math.sin(T*3*(1+p)+p*40) for c, x, p in s.c], 9)[:, None]; C = np.repeat([c for c, _, _ in s.c], 9, 0); setv(s.o, C+(s.V-C)*k+d)
+def heart_v(k=1., n=40, m=14):
+    """a plump stitched heart, x wide, z tall, about 2k high"""
+    V = [(0, .42*k, .05*k)]; t = np.linspace(0, TAU, n+1)[:-1]; X, Z = np.sin(t)**3, (13*np.cos(t)-5*np.cos(2*t)-2*np.cos(3*t)-np.cos(4*t))/16+.12
+    for a in np.linspace(0, pi, m+2)[1:-1]: r = math.sin(a)**.75; V += [(x*r*k, .42*k*math.cos(a), z*r*k) for x, z in zip(X, Z)]
+    V.append((0, -.42*k, .05*k)); F = [(0, 1+(i+1) % n, 1+i) for i in range(n)]+[(1+j*n+i, 1+j*n+(i+1) % n, 1+(j+1)*n+(i+1) % n, 1+(j+1)*n+i) for j in range(m-1) for i in range(n)]; e = 1+(m-1)*n; F += [(e+i, e+(i+1) % n, len(V)-1) for i in range(n)]; return V, F, A3([(x*k*1.012, 0, z*k*1.012) for x, z in zip(X, Z)])
+class Heart:
+    """her heart, on a thread, as restless as a child"""
+    def __init__(s):
+        mat('heart10', '#d3202e', .62, .10, 9, .25, 60, 0, .45, False, sheen=.4); mat('gold10', '#ffc861', .5, .05, 5, 0, 40, 0, 1.2, False); V, F, o = heart_v(.046); s.r = empty(); s.o = add('heart', V, F, M('heart10'), parent=s.r); P = [tube_d(np.array([o[i], (o[i]+o[(i+1) % len(o)])/2]), .0019, 5) for i in range(len(o))]; v, f, _ = merge(P); add('stitch', v, f, M('gold10'), parent=s.r); s.th = add('thread', np.zeros((26*5, 3)), grid_faces(26, 5, True), M('gold10')); s.l = light('POINT', (0, 0, 0), .5, '#ff6a50', .05)
+    def set(s, p, k, hand=None, rot=(0, 0, 0), e=1., beat=0, lie=False):
+        h = k < .02; [setattr(o, 'hide_render', h) for o in (s.o, *s.r.children)]; s.th.hide_render = h or hand is None; q = 1+.10*beat; s.r.location = tuple(p); s.r.rotation_euler = rot; s.r.scale = (k*q,)*3; s.l.location = tuple(A3(p)+(0, .09, .02)); s.l.data.energy = 0 if h else e*k*(1+.5*beat)
+        if hand is not None:
+            b = A3(p)-(0, 0, .040*k); a = A3(hand); L = max(.50, np.linalg.norm(b-a)*1.02); g = math.sqrt(max(0, L*L-np.linalg.norm(b-a)**2))*.32; t = np.linspace(0, 1, 26); C = a[None]*(1-t[:, None])+b[None]*t[:, None]; C[:, 2] -= g*np.sin(pi*t); C[:, 2] = np.maximum(C[:, 2], .272) if lie else C[:, 2]; setv(s.th, tube_v(C, .0013, 5))
+class HangStars:
+    """for one verse the sky is a jhoomar: every star hangs on a thread and sways"""
+    def __init__(s, N=64):
+        R = random.Random(9); s.it = []; F = []; V = []; o = 0
+        for i in range(N):
+            D = R.uniform(7, 13); a = -.75+1.5*(i+.5)/N+R.uniform(-.02, .02); e = R.uniform(.16, .85); c = A3((D*math.sin(a), D*math.cos(a), D*math.tan(e)*.62+.6)); r = D*R.uniform(.007, .0165); q = [(0, 0, 0)]+[(r*(1.75 if j % 2 == 0 else .70)*math.cos(t), 0, r*(1.75 if j % 2 == 0 else .70)*math.sin(t)) for j, t in enumerate(np.linspace(pi/2, pi/2+TAU, 11)[:-1])]; w = D*.00030; q += [(-w, 0, r), (w, 0, r), (w, 0, 14.), (-w, 0, 14.)]; V.append(A3(q)); F += [(o, o+1+j, o+1+(j+1) % 10) for j in range(10)]+[(o+11, o+12, o+13, o+14)]; o += 15; s.it.append((c, R.uniform(0, 1)))
+        s.V = V; glow('thr10', '#8fa3c8', .55); s.o = add('hang', np.vstack(V), F, [M('star10'), M('thr10')], False, mi=([0]*10+[1])*N); s.o.visible_shadow = s.o.visible_diffuse = False
+    def set(s, T, on, am=1.):
+        s.o.hide_render = on < .01; W = []
+        if on < .01: return
+        for (c, p), v in zip(s.it, s.V): w = am*.10*math.sin(T*2.2+c[0]*.55+p*.8); q = v @ roty(w).T; W.append(q+c+A3((-14*math.sin(w)*.72, 0, (1-on)*(9+5*p))))
+        setv(s.o, np.vstack(W))
+class Trails:
+    """the whole sky turns: star trails around one still point above the wall"""
+    def __init__(s, N=170):
+        R = random.Random(31); ax = nrm((.10, -1, .62)); x = nrm(np.cross(ax, (0, 0, 1))); y = np.cross(ax, x); s.B = (ax, x, y); s.it = [(R.uniform(.03, 1.05)**.9, R.uniform(0, TAU), R.uniform(.35, 1.), R.choice((.012, .017, .017, .024, .036))) for _ in range(N)]; s.o = add('trails', np.zeros((N*22*2, 3)), [tuple(q+44*i for q in f) for i in range(N) for f in grid_faces(22, 2)], M('star10'), False); s.o.visible_shadow = s.o.visible_diffuse = False
+    def set(s, T, L):
+        s.o.hide_render = L < .01
+        if L < .01: return
+        ax, x, y = s.B; W = []; t = np.linspace(0, 1, 22)
+        for r, a, k, w in s.it: th = a+T*.55-L*k*t; d = ax*math.cos(r)+(x*np.cos(th)[:, None]+y*np.sin(th)[:, None])*math.sin(r); o = (x*np.cos(th)[:, None]+y*np.sin(th)[:, None]); h = w*(1-t)[:, None]**.7*.5; D = 24.; W.append(np.stack([d*D-o*h*1.7, d*D+o*h*1.7], 1).reshape(-1, 3))
+        W = np.concatenate(W); W[:, 2] = np.where(W[:, 2] < .8, -50, W[:, 2]); setv(s.o, W)
+def star5(r=.05):
+    """a plump five pointed paper star"""
+    V = [(0, r*.42, 0), (0, -r*.42, 0)]+[(r*(1 if j % 2 == 0 else .46)*math.cos(t), 0, r*(1 if j % 2 == 0 else .46)*math.sin(t)) for j, t in enumerate(np.linspace(pi/2, pi/2+TAU, 11)[:-1])]; return V, [(0, 2+(j+1) % 10, 2+j) for j in range(10)]+[(1, 2+j, 2+(j+1) % 10) for j in range(10)]
+class Heaven:
+    """what lies above: a bank of moonlit cloud that catches the two shadows, then the stars themselves"""
+    def __init__(s, sw):
+        R = random.Random(14); flat('cloud10', '#93a4c8', .95, .06, 1.2, .1, trans=.1); mat('puff10', '#aebbd8', .95, .06, 1.2, .1, 40, 0, .10, False); mat('star11', '#ffd98a', .6, .1, 9, .1, 40, 0, 1.6, False); xs, zs = np.linspace(-6, 6, 180), np.linspace(3.3, 10.2, 120); Y = np.zeros((180, 120))
+        for _ in range(420): cx, cz, r = R.uniform(-6, 6), R.uniform(3.3, 10.2), R.uniform(.22, .62); d2 = ((xs[:, None]-cx)**2+(zs[None]-cz)**2)/r**2; Y = np.maximum(Y, .36*np.sqrt(np.clip(1-d2, 0, 1))*r/.6+R.uniform(0, .05)*(d2 < 1))
+        s.b = [add('bank', [(x, .50+Y[i, j], z) for i, x in enumerate(xs) for j, z in enumerate(zs)], [f[::-1] for f in grid_faces(180, 120)], M('cloud10'))]; me = merge([ball_d((R.uniform(.25, .55), R.uniform(.2, .35), R.uniform(.18, .34)), 18, (.95*math.sin(i*2.4)*i/11, .2*math.cos(i*3.1), .10*math.sin(i*1.7)+.10)) for i in range(12)]); 
+        for x, y, z, k in ((-3.4, 5.5, 3.2, 1.6), (2.6, 6, 4.4, 1.4), (-1.8, 6.5, 6.0, 1.5), (3.2, 5, 7.2, 1.7), (-3, 6, 8.6, 1.4), (1.2, 7, 9.8, 1.6), (-1.5, 5.5, 11.2, 1.3), (3, 6.5, 12.4, 1.4), (-4.5, 9, 13.0, 1.8), (4.8, 10, 12.7, 2.0), (.5, 12, 12.2, 2.2), (-2.4, 11, 12.0, 2.0), (2.6, 13, 12.1, 2.4)): s.b.append(add('puff', me[0], me[1], M('puff10'), loc=(x, y, z), scale=k)); s.b[-1].visible_shadow = False
+        P = []
+        for i in range(150): a = R.uniform(0, TAU); d = R.uniform(1.15, 4.6); z = R.uniform(9.0, 14.4); v, f = star5(R.choice((.03, .045, .06, .09, .13))); P.append((A3(v) @ rotz(R.uniform(-.7, .7)).T @ roty(R.uniform(-.4, .4)).T+A3((d*math.sin(a), 1.9+d*math.cos(a), z)), f))
+        v, f, _ = merge(P); o = add('stars11', v, f, M('star11'), False); o.visible_shadow = False; s.b.append(o); v, f = star5(.075); s.t = [add('tstar', v, f, M('star11'), False, sw.r, loc=(q*(SX+.03), 0, ZP+.02)) for q in (-1, 1)]; v, f = star5(.06); s.near = add('nstar', v, f, M('star11'), False, sw.r)
+    def set(s, T, on, tie, near, np_): [setattr(o, 'hide_render', not on) for o in s.b]; [(setattr(o, 'hide_render', tie < .02), setattr(o, 'scale', (max(.01, tie),)*3), setattr(o, 'rotation_euler', (0, T*.6, 0))) for o in s.t]; s.near.hide_render = near < .02; s.near.scale = (max(.01, near),)*3; s.near.location = tuple(np_); s.near.rotation_euler = (0, .3*math.sin(T*3), 0)
+TREES = [(-4.6, -3.6, 1.5), (4.9, -4.4, 1.7), (-6.6, -.4, 1.6), (7.2, -2.0, 1.4), (2.4, -7.2, 1.9), (-2.4, -8.6, 2.0), (-8.6, 3.2, 1.5), (9.0, 2.2, 1.6), (-11, -6, 2.1), (11, -8, 2.2)]
+def land(R0):
+    """the waste around the courtyard: broken columns, stumps of wall, bare trees"""
+    R = random.Random(55); P = []
+    for x, y, h in ((-3.3, -2.5, 1.25), (3.5, -2.3, .8), (-4.4, .5, .55), (4.7, -.5, 1.4), (5.6, -.9, .5), (-5.6, -2.4, 1.6), (-3.0, 3.4, .35), (6.4, 2.4, .7)): P += [(*lathe_d([(.001, 0), (.24, 0), (.24, .10), (.18, .13), (.155, .20), (.150, h-.06), (.16, h-.03), (.14, h), (.001, h+.03)], 20, 1, 1, .05, 10),)]; P[-1] = (A3(P[-1][0]) @ rotx(R.uniform(-.05, .05)).T+A3((x, y, 0)), P[-1][1])
+    for x, y, w, a in ((-4.0, -1.6, 1.3, .3), (4.2, -3.0, 1.7, -.2), (-7, -3.4, 2.2, .5), (6.6, -4.6, 1.8, .1)):
+        for i in range(int(w/.22)): h = .25+.5*abs(math.sin(i*1.3+x)); v, f = box_d(.215, .20, h, (i*.22-w/2, 0, h/2)); P.append((A3(v) @ rotz(a).T+A3((x, y, 0)), f))
+    v, f, _ = merge(P); o = [add('ruins', v, f, M('ruin'), False)]; P = []; TREE_TIPS.clear()
+    for x, y, h in TREES:
+        def br(p, d, L, r, n):
+            q = [p]
+            for i in range(4): d = nrm(d+A3([R.uniform(-.3, .3) for _ in range(3)])+(0, 0, .06)); q.append(q[-1]+d*L/4)
+            C = spline(q, 9); P.append(tube_d(C, np.linspace(r, r*.5, 9), 6))
+            if n: [br(C[R.choice((5, 7, 8))], d+A3([R.uniform(-1, 1) for _ in range(3)]), L*R.uniform(.55, .75), r*.55, n-1) for _ in range(3)]
+            if n < 2: TREE_TIPS.extend(C[3::2])
+        br(A3((x, y, -.05)), A3((R.uniform(-.15, .15), 0, 1)), h*.62, .075*h, 3)
+    v, f, _ = merge(P); o.append(add('btrees', v, f, M('bark'))); return o
+TREE_TIPS = []
+def field(G, R0, t0=7.80):
+    """बहार: from the swing outwards the whole waste comes into flower"""
+    R = random.Random(66); it = []; O = A3((-.16, .18, 0)); w = lambda p: t0+.075*max(0, np.linalg.norm((p-O)[:2])-1.6)+R.uniform(-.06, .10)
+    def simple(r, m):
+        a0 = R.uniform(0, TAU); t = np.linspace(0, TAU, 21)[:-1]; q = .48+.52*np.abs(np.cos(2.5*t))**.55; V = [(0, 0, 0)]+[(r*k*math.cos(a+a0), r*k*math.sin(a+a0), r*.30*k*k) for k, a in zip(q, t)]; return ((A3(V) @ rotx(-R.uniform(.2, .9)).T), [(0, 1+j, 1+(j+1) % 20) for j in range(20)], m)
+    n = 0
+    while n < 9500:
+        r = 1.7+12.5*R.random()**.75; a = R.uniform(0, TAU); p = O+A3((r*math.sin(a), r*math.cos(a), 0)); 
+        if p[1] < WY-.02 and p[1] > WY-.25 and abs(p[0]) < 2.7: continue
+        n += 1; s_ = R.uniform(.040, .068)*(1+.10*r); t = w(p); it.append((p+A3((0, 0, .05+.03*R.random()+.004*r)), t, [simple(s_, R.choice((0, 1, 1, 5)))]))
+        if n % 2: it.append((p, t-.08, tuft(R, .07+.008*r, n=4)))
+    for p in TREE_TIPS:
+        for _ in range(2): it.append((p+A3([R.uniform(-.07, .07) for _ in range(3)]), w(p), [simple(R.uniform(.06, .11), R.choice((0, 0, 1)))]))
+    G.append(Grow(it, ('bl0', 'bl1', 'lf0', 'lf1', 'pist', 'bl2'), .45))
 def build(t_first):
     """t_first = the moment his first step touches the ground at his place; spring runs outward from there"""
-    mats10(); surf.plaster('ruind', '#55555c', '#4f382f', '#4c565c', .5, .4); o = add('ground', [(-60, -60, 0), (60, -60, 0), (60, 60, 0), (-60, 60, 0)], [(0, 1, 2, 3)], M('earth'), False); sw = Swing(); tips, K = bare_tree(); o0 = set(bpy.data.objects); lamp, fl = wall(); vp = vines(); back = [q for q in bpy.data.objects if q not in o0]; R = random.Random(77); O = A3((-.16, .18, 0))
+    mats10(); surf.plaster('ruind', '#75757a', '#6a4a3e', '#66727a', .5, .4); o = add('ground', [(-60, -60, 0), (60, -60, 0), (60, 60, 0), (-60, 60, 0)], [(0, 1, 2, 3)], M('earth'), False); sw = Swing(); tips, K = bare_tree(); o0 = set(bpy.data.objects); lamp, fl = wall(); vp = vines(); back = [q for q in bpy.data.objects if q not in o0]; R = random.Random(77); O = A3((-.16, .18, 0))
     when = lambda p, sp=1.05: t_first+.30+(np.linalg.norm((A3(p)-O)*A3((1, .8, .9)))-.05)/sp+R.uniform(-.10, .16)
     it = []
     for p in tips:
@@ -128,11 +209,12 @@ def build(t_first):
     a = np.linspace(-1.1, 1.1, 200); 
     for r_, h0, mt_, sd in ((20, 2.9, 'sil2', 5), (13, 1.75, 'sil', 9)): rg = np.random.default_rng(sd); hh = h0*(1+.16*np.sin(a*8+sd)+.12*np.sin(a*21+sd)+.07*np.sin(a*57)+.03*rg.normal(size=200)); V = [(r_*math.sin(x), -r_*math.cos(x), z) for x, h_ in zip(a, hh) for z in (-.2, h_)]; far.append(add('line', V, [q[::-1] for q in grid_faces(200, 2)], M(mt_), False))
     P = [lathe_d([(.001, 1.0), (.70, 1.0), (.74, 1.05), (.60, 1.10)]+[(max(.02, r_), z_) for r_, z_ in spline([(.54, 1.12), (.575, 1.28), (.53, 1.48), (.37, 1.70), (.13, 1.86), (.035, 1.97)], 26)]+[(.050, 2.02), (.014, 2.08), (.004, 2.30), (.001, 2.30)], 56)]+[tube_d(np.array([(.50*math.cos(t), .50*math.sin(t), 0), (.50*math.cos(t), .50*math.sin(t), 1.02)]), .055, 8) for t in np.linspace(.2, TAU+.2, 9)[:-1]]+[lathe_d([(.001, -1), (.8, -1), (.8, .06), (.001, .06)], 20)]; v, f, _ = merge(P); far.append(add('chhatri', v, f, M('sil'), loc=(1.75, -9.5, 1.15), scale=1.0))
-    for ob_ in [mo, *far]: ob_.visible_shadow = False; ob_.visible_diffuse = False
+    far = [mo, *land(R), *far[0:]]; mo = far.pop(0)
+    for ob_ in [mo, *[q for q in far if q.name[:4] in ('line', 'chha')]]: ob_.visible_shadow = False; ob_.visible_diffuse = False
     # falling petals
     N = 90; pr = [(R.uniform(-1.3, 1.3), R.uniform(-.8, .75), R.uniform(0, 1), R.uniform(0, TAU), R.uniform(.7, 1.3)) for _ in range(N)]; q0 = A3([(-.012, -.008, 0), (.012, -.006, .003), (.013, .008, .001), (-.010, .009, .004)]); pet = add('petals', np.zeros((N*4, 3)), [(4*i, 4*i+1, 4*i+2, 4*i+3) for i in range(N)], M('bl0'), False)
     def petals(T, t0):
         pet.hide_render = T < t0; V = []
         for x, y, p, a_, k in pr: s_ = (T-t0)*.42*k-p*1.6; u = max(0, s_); z = 2.25-u; w = T*2.2*k+a_; c = A3((x+.10*math.sin(w), y+.07*math.cos(w*.8), z)) if s_ > 0 and z > .01 else A3((0, 0, -5)); V.append(q0 @ (rotx(w) @ rotz(w*.7+a_)).T+c)
         setv(pet, np.concatenate(V))
-    return dict(sw=sw, grow=G, lamp=lamp, fl=fl, stars=Stars(), petals=petals, back=back)
+    field(G, R); return dict(moon=mo, sw=sw, grow=G, lamp=lamp, fl=fl, stars=Stars(), petals=petals, back=back)
