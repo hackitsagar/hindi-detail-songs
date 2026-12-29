@@ -15,3 +15,4 @@ One girl on a swing made for two. He is never there: he exists only as a shadow 
 
 The last frame is the first one, so the reel loops. `source/path.py` is the single unbroken camera; `source/lettering.py` stands every word of `words.json` in the scene. Word times were measured by speech-recognition software (about 0.1 s), not by ear.
 Render with `DEPTH=1`, frames 0–1083 at 30 fps. `NOTEXT=1` gives the film without words. The song is not stored here.
+Frames 812-815: rendered twice (`HIM=1`, `HIM=0`) and mixed by `source/dissolve.py`.

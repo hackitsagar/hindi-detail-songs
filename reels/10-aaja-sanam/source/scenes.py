@@ -83,7 +83,7 @@ def world():
             k = u; land = S(2.90, 3.05, T); gone = S(3.55, 3.95, T); drop.location = tuple(cur(k)); drop.scale = tuple(A3((1.7+.5*land, 1.7+.5*land, 1.7-.7*land))*(1-land+.001)*(1+2.2*(1-k))); pearl.location = tuple(pq+A3((0, 0, .003*math.sin(T*5)))); pearl.scale = (max(.01, land*(1-gone)*(1+.05*math.sin(T*9))),)*3; K_ = np.linspace(max(0, k-.55)*(1-land)+land*.999, k, 30); setv(beam, tube_v(A3([cur(x) for x in K_]), np.linspace(.0010, .0036, 30)*(1-land)*(1+2.0*(1-K_))+1e-5, 6))
         pl.location = tuple(CUP+A3((0, .05, .07))); pl.data.energy = .75*S(2.80, 3.05, T)*(1-S(3.55, 4.05, T))
         # him
-        a_ = 1-S(27.04, 27.20, T); show_b = 3.2 < T < 27.2; sa.default_value = a_; him_seen(25.95 < T < 27.2 and bool(loc[1] < -.8)); hidec(B.r, not show_b)
+        a_ = 1-S(27.04, 27.20, T); HIM = __import__('os').environ.get('HIM'); a_ = float(HIM) if HIM else a_; show_b = 3.2 < T < 27.2 and HIM != '0'; sa.default_value = a_; him_seen(25.95 < T < 27.2 and HIM != '0' and bool(loc[1] < -.8)); hidec(B.r, not show_b)
         if show_b: him_(T); B.f.vis()
         # her
         hp, hk, hr, he, hb = heart(T); yaw = KK(T, (1.75, .42), (2.15, .15), (3.0, .25), (4.1, .42), (8.9, .42), (9.5, .30), (10.9, .30), (11.3, .15), (13.5, .15), (13.95, .38), (17.2, .30), (17.8, .22), (22.15, .20), (22.55, .52), (23.6, .45), (24.1, .26), (25.9, .20), (26.3, .12), (27.95, .12), (28.35, .28), (30.0, .42), (31.5, .40), (31.95, .26), (33.4, .26), (33.7, .42)); put_(A, HX, 0, DZ, yaw)
