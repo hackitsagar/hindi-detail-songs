@@ -140,12 +140,12 @@
    "name": "arc",
    "start_frame": 136,
    "end_frame": 149,
-   "purpose": "She leans in, playing with the lens",
-   "composition": "Close portrait",
+   "purpose": "The view swings round across the water from her to him",
+   "composition": "Lake surface and boat edge",
    "layers": [
     {
      "name": "performance",
-     "motion": "She leans in, playing with the lens"
+     "motion": "The view swings round across the water from her to him"
     },
     {
      "name": "cloth and hair",
@@ -156,7 +156,7 @@
      "motion": "Water ripples, reflections, parallax"
     }
    ],
-   "camera": "Short arc",
+   "camera": "Fast swing",
    "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
    "transition_out": "Cut on action",
    "cue_frames": [
@@ -476,12 +476,12 @@
    "name": "two2",
    "start_frame": 381,
    "end_frame": 394,
-   "purpose": "She points at the camera",
-   "composition": "Side-on two-shot",
+   "purpose": "They sit facing each other, camera in his hands",
+   "composition": "Side-on two-shot under the canopy",
    "layers": [
     {
      "name": "performance",
-     "motion": "She points at the camera"
+     "motion": "They sit facing each other, camera in his hands"
     },
     {
      "name": "cloth and hair",
@@ -596,12 +596,12 @@
    "name": "lens",
    "start_frame": 514,
    "end_frame": 538,
-   "purpose": "She turns the lens on him",
+   "purpose": "She holds the camera and smiles at him",
    "composition": "Portrait with camera",
    "layers": [
     {
      "name": "performance",
-     "motion": "She turns the lens on him"
+     "motion": "She holds the camera and smiles at him"
     },
     {
      "name": "cloth and hair",
@@ -684,12 +684,12 @@
    "name": "cheek",
    "start_frame": 648,
    "end_frame": 676,
-   "purpose": "He hides a smile in his hand",
-   "composition": "Finder close-up",
+   "purpose": "She photographs him, her eye at the camera",
+   "composition": "Her side profile, camera raised",
    "layers": [
     {
      "name": "performance",
-     "motion": "He hides a smile in his hand"
+     "motion": "She photographs him, her eye at the camera"
     },
     {
      "name": "cloth and hair",
@@ -700,7 +700,7 @@
      "motion": "Water ripples, reflections, parallax"
     }
    ],
-   "camera": "Handheld sway",
+   "camera": "Still",
    "lighting": "Dal Lake dusk: low warm sun, lilac hills, lamps waking in the houseboat",
    "transition_out": "Cut on action",
    "cue_frames": [
@@ -724,12 +724,12 @@
    "name": "plate",
    "start_frame": 676,
    "end_frame": 706,
-   "purpose": "Her hand rests by the shutter",
-   "composition": "Detail",
+   "purpose": "She lowers the camera a little and looks at him over it",
+   "composition": "Her portrait with camera",
    "layers": [
     {
      "name": "performance",
-     "motion": "Her hand rests by the shutter"
+     "motion": "She lowers the camera a little and looks at him over it"
     },
     {
      "name": "cloth and hair",
@@ -764,12 +764,12 @@
    "name": "relax",
    "start_frame": 706,
    "end_frame": 742,
-   "purpose": "He stops posing",
-   "composition": "Portrait",
+   "purpose": "He stops posing and looks at her",
+   "composition": "His close portrait",
    "layers": [
     {
      "name": "performance",
-     "motion": "He stops posing"
+     "motion": "He stops posing and looks at her"
     },
     {
      "name": "cloth and hair",
