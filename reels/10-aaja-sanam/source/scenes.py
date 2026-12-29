@@ -24,7 +24,7 @@ def world():
     for o in LI: o.data.use_shadow = False
     SKY = [(p, hexc(c)) for p, c in ((0., '#6f86a8'), (.12, '#4d6890'), (.28, '#2f4670'), (.55, '#1c2c52'), (.95, '#111b3a'))]
     HT, HG, TR, HV = Heart(), HangStars(), Trails(), Heaven(SW); HT.r.parent = HT.th.parent = HT.l.parent = SW.r; pl.parent = SW.r; mo = G['moon']; m0 = A3(mo.location); mr = add('moonrope', *merge([tube_d(np.array([(q*2.3, 0, 2.6), (q*2.3, 0, 45)]), .055, 6) for q in (-1, 1)])[:2], M('rope10'), parent=mo); mr.visible_shadow = False
-    SPR = M('earth').node_tree.nodes['spring']; glow('honey', '#ffe9b0', 3.4); dv, df = lathe_d([(.0002, .032), (.0040, .020), (.0085, .006), (.0110, -.006), (.0085, -.017), (.0002, -.021)], 18); drop = add('drop', dv, df, M('honey'), parent=SW.r); beam = add('beam', np.zeros((30*6, 3)), grid_faces(30, 6, True), M('honey'), parent=SW.r); beam.visible_shadow = drop.visible_shadow = False
+    SPR = M('earth').node_tree.nodes['spring']; glow('honey', '#ffe0a0', 2.6); glow('pearl', '#ffdc94', 1.7); pearl = ball(.0185, M('pearl'), (0, 0, 0), 28, parent=SW.r); pearl.visible_shadow = False; dv, df = lathe_d([(.0002, .032), (.0040, .020), (.0085, .006), (.0110, -.006), (.0085, -.017), (.0002, -.021)], 18); drop = add('drop', dv, df, M('honey'), parent=SW.r); beam = add('beam', np.zeros((30*6, 3)), grid_faces(30, 6, True), M('honey'), parent=SW.r); beam.visible_shadow = drop.visible_shadow = False
     glow('tear', '#e8f2ff', 1.5); tear = ball((.0050, .0030, .0072), M('tear'), (0, 0, 0), 14, parent=A.f.h); s_ = bpy.context.scene; s_.render.use_motion_blur = True; s_.render.motion_blur_shutter = .55; cam.rotation_mode = 'QUATERNION'; s_.frame_set(1)
     def key(o, paths, f): [o.keyframe_insert(p, frame=f) for p in paths]
     def linear(o):
@@ -78,9 +78,9 @@ def world():
         SPR.outputs[0].default_value = (KK(T, (5.4, 0), (7.6, 2.0), (9.0, 16.), (10, 30)) if D else 0)+.0
         G['petals'](T if D else 0, 7.15); near = bump(T, 25.0, 25.4, 25.95, 26.2); HV.set(T, 23.85 < T < 27.45, bump(T, 23.35, 23.75, 27.1, 27.3), near, star_+A3((0, 0, .012)))
         # honey of the moon: one bright drop runs down a thread of light into her palm
-        u = float(np.clip((T-2.02)/(2.90-2.02), 0, 1))**1.7; src = A3((.62, 7.0, 2.62)); pq = CUP+A3((-.004, .004, .030)); cur = lambda k: src*(1-k)+pq*k+A3((0, 0, -.55))*k*(1-k); on = 1.98 < T < 3.98; drop.hide_render = beam.hide_render = not on
+        u = float(np.clip((T-2.02)/(2.90-2.02), 0, 1))**1.7; src = A3((.62, 7.0, 2.62)); pq = CUP+A3((-.004, .004, .030)); cur = lambda k: src*(1-k)+pq*k+A3((0, 0, -.55))*k*(1-k); on = 1.98 < T < 3.98; drop.hide_render = beam.hide_render = not on; pearl.hide_render = not 2.90 < T < 3.98
         if on:
-            k = u; land = S(2.90, 3.05, T); gone = S(3.55, 3.95, T); drop.location = tuple(cur(k)); drop.scale = tuple(A3((1.7+.5*land, 1.7+.5*land, 1.7-.7*land))*(1-gone)*(1+2.2*(1-k))); K_ = np.linspace(max(0, k-.55)*(1-land)+land*.999, k, 30); setv(beam, tube_v(A3([cur(x) for x in K_]), np.linspace(.0010, .0036, 30)*(1-land)*(1+2.0*(1-K_))+1e-5, 6))
+            k = u; land = S(2.90, 3.05, T); gone = S(3.55, 3.95, T); drop.location = tuple(cur(k)); drop.scale = tuple(A3((1.7+.5*land, 1.7+.5*land, 1.7-.7*land))*(1-land+.001)*(1+2.2*(1-k))); pearl.location = tuple(pq+A3((0, 0, .003*math.sin(T*5)))); pearl.scale = (max(.01, land*(1-gone)*(1+.05*math.sin(T*9))),)*3; K_ = np.linspace(max(0, k-.55)*(1-land)+land*.999, k, 30); setv(beam, tube_v(A3([cur(x) for x in K_]), np.linspace(.0010, .0036, 30)*(1-land)*(1+2.0*(1-K_))+1e-5, 6))
         pl.location = tuple(CUP+A3((0, .05, .07))); pl.data.energy = .75*S(2.80, 3.05, T)*(1-S(3.55, 4.05, T))
         # him
         a_ = 1-S(27.04, 27.20, T); show_b = 3.2 < T < 27.2; sa.default_value = a_; him_seen(25.95 < T < 27.2 and bool(loc[1] < -.8)); hidec(B.r, not show_b)
