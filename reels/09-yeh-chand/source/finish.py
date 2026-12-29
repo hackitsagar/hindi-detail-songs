@@ -33,7 +33,7 @@ BL = _lines(); PM = np.zeros((H, W), np.float32); cv2.rectangle(PM, (PX-PW//2, P
 def finder(x, T):
     for a, b, ks in FIN:
         if a-1e-4 <= T < b-1e-4:
-            d = key(ks, T); g = cv2.warpAffine(x, np.float32([[1, 0, d], [0, 1, 0]]), (W, H), borderMode=cv2.BORDER_REPLICATE); p = (.5*x+.5*g)*np.array([.90, 1.02, 1.08], np.float32)*1.12+.04; x = x*(1-PM)+p*PM; return x*(1-BL[..., None]*.80)+WW*BL[..., None]*.80
+            return x*(1-BL[..., None]*.80)+WW*BL[..., None]*.80
     return x
 class Line:
     def __init__(s, l):
