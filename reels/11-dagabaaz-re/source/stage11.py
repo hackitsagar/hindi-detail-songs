@@ -1,7 +1,7 @@
 """One old tree with a round seat, mustard fields, a mud village: the whole quarrel happens round this tree.
 Front (+y) looks into the sunset, the village sleeps behind (-y). Screen left is +x in front views."""
 from stage10 import *
-from path import P as PO, S as ease, OM, MS, PUFF
+from path import P as PO, S as ease, OM, MS
 import props
 RC, SZ, TR = .52, .24, .125
 def mats11():
@@ -140,6 +140,4 @@ def build():
         o_ = q.matrix_world.translation; x = [v.co for v in list(q.data.vertices)[:1]] if q.type == 'MESH' else []
         if math.hypot(o_[0]+(x[0][0] if x and not q.parent else 0), o_[1]+(x[0][1] if x and not q.parent else 0)) < 2.2 and not q.name.startswith('sarson'): W_.objects.link(q)
     gr = add('ground', [(-70, -70, 0), (70, -70, 0), (70, 70, 0), (-70, 70, 0)], [(0, 1, 2, 3)], M('soil'), False); far = far_things(); 
-    puff = merge([(*ball_d((R.uniform(.42, .60), R.uniform(.42, .60), R.uniform(.36, .48)), 20, (R.uniform(-.40, .40), R.uniform(-.40, .40), R.uniform(-.2, .2))), 0) for _ in range(10)]+[(*ball_d((.62, .62, .56), 24), 0)]); pf = [add('puff', puff[0], puff[1], M('cloudw'), loc=tuple(q), scale=k) for q, k in ((PUFF, 1.), (PO(.9, 1.5, 2.6), .55), (PO(3.6, 1.7, 2.2), .5), (PO(5.2, 1.6, 2.7), .6))]
-    for q in pf: q.visible_shadow = False; W_.objects.link(q)
-    return dict(W=W_, lant=e0, near=near, far=far, ground=gr, flame=fl, lamp=PO(1.35, .62, 1.12), puffs=pf, kites=Kites())
+    return dict(W=W_, lant=e0, near=near, far=far, ground=gr, flame=fl, lamp=PO(1.35, .62, 1.12), kites=Kites())

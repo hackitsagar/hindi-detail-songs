@@ -108,7 +108,6 @@ def world():
         linear(cam); s_.frame_set(1); cam.data.clip_start = .004 if sm else .02
         # ---------------- time of day
         stops, glowc, hz, se, sc, kw, el = mood_of_day(T); az = .30 if not Y0 < T < Y1 else .95; rew = bump(T, 31.55, 31.75, 31.75, 31.98)+bump(T, 37.68, 37.85, 37.85, 38.05); sd = nrm((math.sin(az)*math.cos(el*.9), math.cos(az)*math.cos(el*.9), math.sin(el*.9)+.10+.0*rew)); sk(stops, tuple(nrm((sd[0], sd[1], sd[2]*.62))), glowc, .34, .9*(S(38, 39, T)*(1-S(49.9, 50.4, T))), T*1.0+30*S(31.5, 32.0, T)*(-1)+30*S(37.7, 38.05, T), kw); set_haze(hz, .95*kw+.1); sun.rotation_euler = Vector(-sd).to_track_quat('-Z', 'Y').to_euler(); sun.data.energy = se; sun.data.color = sc; ni = S(37.8, 38.1, T)*(1-S(50.0, 50.6, T)); G['kites'].set(T); lamp.data.energy = 5.5*ni*(1+.05*math.sin(T*19)); hidec(G['lant'], not Y1 < T < 50.25)
-        for i, q in enumerate(G['puffs']): k = [1, .55, .5, .6][i]*(S(23.3, 24.1, T) if i == 0 else S(19.6, 20.6, T))*(1-S(26.2, 26.9, T)); q.hide_render = k < .02 or (T > SWAP+.35 and i == 0); q.scale = (max(.01, k),)*3
         ta, tb = track_a(T), track_b(T); hA, hB = head_at(ta), head_at(tb)
         # ---------------- she
         away = PO(1.35, 2.2, 1.05); EB = hB+(0, 0, .0); mA = head_at(track_a(T))

@@ -1,6 +1,6 @@
 """One unbroken camera flight round one tree. Both the scene and the lettering read it.
 A shot = (from, to, A, B); A/B = azimuth (0 front, + over screen left; it keeps growing as we circle the tree), distance, camera height, target x y z, lens, roll."""
-import math
+import math, os
 import numpy as np
 pi = math.pi; A3 = lambda v: np.asarray(v, float); END = 51.1
 def S(a, b, x): u = min(1., max(0., (x-a)/(b-a))); return u*u*(3-2*u)
@@ -49,10 +49,10 @@ def raw(T):
 lo, hi = 23.6, 27.1
 for _ in range(40): SWAP = (lo+hi)/2; lo, hi = (SWAP, hi) if cyl(SWAP)[1] > 4.0 else (lo, SWAP)
 SWAP = round(SWAP*30-.5)/30+.5/30                    # between two frames: here the small world becomes the world
-PUFF = raw(SWAP)[0]
+if os.environ.get('SWAPF'): SWAP = float(os.environ['SWAPF'])/30      # second pass of a few frames, for the soft hand-over (dissolve.py)
 def camera(T, small=None):
     """location, 3x3 axes (right, up, back), lens; small = force the side of the change of scale"""
     l, t, lens, roll = raw(T); f = nrm(t-l); r = nrm(np.cross(f, (0, 0, 1))); u = np.cross(r, f); c, s = math.cos(roll), math.sin(roll); small = (23.475 < T < SWAP) if small is None else small
-    if small and T > 23.475: l = OM+l*MS
+    if small and T > 23.475: w = min(1, (T-23.475)/(25.40-23.475)); l = OM+l*MS+A3((-.03862, -.03916, 0))*w*w*(3-2*w)      # the small world was held out to her: follow it
     return l, np.stack([r*c+u*s, u*c-r*s, -f], 1), lens
 def off(T): return A3((0, 0, 0))
