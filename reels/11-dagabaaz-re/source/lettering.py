@@ -11,7 +11,7 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1-.22*np.clip(((xx/W-.5)*
 rng = np.random.default_rng(1); grain = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .8)[..., None]*.008 for _ in range(6)]
 def grade(f, i):
     x = f.astype(np.float32)/255; s = cv2.resize(x, (W//8, H//8), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(s-.80, 0, 1), (0, 0), 6), (W, H)); x = np.clip(x, 0, 1)**.86; x = x+.34*x*(1-x)*(x-.42)*2.0; l = x.mean(2, keepdims=True); x = l+(x-l)*1.10; x = x*np.array([1.02, 1.01, .995], np.float32); return 1-(1-np.clip(x, 0, 1))*(1-np.clip(bl*np.array([.30, .45, .62], np.float32), 0, 1)), i
-COL = dict(ivory=(.86, .96, 1.), honey=(.42, .80, 1.), rose=(.74, .66, 1.), heart=(.36, .32, .98), night=(.36, .14, .10))   # BGR
+COL = dict(ivory=(.86, .96, 1.), honey=(.42, .80, 1.), rose=(.74, .66, 1.), heart=(.45, .44, 1.), night=(.36, .14, .10))   # BGR
 class Word:
     def __init__(s, w):
         s.__dict__.update(dict(c='ivory', e='rise', swing=0)); s.__dict__.update(w); al = cv2.imread(f'{tx}/{s.id}_0.png', cv2.IMREAD_UNCHANGED)[..., 3]; r, c = np.where(al > 8); p = 40; al = al[r.min():r.max()+1, c.min():c.max()+1]; s.al = np.pad(al, p).astype(np.float32)/255; h, w_ = s.al.shape; s.h, s.w = h, w_
