@@ -70,8 +70,10 @@ def world():
     def HB(d, p, f, n, c=.3, pole=None): return H(LW(d, p), LD(d, f), LD(d, n), c, 'palm', pole)
     def HU(d, s, p, *a, **k): return HB(d, (p[0], p[1], p[2]-.315*s), *a, **k)
     def seat_pose(d, T, trk, hands, lean, tilt, look, face, legs=0, **k):
-        f, r, yw, s, dist, pace = trk; ps = PO(f, r, DZ*s); ST[d] = (ps, yw); f0 = [A3((q*.080, .02, .03)) for q in (-1, 1)]; f1 = [A3((-.048, .375+.10*legs, -.150+.05*legs)), A3((.055, .345-.04*legs, -.152))]; feet = None if s <= 0 else tuple((*(a*(1-s)+b*s), -.10*s-.25*legs*s) for a, b in zip(f0, f1))
-        d.pose(T, *ps, yw, hands=hands(d, T, s), lean=lean+.22*bump(s, .05, .4, .6, .98), tilt=tilt, look=look, face=face, hip=(0, 0, -.315*s+.027*(1-s)*(1-.45*pace)), feet=feet, walk=(dist, .62*pace) if s <= 0 else (0, 0), knee=((-.10, 1, .5), (.10, 1, .5)) if s > 0 else ((-.12, 1, .15), (.12, 1, .15)), **k)
+        f, r, yw, s, dist, pace = trk; ps = PO(f, r, DZ*s); ST[d] = (ps, yw); o_ = rotz(-yw) @ A3((ps[0], ps[1], 0)); dl = math.atan2(-o_[0], o_[1]); LT = rotz(s*math.copysign(max(0, abs(dl)-.47), dl)) if s > 0 else np.eye(3); f0 = [A3((q*.080, .02, .03)) for q in (-1, 1)]; f1 = [A3((-.048, .375+.10*legs, -.150+.05*legs)), A3((.055, .345-.04*legs, -.152))]; f1 = [LT @ q for q in f1]; feet = None if s <= 0 else tuple((*(a*(1-s)+b*s), -.10*s-.25*legs*s) for a, b in zip(f0, f1))
+        d.pose(T, *ps, yw, hands=hands(d, T, s), lean=lean+.22*bump(s, .05, .4, .6, .98), tilt=tilt, look=look, face=face, hip=(0, 0, -.315*s+.027*(1-s)*(1-.45*pace)), feet=feet, walk=(dist, .62*pace) if s <= 0 else (0, 0), knee=tuple(LT @ A3(q) for q in ((-.10, 1, .5), (.10, 1, .5))) if s > 0 else ((-.12, 1, .15), (.12, 1, .15)), **k)
+        for _, _, ft in d.L:      # shoes point where the legs point
+            of = A3((0, .036*(d.g['thigh']*2/.68), 0)); ft.location = tuple(A3(ft.location)-of+LT @ of); ft.rotation_euler[2] = math.atan2(LT[1, 0], LT[0, 0])
     def head_at(trk): f, r, yw, s = trk[:4]; return PO(f, r+.02*s, .775+(DZ-.148)*s)
     # ------------------------------------------------ hands
     def ha(d, T, s):
