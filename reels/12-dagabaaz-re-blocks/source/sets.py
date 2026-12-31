@@ -179,4 +179,4 @@ def set_P():
         g = Grid((-64, -80, 0), (64, 80, 1)); X, Y = g.X, g.Y; a = np.abs(X) < 1.25*np.abs(Y); m = [a & (Y >= 0), a & (Y <= 0), ~a & (X >= 0), ~a & (X <= 0)][k]; g.put(m, '#fbeacb' if k == 0 else '#f6e2bd', .02, var=.03); g.put(m & (np.abs(np.abs(X)-1.25*np.abs(Y)) < 2), '#c9a26a', .01); s.f.append(g.obj(u))
     s.seal = seal_g().obj(.0042); return s
 def wipe_g():
-    g = Grid((-60, -44, 0), (60, 44, 3)); X, Y = g.X, g.Y; g.put(g.Z < 3, '#fff1d6', .02, var=.03); g.put((g.Z < 3) & (np.abs(np.abs(X)*.72-(42-Y)*1.0) < 1.4) & (Y > 0), '#c99f66', .01); R_ = np.hypot(X, Y); g.put(R_ < 13+np.sin(np.arctan2(Y, X)*9), '#c0143a', .03); x, y = X/8, Y/8+.1; g.put((x*x+y*y-1)**3-x*x*y**3 <= 0, '#ff2a50', .10); return g
+    g = Grid((-60, -44, 0), (60, 44, 3)); X, Y = g.X, g.Y; g.put(g.Z < 3, '#fff1d6', .02, var=.03); g.put((g.Z < 3) & (np.abs(np.abs(X)*.72-(42-Y)*1.0) < 1.4) & (Y > 0), '#c99f66', .01); R_ = np.hypot(X, Y); g.put(R_ < 13+np.sin(np.arctan2(Y, X)*9), '#a80c2e', .008); x, y = X/8, Y/8+.1; g.put((x*x+y*y-1)**3-x*x*y**3 <= 0, '#f0143c', .02); return g
