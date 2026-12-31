@@ -7,7 +7,7 @@ A lovers' quarrel under a village tree: she sulks, he tries everything, and her 
 | काहे ख़फ़ा ऐसे, चुलबुल से बुलबुल | she turns her back on him; a real bulbul hops out of his hands to win her over |
 | काहे ना तू माने बतियाँ, हाय | his words fly to her as paper birds; she shuts her eyes and covers her ear |
 | काहे पड़ा पीछे, जाने दे बैरी | she walks off round the tree, he follows; her raised palm stops him |
-| मैं जानूँ क्या तोरी घटियाँ | she looks him over; behind his back he is hiding only a flower |
+| मैं जानूँ क्या तोरी खतियाँ | she looks him over; behind his back he is hiding only a flower |
 | ज़िंदगी अपनी हम तोहका दान दई दें | he holds out his whole life, a small world in his palms with the two of them in it; the camera dives in |
 | मुस्कुरा के जो माँगे, परान दई दें | she smiles and the tree showers petals; he gives her the flame of his life and turns to clay |
 | कल मिले, हो कल मिले / हाय कल मिले | yesterday, in clear daylight: they pass, her flower falls to him, she looks back |
