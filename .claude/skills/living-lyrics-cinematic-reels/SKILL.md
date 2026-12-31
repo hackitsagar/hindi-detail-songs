@@ -7,6 +7,10 @@ description: Create original, silent, cinematic vertical music-inspired Reels fo
 
 Create visually exceptional, emotionally legible, original Reels that belong to one recognizable artistic universe. Convert the emotion into an animated world, not a caption over unrelated stock footage. The user adds matching official audio inside Instagram after export.
 
+## Start here: approval first
+
+For every new song read [approval-first-workflow.md](references/approval-first-workflow.md). Send the meaning and visual plan, wait for approval, then build. Where it differs from the text below (including the look, which may change from song to song), it wins.
+
 ## Core identity (mandatory)
 
 - **Miniature Emotional Worlds** define how the world looks: believable handcrafted scenes, architectural and personal details, tactile material, intimate human scale, cinematic depth and motivated light.
