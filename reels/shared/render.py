@@ -7,6 +7,8 @@ out, sc, fps, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sy
 n = round(fps*secs)+1; fr = [int(x) for x in sys.argv[7].split(',')] if len(sys.argv) > 7 else range(n)
 t0 = time.time(); up = scenes.SCENES[sc-1](); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
 c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_quality = 'FAST'; c.denoising_prefilter = 'FAST'; c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 32
+
+if os.environ.get('LIGHT') == '1': c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1   # quicker light for scenes with many lamps
 c.sample_clamp_indirect = 4; c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1; c.seed = 7
 s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 720, 1280, pct; s.render.use_persistent_data = True
 s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .6
