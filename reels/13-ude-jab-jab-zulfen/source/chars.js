@@ -28,20 +28,25 @@ function sheHead(o={}){const e=o.e||'dot';
  +blush(-84,42)+blush(84,42)+eye(-54,2,e,1)+eye(54,2,e,-1)+(e=='dot'||e=='big'?lash(-60,-4-(e=='big'?22:0),-1)+lash(60,-4-(e=='big'?22:0),1):'')
  +P('M-12 40 L12 40 L0 52Z',{f:K,w:8})+mouth(62,o.m||'w')}
 function sheBody(o={}){return P('M-74 120 C-112 190 -124 262 -132 318 C-60 344 60 344 132 318 C124 262 112 190 74 120Z',{f:'#38b6a0'})
- +P('M-128 292 C-60 316 60 316 128 292',{s:'#ffd23e',w:17})+P('M-52 336 l-4 40 M52 336 l4 40',{w:17})+C(0,150,20,'#ffd23e',{s:K,w:10})}
+ +P('M-128 292 C-60 316 60 316 128 292',{s:'#ffd23e',w:17})+legs(52,336,o.p)+C(0,150,20,'#ffd23e',{s:K,w:10})}
+const PAGDI=P('M-150 -56 C-176 -150 -90 -206 4 -202 C104 -204 176 -146 150 -56 C96 -92 -96 -92 -150 -56Z',{f:'#ff9a2e'})
+ +P('M-140 -92 C-70 -160 60 -170 132 -116 M-96 -160 C-20 -190 70 -140 148 -76 M-60 -84 C-10 -130 60 -150 110 -168',{w:10})
+ +P('M30 -196 C34 -262 84 -282 110 -262 C104 -224 74 -200 50 -190Z',{f:'#ffd23e',w:12});
 // he: a street pup in a pagdi
 function heHead(o={}){const e=o.e||'dot';
  return P('M0 -120 C100 -124 152 -66 146 14 C142 92 84 134 0 134 C-84 134 -142 92 -146 14 C-152 -66 -100 -124 0 -120Z',{f:'#fff'})
  +P('M30 -44 C62 -70 112 -50 114 0 C112 44 60 56 36 30 C16 8 14 -28 30 -44Z',{f:'#e8b27a',s:'none'})
  +P('M-126 -52 C-190 -60 -214 20 -178 92 C-138 86 -122 30 -122 -6Z',{f:'#b9783f'})+P('M126 -52 C190 -60 214 20 178 92 C138 86 122 30 122 -6Z',{f:'#b9783f'})
- +P('M-150 -56 C-176 -150 -90 -206 4 -202 C104 -204 176 -146 150 -56 C96 -92 -96 -92 -150 -56Z',{f:'#ff9a2e'})
- +P('M-140 -92 C-70 -160 60 -170 132 -116 M-96 -160 C-20 -190 70 -140 148 -76 M-60 -84 C-10 -130 60 -150 110 -168',{w:10})
- +P('M30 -196 C34 -262 84 -282 110 -262 C104 -224 74 -200 50 -190Z',{f:'#ffd23e',w:12})
+ +(o.bare?'':PAGDI)
  +blush(-90,56)+blush(90,56)+eye(-54,8,e,1)+eye(54,8,e,-1)+C(0,44,20,K,{ry:15})+mouth(62,o.m||'w')}
 function heBody(o={}){return P('M-78 122 C-98 190 -100 250 -92 306 C-40 326 40 326 92 306 C100 250 98 190 78 122Z',{f:'#4f7be0'})+P('M0 130 L0 314',{w:9})
- +P('M-60 128 C-30 160 30 160 60 128 L40 206 L12 156Z',{f:'#e0203c',w:12})+P('M-46 318 l-2 44 M46 318 l2 44',{w:17})}
+ +P('M-60 128 C-30 160 30 160 60 128 L40 206 L12 156Z',{f:'#e0203c',w:12})+legs(46,318,o.p)}
 const arm=(d,f='#fff')=>P(d,{w:48})+P(d,{w:22,s:f});
-function bg(c1,c2,cx=540,cy=900,n=12){let t=`<rect width="1080" height="1920" fill="${c1}"/>`;for(let i=n;i>0;i--){const r=i*125;let d='';for(let a=0;a<=64;a++){const t_=a/64*6.2832,q=r+Math.sin(t_*9+i)*16;d+=(a?'L':'M')+(cx+Math.cos(t_)*q)+' '+(cy+Math.sin(t_)*q)}t+=P(d,{s:c2,w:44})}return t}
-const T=(t,x,y,s,f,hl,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" font-family="Kalam" font-weight="700" font-size="${s}" text-anchor="middle"><text stroke="${hl}" stroke-width="${s*.42}" stroke-linejoin="round" stroke-linecap="round" fill="${hl}">${t}</text><text fill="${f}">${t}</text></g>`;
-function sky(f){return f}
+function bg(c1,c2,cx=540,cy=1000,T=0){let t=`<rect x="-200" y="-200" width="1480" height="2320" fill="${c1}"/>`;for(let i=0;i<12;i++){const r=(i+T%1)*130+20;let d='';for(let a=0;a<=48;a++){const h=a/48*6.2832,q=r+Math.sin(h*8+(i-Math.floor(T))*1.7)*r*.035;d+=(a?'L':'M')+(cx+Math.cos(h)*q).toFixed(0)+' '+(cy+Math.sin(h)*q).toFixed(0)}t+=P(d,{s:c2,w:Math.min(44,r*.3)})}return t}
 function moon(x,y,s,e='dot',m='w'){return G(x,y,s,P('M0 -170 C100 -170 170 -96 170 0 C170 96 96 170 0 170 C-96 170 -170 96 -170 0 C-170 -96 -100 -170 0 -170Z',{f:'#ffe27a'})+C(96,-84,22,'#f2c84f')+C(-104,92,16,'#f2c84f')+blush(-88,40)+blush(88,40)+eye(-52,-6,e,1)+eye(52,-6,e,-1)+mouth(44,m))}
+
+function legs(x,y,p){if(p===undefined)return P(`M${-x} ${y} l-4 42 M${x} ${y} l4 42`,{w:17});const a=Math.max(0,Math.sin(p))*26,b=Math.max(0,-Math.sin(p))*26,c=Math.cos(p)*16;return P(`M${-x} ${y-6} l${c} ${46-a} l16 0 M${x} ${y-6} l${-c} ${46-b} l16 0`,{w:17})}
+const arm=(d,f='#fff')=>P(d,{w:48})+P(d,{w:22,s:f});
+const hand=(sd,x,y,f)=>{const sx=sd*78,sy=186,mx=(sx+x)/2+sd*34,my=(sy+y)/2+26;return arm(`M${sx} ${sy} Q${mx.toFixed(0)} ${my.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`,f)};
+function she(x,y,s,o={}){return G(x,y,s,G(0,0,1,sheBody(o))+G(0,110,1,G(0,-110,1,sheHead(o)),o.t||0)+(o.l?hand(-1,...o.l):hand(-1,-128,262))+(o.r?hand(1,...o.r):hand(1,128,262)),o.rot||0)}
+function he(x,y,s,o={}){return G(x,y,s,heBody(o)+G(0,110,1,G(0,-110,1,heHead(o)),o.t||0)+(o.l?hand(-1,...o.l):hand(-1,-128,262))+(o.r?hand(1,...o.r):hand(1,128,262)),o.rot||0)}
