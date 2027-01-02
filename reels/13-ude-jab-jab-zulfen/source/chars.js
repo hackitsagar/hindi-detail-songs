@@ -4,6 +4,7 @@ const C=(x,y,r,f=K,o={})=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${o.ry||r}
 const G=(x,y,s,t,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${t}</g>`;
 const heart=(f='#ff6f86',w=15)=>P('M0 95 C-60 50 -112 8 -104 -44 C-96 -96 -28 -98 0 -42 C28 -98 96 -96 104 -44 C112 8 60 50 0 95Z',{f,w});
 function eye(x,y,k,flip=1){
+ if(k=='wink')k=flip>0?'big':'happy';
  if(k=='dot')return C(x,y,15,K,{ry:19})+C(x-4,y-7,5,'#fff');
  if(k=='big')return C(x,y,38,K,{ry:44})+C(x-11,y-15,13,'#fff')+C(x+12,y+14,7,'#fff');
  if(k=='heart')return G(x,y,.42,heart('#ff4d6d',20));
